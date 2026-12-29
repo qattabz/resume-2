@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View or download my resume.">
+    <title>Resume | Project Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Project Showcase home"><span class="brand-mark">P</span> Project Showcase</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav-link" href="/">Projects</a>
+        <a class="site-nav-link active" href="/resume" aria-current="page">Resume</a>
+      </nav>
+    </header>
+
+    <main class="resume-main">
+      <section class="resume-document" aria-labelledby="resume-heading">
+        <div class="resume-document-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> RESUME</p>
+            <h1 id="resume-heading">My resume<span>.</span></h1>
+          </div>
+          <div class="resume-actions" aria-label="Resume PDF actions">
+            <a class="resume-action resume-action-primary" href="/static/resume.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+            <a class="resume-action" href="/static/resume.pdf" download="resume.pdf">Download PDF</a>
+          </div>
+        </div>
+        <div class="resume-pdf-frame">
+          <iframe class="resume-pdf" src="/static/resume.pdf" title="Resume PDF preview"></iframe>
+        </div>
+        <p class="resume-pdf-fallback">If the preview is unavailable in your browser, <a href="/static/resume.pdf">open the resume PDF</a>.</p>
+      </section>
+
+      <div class="chat-widget">
+  <aside class="chat-panel chat-popup" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <div class="chat-top">
+      <div class="chat-icon">✳</div>
+      <div><p class="eyebrow">YOUR PROJECT GUIDE</p><h2 id="chat-title">Let's find something.</h2></div>
+      <button class="chat-minimize" id="chat-minimize" type="button" aria-label="Minimize project guide chat" title="Minimize chat">−</button>
+    </div>
+    <p class="chat-description">Ask me about the projects. I can help you find something by topic, technology, or category.</p>
+    <div class="suggestions" aria-label="Suggested questions">
+      <button type="button" class="suggestion">Show me AI projects</button>
+      <button type="button" class="suggestion">Anything about education?</button>
+      <button type="button" class="suggestion">What uses Python?</button>
+    </div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Chat conversation">
+      <div class="message assistant-message"><span class="message-label">PROJECT GUIDE</span><p>Hi there! Ask me what you're curious about and I'll look through the collection.</p></div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask about the projects</label>
+      <input id="chat-input" name="message" maxlength="500" placeholder="Ask about the projects..." autocomplete="off" required>
+      <button type="submit" aria-label="Send message">↗</button>
+    </form>
+    <p class="chat-footnote"><span>✳</span> Answers are based on the project catalog</p>
+  </aside>
+  <button class="chat-launcher" id="chat-toggle" type="button" aria-controls="chat-panel" aria-expanded="false" aria-label="Open project guide chat">
+    <span class="chat-launcher-icon" aria-hidden="true">✳</span>
+    <span>Ask about projects</span>
+  </button>
+</div>
+
+      <footer class="site-footer"><span>BUILT WITH CURIOSITY</span><span>PROJECT SHOWCASE <span class="footer-star">✳</span></span></footer>
+    </main>
+  </body>
+</html>

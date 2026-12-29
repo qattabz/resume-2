@@ -1,0 +1,50 @@
+[
+  {
+    "id": "smart-study-planner",
+    "name": "Smart Study Planner",
+    "category": "AI",
+    "description": "A study companion that turns learning goals into a clear weekly plan and suggests revision topics.",
+    "technologies": ["Python", "FastAPI", "Natural language processing"],
+    "tags": ["education", "planning", "learning"]
+  },
+  {
+    "id": "visual-product-finder",
+    "name": "Visual Product Finder",
+    "category": "AI",
+    "description": "An image-search demo that helps shoppers discover visually similar items from a product collection.",
+    "technologies": ["Python", "Computer vision", "Vector search"],
+    "tags": ["images", "shopping", "search"]
+  },
+  {
+    "id": "support-ticket-assistant",
+    "name": "Support Ticket Assistant",
+    "category": "AI",
+    "description": "A text-classification demo that sorts incoming support tickets into useful topic groups.",
+    "technologies": ["Python", "Text classification"],
+    "tags": ["support", "automation", "classification"]
+  },
+  {
+    "id": "community-events-board",
+    "name": "Community Events Board",
+    "category": "Other",
+    "description": "A responsive events listing where a community can discover upcoming local activities.",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "tags": ["community", "events", "web"]
+  },
+  {
+    "id": "personal-budget-tracker",
+    "name": "Personal Budget Tracker",
+    "category": "Other",
+    "description": "A simple dashboard for recording expenses, setting monthly budgets, and reviewing spending.",
+    "technologies": ["Python", "SQLite", "Charts"],
+    "tags": ["finance", "budget", "dashboard"]
+  },
+  {
+    "id": "recipe-collection",
+    "name": "Recipe Collection",
+    "category": "Other",
+    "description": "A searchable recipe site with ingredient lists and cooking instructions.",
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "tags": ["food", "recipes", "search"]
+  }
+]

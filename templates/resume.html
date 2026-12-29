@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="View or download my resume.">
+    <title>Resume | Project Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+    <script type="module" src="/static/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Project Showcase home"><span class="brand-mark">P</span> Project Showcase</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav-link" href="/">Projects</a>
+        <a class="site-nav-link active" href="/resume" aria-current="page">Resume</a>
+      </nav>
+    </header>
+
+    <main class="resume-main">
+      <section class="resume-document" aria-labelledby="resume-heading">
+        <div class="resume-document-header">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> RESUME</p>
+            <h1 id="resume-heading">My resume<span>.</span></h1>
+          </div>
+          <div class="resume-actions" aria-label="Resume PDF actions">
+            <a class="resume-action resume-action-primary" href="/static/resume.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
+            <a class="resume-action" href="/static/resume.pdf" download="resume.pdf">Download PDF</a>
+          </div>
+        </div>
+        <div class="resume-pdf-frame">
+          <iframe class="resume-pdf" src="/static/resume.pdf" title="Resume PDF preview"></iframe>
+        </div>
+        <p class="resume-pdf-fallback">If the preview is unavailable in your browser, <a href="/static/resume.pdf">open the resume PDF</a>.</p>
+      </section>
+
+      {% include "_chat_widget.html" %}
+      <footer class="site-footer"><span>BUILT WITH CURIOSITY</span><span>PROJECT SHOWCASE <span class="footer-star">✳</span></span></footer>
+    </main>
+  </body>
+</html>
