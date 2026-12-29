@@ -1,0 +1,188 @@
+name = "Tajammul Shah"
+headline = "Testmanager | Systemvalidierung | Softwaretest & Verifikation"
+location = "Nürnberg, Bayern, Deutschland"
+summary = "ISTQB-zertifizierter Software-Test- und Verifikationsmanager mit mehr als 15 Jahren Erfahrung in Embedded-ECU-Software, Systemvalidierung und der Führung international verteilter Teams. Erfahrung entlang des V-Modells und des gesamten Produktlebenszyklus: Teststrategie und -planung, Aufwands- und Kostenschätzung, Risikomanagement, Stakeholder-Koordination, Verifikationsnachweise und Freigabebereitschaft. Fundierte Kenntnisse in funktionaler Sicherheit (ISO 26262), SOTIF (ISO 21448), Automotive Cybersecurity (ISO/SAE 21434; UN R155/R156), Secure Boot, Firmware-Updates und Fahrzeugkommunikation."
+certifications = ["ISTQB Certified Tester – Foundation Level"]
+
+[contact]
+phone = "+49 151 29611061"
+email = "shah.tajammul.shah@gmail.com"
+linkedin = "https://www.linkedin.com/in/tajammul-shah/"
+residence = "Niederlassungserlaubnis"
+driving = "Führerschein Klasse B"
+
+[ui]
+resume = "Lebenslauf"
+projects = "Projekte"
+profile = "Profil"
+expertise = "Kernkompetenzen"
+experience = "Berufserfahrung"
+selectedProjects = "Ausgewählte Projekte"
+education = "Ausbildung"
+certifications = "Zertifizierung"
+languages = "Sprachen"
+contact = "Kontakt"
+viewProject = "Projektdetails ansehen"
+projectDetail = "Projektprofil"
+overview = "Überblick"
+contribution = "Aufgaben & Verantwortung"
+environment = "Methoden & Technologien"
+back = "Zurück zum Lebenslauf"
+company = "Unternehmen"
+client = "Kunde"
+period = "Zeitraum"
+team = "Teamgröße"
+role = "Rolle"
+source = "Konfigurierte Inhaltsquelle"
+sourceText = "Extrahierter Dokumenttext"
+sourceTextHint = "Text aus dem ausgewählten Originaldokument."
+footer = "Beruflicher Lebenslauf · Nürnberg, Deutschland"
+
+[[competencies]]
+title = "Testmanagement & Führung"
+items = ["Teststrategie und -planung", "Teamführung", "Ressourcen- und Kostenschätzung", "Risikobasiertes Testen", "Anforderungs-Traceability", "Fehler-Lifecycle-Management", "Testreporting", "Lieferanten- und Kundenkoordination"]
+
+[[competencies]]
+title = "Sicherheit, Security & Governance"
+items = ["ISO 26262", "ASIL-orientierte Verifikation", "ISO 21448 / SOTIF", "ISO/SAE 21434", "FMEA und Fault Injection", "Robustheits- und Fuzz-Tests", "Secure Boot", "PKI / X.509", "Digitale Signaturen", "HSM", "Anti-Rollback", "OTA-Sicherheit"]
+
+[[competencies]]
+title = "Embedded- & Automotive-Systeme"
+items = ["AUTOSAR", "CAN / CAN FD", "LIN", "Automotive Ethernet", "DoIP", "UDS / ISO 14229", "XCP / XETK", "HIL / MIL", "Netzwerkmanagement", "ADAS"]
+
+[[competencies]]
+title = "Automatisierung, Software & Tools"
+items = ["Python", "Embedded C", "CAPL", "JavaScript", "pytest", "Playwright", "Vector CANoe", "dSPACE AutomationDesk", "MATLAB / Simulink", "Jenkins", "Git / GitLab", "REST-APIs", "FastAPI", "Postman", "Jira", "Confluence"]
+
+[[experience]]
+company = "Valeo eAutomotive GmbH"
+location = "Erlangen, Deutschland"
+role = "Software Test Engineer / Gruppen-Testmanager, BSW"
+period = "Mai 2019 – Dezember 2026"
+project_slug = "vw-e-drive-inverter"
+summary = "Leitung eines achtköpfigen Testteams für VW-Invertersoftware mit AUTOSAR- und Nicht-AUTOSAR-Komponenten; verantwortlich für Testplanung, Aufwand und Kosten, Risikoverfolgung und Fortschrittsberichte."
+
+[[experience]]
+company = "K-TRONICS GmbH / Elektrobit Automotive GmbH"
+location = "Erlangen, Deutschland"
+role = "Externer Berater / Testmanager"
+period = "September 2018 – April 2019"
+project_slug = "software-over-the-air"
+summary = "Koordination eines siebenköpfigen Teams zur Validierung von Cloud-, Webinterface- und Fahrzeug-Gateway-Software; Planung der System- und Softwareverifikation sowie Pflege der Nachweise für die Abnahme."
+
+[[experience]]
+company = "AMBIGAI Consultancy Services GmbH / Continental AG"
+location = "Nürnberg, Deutschland"
+role = "Externer Berater / Testmanager"
+period = "Dezember 2017 – August 2018"
+project_slug = "jatco-hydraulic-validation"
+summary = "Leitung verteilter Tests und des HIL-Teststand-Lebenszyklus für JATCO; Steuergeräteintegration und hydraulische/PQI-Testaufbauten für Funktions-, Dauer- und Klimakammertests."
+
+[[experience]]
+company = "Cognizant Technology Solutions"
+location = "Chennai, Indien"
+role = "Project Associate"
+period = "März 2013 – April 2017"
+project_slug = "fiat-chrysler-system-validation"
+summary = "Validierung von Fahrzeugfunktionen auf einem dSPACE-Simulator mit 42 Steuergeräten; Entwicklung und Automatisierung von Testfällen, UDS-Diagnose- und Netzwerkmanagementtests sowie MATLAB/Simulink-MIL-Verifikation."
+
+[[experience]]
+company = "Magneti Marelli UM"
+location = "Indien"
+role = "Software Test Engineer"
+period = "Oktober 2012 – März 2013"
+project_slug = "porsche-instrument-cluster"
+summary = "Test von Porsche-Kombiinstrumentfunktionen mit Bildverarbeitung (OCR/OCV), Vector-Testsystemen, UDS-Diagnose sowie CAPL-/CAN-Simulationen."
+
+[[experience]]
+company = "KPIT Cummins Info Systems Ltd. / Lear Corporation"
+location = "Mumbai, Indien"
+role = "Externer Berater"
+period = "September 2010 – Oktober 2012"
+project_slug = "jaguar-land-rover-seat-modules"
+summary = "Validierung von Sitzsteuergeräten für Jaguar Land Rover mit anforderungsbasierten, funktionalen, diagnostischen und Netzwerkmanagementtests; Erstellung von Testfällen, Berichten und CAPL-Simulationen."
+
+[[education]]
+qualification = "Bachelor of Technology, Elektronik & Kommunikation"
+institution = "Jawaharlal Nehru Technological University"
+year = "2008"
+
+[[languages]]
+name = "Deutsch"
+level = "B1"
+
+[[languages]]
+name = "Englisch"
+level = "C1"
+
+[[projects]]
+slug = "vw-e-drive-inverter"
+title = "VW e-Drive-Invertersoftware"
+company = "Valeo eAutomotive GmbH"
+client = "Volkswagen (VW)"
+period = "Mai 2019 – Dezember 2026"
+team = "8"
+role = "Software Test Engineer / Gruppen-Testmanager für BSW-Softwarekomponenten"
+overview = "Verifikation von AUTOSAR- und Nicht-AUTOSAR-Software für elektrische Antriebsinverter. Die Aufgaben umfassten Testleitung sowie Kommunikations-, Diagnose- und Funktionstests über den gesamten Projektlebenszyklus."
+responsibilities = ["Planung, Aufwandsschätzung, Koordination und Berichterstattung der BSW-Testaktivitäten; Nachverfolgung des Projektfortschritts sowie Management von Risiken und Problemen.", "Definition und Pflege kosteneffizienter Strategien und Pläne für automatisierte und manuelle Tests.", "Fachexperte für Kommunikationstests mit CAN, CAN FD, XCP, XETK, OSEK-TP und SPI.", "Entwicklung eines wiederverwendbaren Test-Case-Generators zur Standardisierung und Automatisierung von Kommunikationstests.", "Verifikation des Netzwerkmanagements einschließlich Sleep/Wake-up, Timeout-Behandlung und Bus-Off-Recovery.", "Funktionstests an Inverter-BSW-Komponenten wie Modulmanager, aktiver Entladung und Diagnosediensten."]
+technologies = ["AUTOSAR", "CAN / CAN FD", "XCP", "XETK", "OSEK-TP", "SPI", "Netzwerkmanagement", "Testautomatisierung"]
+
+[[projects]]
+slug = "software-over-the-air"
+title = "Software-Over-the-Air-Validierung (SOTA)"
+company = "K-TRONICS GmbH, eingesetzt bei Elektrobit"
+client = "Elektrobit (intern)"
+period = "September 2018 – April 2019"
+team = "7"
+role = "Externer Berater / Testmanager"
+overview = "System- und Softwarevalidierung einer Software-Over-the-Air-Lösung, die Cloud-Dienste über Webinterfaces und Gateway-Module mit Fahrzeugsteuergeräten verbindet; einschließlich AUTOSAR- und Nicht-AUTOSAR-Komponenten."
+responsibilities = ["Initiierung und Zuweisung von Testaktivitäten sowie Abstimmung der Anforderungen mit Projektbeteiligten.", "Planung und Durchführung von Software- und Systemverifikation gemäß der vereinbarten Teststrategie.", "Auswertung von Messergebnissen sowie Dokumentation von Aufwand, Nachweisen und Ergebnissen.", "Pflege von Testspezifikationen und Verfahren zur Unterstützung der Kundenabnahme."]
+technologies = ["Cloud-Dienste", "Webinterfaces", "Fahrzeug-Gateways", "Systemtests", "Softwaretests", "AUTOSAR"]
+
+[[projects]]
+slug = "jatco-hydraulic-validation"
+title = "JATCO-Hydraulik-Getriebesubsystem"
+company = "AMBIGAI Consultancy Services GmbH, eingesetzt bei Continental"
+client = "JATCO"
+period = "Dezember 2017 – August 2018"
+team = "2"
+role = "Externer Berater / Testmanager"
+overview = "Validierung hydraulischer Getriebesystemkomponenten wie Inverter, Hydraulikmotoren und Pumpen. Die Tests kombinierten HIL-Teststand-Bereitschaft mit elektrohydraulischer Leistungs- und Umweltvalidierung."
+responsibilities = ["Koordination von Testaktivitäten und Stakeholdern über verschiedene Standorte sowie Verantwortung für den HIL-Teststand-Lebenszyklus.", "Integration von Steuergerätehardware, Vorbereitung der Teststände sowie Pflege von Kabelbaum- und Pinbelegungsdokumentation.", "Konfiguration hydraulischer Testaufbauten mit Öltanks, Kreisläufen, Sensoren und Aktuatoren.", "Implementierung der Pressure-, Flow- und Current-(PQI-)Validierung an Motor-Pumpen-Systemen unter Klimakammerbedingungen.", "Planung und Durchführung von Funktions-, Dauer-, Druck-, Durchfluss-, Leckage- und Leistungstests sowie Dokumentation der Qualifikationsnachweise."]
+technologies = ["HIL", "Hydrauliksysteme", "PQI", "Steuergeräteintegration", "Klimakammer", "CAN-Diagnose"]
+
+[[projects]]
+slug = "fiat-chrysler-system-validation"
+title = "Fiat-Chrysler-Fahrzeugsystemvalidierung"
+company = "Cognizant Technology Solutions, eingesetzt bei Chrysler Automotive"
+client = "Fiat Chrysler"
+period = "März 2013 – April 2017"
+team = "6"
+role = "Project Associate"
+overview = "Validierung von Fahrzeugfunktionen auf einem vollständigen dSPACE-Hardware-in-the-Loop-Simulator als virtuelles Fahrzeug mit 42 Karosserie- und Fahrwerkssteuergeräten."
+responsibilities = ["Analyse von Anforderungen und Designspezifikationen sowie Erstellung von Testfällen und Testspezifikationen.", "Automatisierung der Testausführung mit dSPACE AutomationDesk.", "Durchführung von UDS-Diagnose (ISO 14229), Steuergeräteintegration, Netzwerkmanagement und regionalen Fahrzeugfunktionstests.", "Analyse der Simulator-I/O und Verkabelung, Unterstützung der Hardwareintegration sowie Smoke- und STIM-Tests.", "Entwicklung von Karosserie-, Fahrwerks- und Fahrdynamikmodellen sowie MATLAB-Open-Loop- und Closed-Loop-MIL-Verifikation.", "Entwurf von dSPACE-ControlDesk-Panels und Tests von Restbussimulationen mit Prüflingen."]
+technologies = ["dSPACE HIL", "42-Steuergeräte-Simulator", "AutomationDesk", "UDS / ISO 14229", "MATLAB / Simulink", "ControlDesk", "CAPL"]
+
+[[projects]]
+slug = "porsche-instrument-cluster"
+title = "HIL-Tests für Porsche-Kombiinstrumente"
+company = "Magneti Marelli UM"
+client = "Porsche"
+period = "Oktober 2012 – März 2013"
+team = "3"
+role = "Senior Engineer / Software Test Engineer"
+overview = "Hardware-in-the-Loop-Verifikation von Kombiinstrumentfunktionen mit Bildverarbeitung sowie Fahrzeugnetzwerk- und Diagnosetests."
+responsibilities = ["Analyse von Anforderungen und Erstellung von Testfällen und Testspezifikationen.", "Automatisierung visueller Prüfungen mit Optical Character Recognition (OCR) und Optical Character Verification (OCV) in einem Vector-Testsystem.", "Tests von UDS-Diagnose und Kombiinstrumentfunktionen einschließlich Anzeigen sowie visueller, optischer und akustischer Warnungen.", "Erstellung von CAPL-Panels und Simulationen zur Nachbildung realer CAN-Signale und Steuergeräte."]
+technologies = ["Vector-Testsystem", "OCR / OCV", "UDS", "CAPL", "CAN", "HIL"]
+
+[[projects]]
+slug = "jaguar-land-rover-seat-modules"
+title = "Validierung von Jaguar-Land-Rover-Sitzmodulen"
+company = "KPIT Cummins Info Systems Ltd., eingesetzt bei Lear Corporation"
+client = "Jaguar Land Rover"
+period = "September 2010 – Oktober 2012"
+team = "4"
+role = "Externer Berater"
+overview = "Anforderungsbasierte Verifikation der Fahrer-, Beifahrer- und hinteren Sitzsteuergeräte für Jaguar Land Rover."
+responsibilities = ["Analyse von Anforderungen und Designspezifikationen sowie Erstellung von Testfällen, Testspezifikationen und Berichten.", "Durchführung von UDS-Diagnose nach ISO 14229, Funktionstests und Netzwerkmanagementtests.", "Entwicklung von CAPL-Panels und Simulationen zur Nachbildung realer CAN-Signale und Validierung der Steuergeräte."]
+technologies = ["Steuergerätetests", "UDS / ISO 14229", "CAN", "CAPL", "Netzwerkmanagement"]

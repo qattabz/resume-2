@@ -1,0 +1,292 @@
+name: Tajammul Shah
+headline: Test Manager | System Validation | Software Test & Verification Engineer
+location: Nuremberg, Bavaria, Germany
+contact:
+  phone: +49 151 29611061
+  email: shah.tajammul.shah@gmail.com
+  linkedin: https://www.linkedin.com/in/tajammul-shah/
+  residence: Permanent residence permit (Niederlassungserlaubnis)
+  driving: 'Driving licence: Class B'
+summary: 'ISTQB-certified software test and verification manager with 15+ years of experience in embedded
+  ECU software, system validation and internationally distributed team leadership. Experienced across
+  the V-model and product lifecycle: test strategy and planning, effort and cost estimation, risk management,
+  stakeholder coordination, verification evidence and release readiness. Strong background in functional
+  safety (ISO 26262), SOTIF (ISO 21448), automotive cybersecurity (ISO/SAE 21434; UN R155/R156), secure
+  boot, firmware updates and vehicle communication.'
+competencies:
+- title: Test management & leadership
+  items:
+  - Test strategy and planning
+  - Team leadership
+  - Resource and cost estimation
+  - Risk-based testing
+  - Requirements traceability
+  - Defect lifecycle management
+  - Test reporting
+  - Supplier and customer coordination
+- title: Safety, security & governance
+  items:
+  - ISO 26262
+  - ASIL-oriented verification
+  - ISO 21448 / SOTIF
+  - ISO/SAE 21434
+  - FMEA and fault injection
+  - Robustness and fuzz testing
+  - Secure boot
+  - PKI / X.509
+  - Digital signatures
+  - HSM
+  - Anti-rollback
+  - OTA security
+- title: Embedded & automotive systems
+  items:
+  - AUTOSAR
+  - CAN / CAN FD
+  - LIN
+  - Automotive Ethernet
+  - DoIP
+  - UDS / ISO 14229
+  - XCP / XETK
+  - HIL / MIL
+  - Network management
+  - ADAS
+- title: Automation, software & tools
+  items:
+  - Python
+  - Embedded C
+  - CAPL
+  - JavaScript
+  - pytest
+  - Playwright
+  - Vector CANoe
+  - dSPACE AutomationDesk
+  - MATLAB / Simulink
+  - Jenkins
+  - Git / GitLab
+  - REST APIs
+  - FastAPI
+  - Postman
+  - Jira
+  - Confluence
+experience:
+- company: Valeo eAutomotive GmbH
+  location: Erlangen, Germany
+  role: Software Test Engineer / Group Test Manager, BSW
+  period: May 2019 – December 2026
+  project_slug: vw-e-drive-inverter
+  summary: Lead an eight-person test team for VW inverter software across AUTOSAR and non-AUTOSAR components;
+    own test planning, effort and cost estimation, risk tracking and progress reporting.
+- company: K-TRONICS GmbH / Elektrobit Automotive GmbH
+  location: Erlangen, Germany
+  role: External Consultant / Test Manager
+  period: September 2018 – April 2019
+  project_slug: software-over-the-air
+  summary: Coordinated a seven-person team validating cloud, web-interface and vehicle-gateway software;
+    planned system and software verification and maintained test evidence for acceptance.
+- company: AMBIGAI Consultancy Services GmbH / Continental AG
+  location: Nuremberg, Germany
+  role: External Consultant / Test Manager
+  period: December 2017 – August 2018
+  project_slug: jatco-hydraulic-validation
+  summary: Led distributed testing and HIL-bench lifecycle activities for JATCO; integrated ECUs and configured
+    hydraulic/PQI test setups for functional, endurance and climate-chamber validation.
+- company: Cognizant Technology Solutions
+  location: Chennai, India
+  role: Project Associate
+  period: March 2013 – April 2017
+  project_slug: fiat-chrysler-system-validation
+  summary: Validated vehicle functions across a 42-ECU dSPACE simulator; developed and automated test
+    cases, UDS diagnostics and network-management tests, and performed MATLAB/Simulink MIL verification.
+- company: Magneti Marelli UM
+  location: India
+  role: Software Test Engineer
+  period: October 2012 – March 2013
+  project_slug: porsche-instrument-cluster
+  summary: Tested Porsche instrument-cluster functions using image-processing techniques (OCR/OCV), Vector
+    test systems, UDS diagnostics and CAPL/CAN simulations.
+- company: KPIT Cummins Info Systems Ltd. / Lear Corporation
+  location: Mumbai, India
+  role: External Consultant
+  period: September 2010 – October 2012
+  project_slug: jaguar-land-rover-seat-modules
+  summary: Validated Jaguar Land Rover seat-control modules through requirements-based, functional, diagnostic
+    and network tests; created test cases, reports and CAPL simulations.
+education:
+- qualification: Bachelor of Technology, Electronics & Communications
+  institution: Jawaharlal Nehru Technological University
+  year: '2008'
+certifications:
+- ISTQB Certified Tester – Foundation Level
+languages:
+- name: English
+  level: C1
+- name: German
+  level: B1
+projects:
+- slug: vw-e-drive-inverter
+  title: VW e-Drive inverter software
+  company: Valeo eAutomotive GmbH
+  client: Volkswagen (VW)
+  period: May 2019 – December 2026
+  team: '8'
+  role: Software Test Engineer / Group Test Manager for BSW software components
+  overview: Verification of AUTOSAR and non-AUTOSAR software for electric-drive inverters. The work covered
+    test leadership and hands-on communication, diagnostic and functional verification throughout the
+    project lifecycle.
+  responsibilities:
+  - Planned, estimated, coordinated and reported BSW test activities; tracked progress against the project
+    plan and managed risks and issues.
+  - Defined and maintained cost-effective strategies and plans for both automated and manual testing.
+  - Served as communication-testing subject matter expert for CAN, CAN FD, XCP, XETK, OSEK-TP and SPI.
+  - Developed a reusable test-case generator to standardize and automate communication testing.
+  - Verified network-management behavior including sleep/wake-up, timeout handling and bus-off recovery.
+  - Tested inverter BSW functions including the module manager, active discharge and diagnostic services.
+  technologies:
+  - AUTOSAR
+  - CAN / CAN FD
+  - XCP
+  - XETK
+  - OSEK-TP
+  - SPI
+  - Network management
+  - Test automation
+- slug: software-over-the-air
+  title: Software Over-the-Air (SOTA) validation
+  company: K-TRONICS GmbH, assigned to Elektrobit
+  client: Elektrobit (internal)
+  period: September 2018 – April 2019
+  team: '7'
+  role: External Consultant / Test Manager
+  overview: System and software validation of a Software Over-the-Air solution connecting cloud services
+    with vehicle ECUs through web interfaces and gateway modules, including AUTOSAR and non-AUTOSAR components.
+  responsibilities:
+  - Initiated and assigned test activities and coordinated requirements with project stakeholders.
+  - Planned and executed software and system verification against the agreed test strategy.
+  - Evaluated measurement and test results and documented effort, evidence and outcomes.
+  - Maintained test specifications and procedures to support customer acceptance.
+  technologies:
+  - Cloud services
+  - Web interfaces
+  - Vehicle gateways
+  - System testing
+  - Software testing
+  - AUTOSAR
+- slug: jatco-hydraulic-validation
+  title: JATCO hydraulic transmission subsystem
+  company: AMBIGAI Consultancy Services GmbH, assigned to Continental
+  client: JATCO
+  period: December 2017 – August 2018
+  team: '2'
+  role: External Consultant / Test Manager
+  overview: Validation of hydraulic transmission-system components, including inverters, hydraulic motors
+    and pumps. Testing combined HIL bench readiness with electro-hydraulic performance and environmental
+    validation.
+  responsibilities:
+  - Coordinated test activities and stakeholders across locations and managed the HIL bench lifecycle.
+  - Integrated ECU hardware, prepared bench setups and maintained wiring-harness and pinout documentation.
+  - Configured hydraulic test setups with oil tanks, circuits, sensors and actuators.
+  - Implemented Pressure, Flow and Current (PQI) validation on motor-pump systems under climate-chamber
+    conditions.
+  - Planned and performed functional, endurance, pressure, flow, leakage and performance tests and documented
+    qualification evidence.
+  technologies:
+  - HIL
+  - Hydraulic systems
+  - PQI
+  - ECU integration
+  - Climate chamber
+  - CAN diagnostics
+- slug: fiat-chrysler-system-validation
+  title: Fiat Chrysler vehicle system validation
+  company: Cognizant Technology Solutions, assigned to Chrysler Automotive
+  client: Fiat Chrysler
+  period: March 2013 – April 2017
+  team: '6'
+  role: Project Associate
+  overview: Vehicle-function validation on a full-size dSPACE hardware-in-the-loop simulator representing
+    a virtual vehicle with 42 body and chassis ECUs.
+  responsibilities:
+  - Analyzed requirements and design specifications and developed test cases and test specifications.
+  - Automated test execution using dSPACE AutomationDesk.
+  - Performed UDS (ISO 14229) diagnostics, ECU integration, network-management and regional vehicle-function
+    testing.
+  - Analyzed simulator I/O and wiring, supported hardware integration and performed smoke and STIM testing.
+  - Developed body, chassis and vehicle-dynamics models and performed MATLAB open-loop and closed-loop
+    MIL verification.
+  - Designed dSPACE ControlDesk panels and tested rest-bus simulations with devices under test.
+  technologies:
+  - dSPACE HIL
+  - 42-ECU simulator
+  - AutomationDesk
+  - UDS / ISO 14229
+  - MATLAB / Simulink
+  - ControlDesk
+  - CAPL
+- slug: porsche-instrument-cluster
+  title: Porsche instrument-cluster HIL testing
+  company: Magneti Marelli UM
+  client: Porsche
+  period: October 2012 – March 2013
+  team: '3'
+  role: Senior Engineer / Software Test Engineer
+  overview: Hardware-in-the-loop verification of instrument-cluster functions, combining image processing
+    with vehicle-network and diagnostic testing.
+  responsibilities:
+  - Analyzed requirements and produced test cases and test specifications.
+  - Automated visual checks using Optical Character Recognition (OCR) and Optical Character Verification
+    (OCV) with a Vector test system.
+  - Tested UDS diagnostics and instrument-cluster functionality, including gauges and visual, optical
+    and acoustic warning behavior.
+  - Created CAPL panels and simulations to reproduce real CAN signals and modules.
+  technologies:
+  - Vector test system
+  - OCR / OCV
+  - UDS
+  - CAPL
+  - CAN
+  - HIL
+- slug: jaguar-land-rover-seat-modules
+  title: Jaguar Land Rover seat-module validation
+  company: KPIT Cummins Info Systems Ltd., assigned to Lear Corporation
+  client: Jaguar Land Rover
+  period: September 2010 – October 2012
+  team: '4'
+  role: External Consultant
+  overview: Requirements-based verification of driver, passenger and rear seat-control modules for Jaguar
+    Land Rover.
+  responsibilities:
+  - Analyzed requirements and design specifications and created test cases, test specifications and reports.
+  - Performed ISO 14229 UDS diagnostics, functional tests and network-management tests.
+  - Developed CAPL panels and simulations to reproduce real CAN signals and validate the modules.
+  technologies:
+  - ECU testing
+  - UDS / ISO 14229
+  - CAN
+  - CAPL
+  - Network management
+ui:
+  resume: Résumé
+  projects: Projects
+  profile: Profile
+  expertise: Core competencies
+  experience: Professional experience
+  selectedProjects: Selected projects
+  education: Education
+  certifications: Certification
+  languages: Languages
+  contact: Contact
+  viewProject: View project details
+  projectDetail: Project detail
+  overview: Overview
+  contribution: Responsibilities
+  environment: Methods & technologies
+  back: Back to résumé
+  company: Company
+  client: Client
+  period: Period
+  team: Team size
+  role: Role
+  source: Configured content source
+  sourceText: Extracted source document text
+  sourceTextHint: Text extracted from the selected original document.
+  footer: Professional résumé · Nuremberg, Germany

@@ -1,45 +1,144 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="View or download my resume.">
-    <title>Resume | Project Showcase</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/static/styles.css">
-    <script type="module" src="/static/app.js"></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="/" aria-label="Project Showcase home"><span class="brand-mark">P</span> Project Showcase</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="site-nav-link" href="/">Projects</a>
-        <a class="site-nav-link active" href="/resume" aria-current="page">Resume</a>
+<html lang="{{ code }}" dir="{{ meta.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ data.name }} — {{ data.headline }}</title>
+  <meta name="description" content="{{ data.summary }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ base_url }}/en/">
+  <link rel="alternate" hreflang="de" href="{{ base_url }}/de/">
+  <link rel="alternate" hreflang="ar" href="{{ base_url }}/ar/">
+  <link rel="alternate" hreflang="x-default" href="{{ base_url }}/">
+  <meta property="og:title" content="{{ data.name }} — {{ data.headline }}">
+  <meta property="og:description" content="{{ data.summary }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{{ canonical }}">
+  <link rel="stylesheet" href="/static/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":{{ data.name|tojson }},"jobTitle":{{ data.headline|tojson }},"address":{"@type":"PostalAddress","addressLocality":"Nuremberg","addressCountry":"DE"},"email":{{ data.contact.email|tojson }},"telephone":{{ data.contact.phone|tojson }},"sameAs":[{{ data.contact.linkedin|tojson }}]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}" aria-label="{{ data.name }}">
+        <span class="brand-mark">TS</span><span>{{ data.name }}</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#profile">{{ data.ui.profile }}</a>
+        <a href="#experience">{{ data.ui.experience }}</a>
+        <a href="#projects">{{ data.ui.projects }}</a>
+        <a href="#contact">{{ data.ui.contact }}</a>
       </nav>
-    </header>
+      <nav class="languages" aria-label="Language selection">
+        <a href="{{ routes.en }}" {% if code == 'en' %}aria-current="page"{% endif %}>EN</a>
+        <a href="{{ routes.de }}" {% if code == 'de' %}aria-current="page"{% endif %}>DE</a>
+        <a href="{{ routes.ar }}" {% if code == 'ar' %}aria-current="page"{% endif %}>AR</a>
+      </nav>
+    </div>
+  </header>
 
-    <main class="resume-main">
-      <section class="resume-document" aria-labelledby="resume-heading">
-        <div class="resume-document-header">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> RESUME</p>
-            <h1 id="resume-heading">My resume<span>.</span></h1>
-          </div>
-          <div class="resume-actions" aria-label="Resume PDF actions">
-            <a class="resume-action resume-action-primary" href="/static/resume.pdf" target="_blank" rel="noopener">Open PDF in new tab</a>
-            <a class="resume-action" href="/static/resume.pdf" download="resume.pdf">Download PDF</a>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">{{ data.location }}</p>
+          <h1>{{ data.name }}</h1>
+          <p class="headline">{{ data.headline }}</p>
+          <p class="summary">{{ data.summary }}</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">{{ data.ui.contact }}</a>
+            {% if code == 'en' %}
+            <a class="button button-secondary" href="/resume-data/pdf/en.pdf" download>CV — English PDF</a>
+            <a class="button button-secondary" href="/resume-data/docx/en.docx" download>CV — English DOCX</a>
+            {% elif code == 'de' %}
+            <a class="button button-secondary" href="/resume-data/pdf/de.pdf" download>Lebenslauf — PDF</a>
+            <a class="button button-secondary" href="/resume-data/docx/de.docx" download>Lebenslauf — DOCX</a>
+            {% endif %}
           </div>
         </div>
-        <div class="resume-pdf-frame">
-          <iframe class="resume-pdf" src="/static/resume.pdf" title="Resume PDF preview"></iframe>
-        </div>
-        <p class="resume-pdf-fallback">If the preview is unavailable in your browser, <a href="/static/resume.pdf">open the resume PDF</a>.</p>
-      </section>
+        <figure class="portrait">
+          <img src="/static/avatar-placeholder.svg" alt="{{ data.name }} — profile photo placeholder">
+          <figcaption>{{ data.location }}</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      {% include "_chat_widget.html" %}
-      <footer class="site-footer"><span>BUILT WITH CURIOSITY</span><span>PROJECT SHOWCASE <span class="footer-star">✳</span></span></footer>
-    </main>
-  </body>
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">{{ data.ui.profile }}</p><h2>{{ data.ui.expertise }}</h2></div>
+        <div class="competency-grid">
+          {% for group in data.competencies %}
+          <article class="card"><h3>{{ group.title }}</h3><ul>{% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}</ul></article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section section-tint">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">{{ data.ui.resume }}</p><h2>{{ data.ui.experience }}</h2></div>
+        <div class="timeline">
+          {% for item in data.experience %}
+          <article class="timeline-item">
+            <div class="timeline-date">{{ item.period }}</div>
+            <div class="timeline-body"><p class="muted">{{ item.location }}</p><h3>{{ item.role }}</h3><h4>{{ item.company }}</h4><p>{{ item.summary }}</p></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">{{ data.ui.projects }}</p><h2>{{ data.ui.selectedProjects }}</h2></div>
+        <div class="project-grid">
+          {% for project in data.projects %}
+          <article class="project-card">
+            <div class="project-index">{{ "%02d"|format(loop.index) }}</div>
+            <p class="muted">{{ project.company }}</p>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.overview }}</p>
+            <a class="text-link" href="/{{ code }}/projects/{{ project.slug }}/">{{ data.ui.viewProject }} <span aria-hidden="true">→</span></a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tint">
+      <div class="container two-column">
+        <article>
+          <div class="section-heading"><p class="eyebrow">{{ data.ui.education }}</p><h2>{{ data.ui.education }}</h2></div>
+          {% for item in data.education %}<div class="credential"><h3>{{ item.qualification }}</h3><p>{{ item.institution }}</p><p class="muted">{{ item.year }}</p></div>{% endfor %}
+        </article>
+        <article>
+          <div class="section-heading"><p class="eyebrow">{{ data.ui.certifications }}</p><h2>{{ data.ui.certifications }}</h2></div>
+          {% for item in data.certifications %}<div class="credential"><h3>{{ item }}</h3></div>{% endfor %}
+          <h3 class="subheading">{{ data.ui.languages }}</h3>
+          <div class="language-list">{% for item in data.languages %}<span><strong>{{ item.name }}</strong> · {{ item.level }}</span>{% endfor %}</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-panel">
+        <div><p class="eyebrow">{{ data.ui.contact }}</p><h2>{{ data.name }}</h2><p>{{ data.location }}</p></div>
+        <address>
+          {% if data.contact.email %}<a href="mailto:{{ data.contact.email }}">{{ data.contact.email }}</a>{% endif %}
+          {% if data.contact.phone %}<a href="tel:{{ data.contact.phone|replace(' ','') }}">{{ data.contact.phone }}</a>{% endif %}
+          {% if data.contact.linkedin %}<a href="{{ data.contact.linkedin }}" rel="me">LinkedIn</a>{% endif %}
+          {% if data.contact.residence %}<span>{{ data.contact.residence }}</span>{% endif %}
+        </address>
+      </div>
+      {% if data._extractedText is defined %}
+      <div class="container source-note"><h2>{{ data.ui.sourceText }}</h2><p>{{ data.ui.sourceTextHint }}</p><pre>{{ data._extractedText }}</pre></div>
+      {% endif %}
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap"><span>{{ data.ui.footer }}</span><span>{{ data.ui.source }}: {{ active_format | upper }}</span></div></footer>
+</body>
 </html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ code }}" dir="{{ meta.dir }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ project.title }} — {{ data.name }}</title>
+  <meta name="description" content="{{ project.overview }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ base_url }}/en/projects/{{ project.slug }}/">
+  <link rel="alternate" hreflang="de" href="{{ base_url }}/de/projects/{{ project.slug }}/">
+  <link rel="alternate" hreflang="ar" href="{{ base_url }}/ar/projects/{{ project.slug }}/">
+  <link rel="stylesheet" href="/static/site.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CreativeWork","name":{{ project.title|tojson }},"description":{{ project.overview|tojson }},"author":{"@type":"Person","name":{{ data.name|tojson }}}}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a class="brand" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}"><span class="brand-mark">TS</span><span>{{ data.name }}</span></a>
+      <nav class="languages" aria-label="Language selection">
+        <a href="/en/projects/{{ project.slug }}/">EN</a>
+        <a href="/de/projects/{{ project.slug }}/">DE</a>
+        <a href="/ar/projects/{{ project.slug }}/">AR</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="project-hero">
+      <div class="container">
+        <a class="text-link" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}">← {{ data.ui.back }}</a>
+        <p class="eyebrow">{{ data.ui.projectDetail }}</p>
+        <h1>{{ project.title }}</h1>
+        <p class="project-lead">{{ project.overview }}</p>
+      </div>
+    </header>
+    <section class="section">
+      <div class="container project-layout">
+        <aside class="project-facts">
+          <dl>
+            <div><dt>{{ data.ui.company }}</dt><dd>{{ project.company }}</dd></div>
+            {% if project.client %}<div><dt>{{ data.ui.client }}</dt><dd>{{ project.client }}</dd></div>{% endif %}
+            {% if project.period %}<div><dt>{{ data.ui.period }}</dt><dd>{{ project.period }}</dd></div>{% endif %}
+            {% if project.team %}<div><dt>{{ data.ui.team }}</dt><dd>{{ project.team }}</dd></div>{% endif %}
+            {% if project.role %}<div><dt>{{ data.ui.role }}</dt><dd>{{ project.role }}</dd></div>{% endif %}
+          </dl>
+        </aside>
+        <div class="project-content">
+          <section><h2>{{ data.ui.overview }}</h2><p>{{ project.overview }}</p></section>
+          {% if project.responsibilities %}
+          <section><h2>{{ data.ui.contribution }}</h2><ul>{% for item in project.responsibilities %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          {% endif %}
+          {% if project.technologies %}
+          <section><h2>{{ data.ui.environment }}</h2><div class="tag-list">{% for item in project.technologies %}<span>{{ item }}</span>{% endfor %}</div></section>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-wrap"><span>{{ data.ui.footer }}</span><span>{{ data.ui.source }}: {{ active_format | upper }}</span></div></footer>
+</body>
+</html>

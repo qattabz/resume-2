@@ -1,0 +1,12 @@
+{
+  "activeFormat": "json",
+  "activeFiles": {
+    "en": "resume-data/json/en.json",
+    "de": "resume-data/json/de.json",
+    "ar": "resume-data/json/ar.json"
+  },
+  "site": {
+    "baseUrl": "https://www.tajammulshah.com",
+    "port": 8765
+  }
+}
