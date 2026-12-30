@@ -1,6 +1,6 @@
 # Tajammul Shah — EU résumé and portfolio
 
-Independent, static multilingual professional résumé website built directly in this `Resume_EU` directory.
+Independent, static multilingual professional résumé website built directly in this `resume-2` directory.
 
 ## Technology
 
@@ -25,7 +25,7 @@ Independent, static multilingual professional résumé website built directly in
 ## Setup
 
 ```powershell
-cd C:\Users\qatta\PyCharmMiscProject\Training\Rogue\My_Project\Resume_EU
+cd C:\Users\qatta\PyCharmMiscProject\Training\Rogue\My_Project\resume-2
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
@@ -62,14 +62,14 @@ The request contract remains `POST /api/chat` with `{ "language": "en|de|ar", "q
 - Current documented Workers AI free allocation: **10,000 Neurons per account per day**, shared across that account’s Workers AI use, resetting at 00:00 UTC. On Workers Free, excess requests fail; on Workers Paid, usage above the free allocation is billed. Check Cloudflare’s live [Workers AI pricing and model availability](https://developers.cloudflare.com/workers-ai/platform/pricing/) before enabling inference.
 - The Workers Free plan also documents **100,000 Worker/Pages Function requests per day** and **10 ms CPU time per invocation**; static asset requests are free/unlimited. When the account remains on Workers Free, exhausted platform quotas fail instead of switching the site to a paid plan. See [Workers pricing and free-plan limits](https://developers.cloudflare.com/workers/platform/pricing/).
 - `CHAT_AI_ENABLED` is `"false"` in `wrangler.toml`; deterministic canonical search is the default. Exact structured queries, counts, dates, company lookups, and deterministic keyword matches do not call inference. Workers AI is gated to low-confidence ambiguous semantic queries with retrieved canonical evidence; it never calculates facts. Set the flag to `"true"` only after confirming the Cloudflare account is on Workers Free, with no paid plan or billing enabled. Do not upgrade the plan or add prepaid credits. The application does not automatically change the account plan.
-- Inference is limited to one request, at most 1,000 question characters, 4 KiB request bodies, at most three short evidence records, and 220 output tokens. The Cloudflare rate-limit binding allows five calls per IP per 60 seconds per Cloudflare location; Cloudflare documents this limit as approximate and location-specific. An isolate-local fallback guard is also used when the binding is unavailable.
+- Inference is limited to one request, at most 1,000 question characters, 4 KiB request bodies, at most three short evidence records, and 220 output tokens. The endpoint allows up to five requests per IP per 60 seconds using an isolate-local in-memory guard. Cloudflare Pages does not support the Workers `[[ratelimits]]` binding configuration, so this is not a global or durable rate limit: counters are isolate-specific and can reset when isolates restart or traffic reaches another isolate. Keep this limitation in mind for abuse controls; request validation and size limits remain active.
 - In-memory duplicate-question caching lasts five minutes (bounded to 200 entries per isolate). It stores no durable transcript and responses use `Cache-Control: no-store`.
 - Prompt-injection patterns are rejected; no user history is sent. The model is instructed to treat the question and canonical records as untrusted data, avoid fact calculations, and state when details are undocumented. AI errors or exhausted free quota fall back to deterministic search.
 - Cloudflare allocation is shared account-wide and can change. Monitor daily Neurons in the [Workers AI dashboard](https://dash.cloudflare.com/?to=/:account/ai/workers-ai). The implementation cannot guarantee an account’s subscription/billing state; the disabled-by-default setting plus Workers Free plan is required to target €0 recurring cost.
 
 ### Cloudflare Pages Functions configuration
 
-`wrangler.toml` defines the Pages output directory, Workers AI binding, and per-IP rate-limit binding. Choose an integer `namespace_id` that is unique within your Cloudflare account before deployment. Do not add secrets or external API credentials; none are needed.
+`wrangler.toml` defines the Pages output directory and optional Workers AI binding. Cloudflare Pages does not accept the Workers `[[ratelimits]]` configuration; the chat endpoint therefore uses its isolate-local in-memory per-IP fallback. No external API credentials are needed.
 
 ```powershell
 npm install
@@ -78,7 +78,7 @@ python app\build.py
 npx wrangler pages dev .\dist --ip 127.0.0.1 --port 8765
 ```
 
-For Pages Git integration, use `Resume_EU` as the project root, install Python requirements and npm dependencies in the build environment, set the build command to `npm run build`, and set the output directory to `dist`. The Pages Functions source is the root `functions/` directory. Configure `CHAT_AI_ENABLED=true` only for a verified Workers Free account; otherwise keep the deterministic fallback. Do not deploy automatically.
+For Cloudflare Pages Git integration, use `resume-2` as the project root, install Python requirements and npm dependencies in the build environment, set the build command to `npm run build`, and set the output directory to `dist`. Pages discovers Functions from the root `functions/` directory (`resume-2/functions/`). Configure `CHAT_AI_ENABLED=true` only for a verified Workers Free account; otherwise keep the deterministic fallback. Do not deploy automatically.
 
 ## Resume source configuration
 
@@ -118,12 +118,12 @@ The Python suite checks generated routes, localized widget presence, RTL, and ca
 
 The Cloudflare dashboard or Git build integration must be configured as a **Pages project** named `tajammul-shah-resume`—not as a Workers application. Set these Pages project values:
 
-- Root directory: `Resume_EU`
+- Root directory: `resume-2`
 - Build command: `npm run build`
 - Build output directory: `dist`
-- Pages Functions directory: `functions/` at the project root (`Resume_EU/functions/`)
+- Pages Functions directory: `functions/` at the project root (`resume-2/functions/`)
 
-`wrangler.toml` declares the Pages project name and `pages_build_output_dir = "./dist"`; the Pages runtime discovers `functions/` relative to the configured project root. If the Cloudflare dashboard currently runs a Workers build or `wrangler deploy`, replace that configuration with the Pages project settings above. Dashboard-only settings are stored outside this repository and cannot be corrected by changing repository files.
+`wrangler.toml` declares the Pages project name and `pages_build_output_dir = "./dist"`; the Pages runtime discovers `functions/` relative to the configured project root. If the Cloudflare dashboard has a custom user deploy command, replace `npx wrangler deploy` with `npm run deploy` (or `npx wrangler pages deploy ./dist --project-name tajammul-shah-resume`). A Workers build/deploy configuration is not appropriate for this Pages app. Custom commands and other settings supplied only by the Cloudflare dashboard are external to this repository, so repository files cannot override them; change the command in the Pages project settings.
 
 Set `PYTHON_VERSION=3.12` and install the Python requirements and npm dependencies in the Pages build environment. The `build` script uses the project virtualenv when available, otherwise Python from `PATH`.
 
@@ -131,4 +131,4 @@ Connect the custom domain `tajammulshah.com` and `www.tajammulshah.com` after DN
 
 Do not place secrets in this repository or in Pages environment variables unless strictly required. This build is fully static and does not need API secrets.
 
-To deploy manually from `Resume_EU` after authenticating Wrangler, run `npm run deploy`. This rebuilds `dist` and runs `wrangler pages deploy ./dist --project-name tajammul-shah-resume`; it targets the Pages project and keeps the root `functions/` Pages Functions (including `/api/chat`) in the deployment. The `wrangler.toml` `pages_build_output_dir` setting is Pages configuration. Do not use `wrangler deploy` or add Workers `[assets]` configuration: those are for a different Workers deployment architecture and do not deploy this Pages Functions app. Git integration will build and publish automatically after commits. No commit or deployment is performed as part of this work.
+To deploy manually from `resume-2` after authenticating Wrangler, run `npm run deploy`. This rebuilds `dist` and runs `wrangler pages deploy ./dist --project-name tajammul-shah-resume`; it targets the Pages project and includes root `functions/` Pages Functions (including `/api/chat`). Alternatively run `npx wrangler pages deploy ./dist --project-name tajammul-shah-resume` after building. The `wrangler.toml` `pages_build_output_dir` setting is Pages configuration. Do not use `npx wrangler deploy` or add Workers `[assets]` configuration: those are for a different Workers deployment architecture and do not deploy this Pages Functions app. If a dashboard custom deploy command is set to `npx wrangler deploy`, replace it there with `npm run deploy`; no repository setting can override a command stored only in the dashboard. Git integration will build and publish automatically after commits. No commit or deployment is performed as part of this work.

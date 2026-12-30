@@ -1,5 +1,5 @@
 # This project is deployed as Cloudflare Pages, not as a standalone Worker.
-# Pages project root: Resume_EU; build command: npm run build.
+# Pages project root: resume-2; build command: npm run build.
 # Pages Functions are discovered from ./functions relative to this project root.
 name = "tajammul-shah-resume"
 pages_build_output_dir = "./dist"
@@ -11,11 +11,3 @@ CHAT_AI_ENABLED = "false"
 
 [ai]
 binding = "AI"
-
-[[ratelimits]]
-name = "CHAT_RATE_LIMIT"
-namespace_id = "6385917"
-
-  [ratelimits.simple]
-  limit = 5
-  period = 60
