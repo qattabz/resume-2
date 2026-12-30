@@ -1,0 +1,76 @@
+AI-POWERED PROFESSIONAL RESUME ASSISTANT
+
+Implement a multilingual AI-powered recruiter assistant integrated into the new résumé website.
+
+Architecture
+
+Use Cloudflare's free-tier services wherever possible:
+
+Cloudflare Pages for website hosting.
+Cloudflare Workers for secure chatbot API processing.
+Cloudflare Workers AI for language model inference.
+JSON-based résumé and project knowledge base.
+Optional Cloudflare KV or other free-tier storage where justified.
+Languages
+
+Support:
+
+English.
+German.
+Arabic with RTL support.
+
+Automatically detect the conversation language or allow the visitor to select it.
+
+AI functionality
+
+The assistant must answer questions about:
+
+Professional experience.
+Career history.
+Technical expertise.
+Education.
+Certifications.
+Professional skills.
+Projects and achievements.
+Industry experience.
+Leadership and management experience.
+
+Use the supplied résumé and verified project information as the authoritative knowledge source.
+
+Never fabricate qualifications, experience, dates, responsibilities, or achievements.
+
+When information is unavailable, clearly communicate that the information is not documented.
+
+Recruiter experience
+
+Provide suggested questions, conversational responses, links to relevant portfolio pages, and downloadable CV references.
+
+The chatbot should be accessible from every language version and provide a professional, unobtrusive interface.
+
+Cost restrictions – MANDATORY
+
+The entire implementation must operate within Cloudflare's available free-tier allocations.
+
+Do not use paid OpenAI API services.
+Do not require paid third-party AI subscriptions.
+Do not select AI models requiring paid billing.
+Monitor Workers AI daily Neuron consumption.
+Implement request limits and abuse protection.
+Implement caching where appropriate.
+Provide a fallback résumé search mechanism when AI usage is unavailable.
+Do not automatically upgrade any Cloudflare plan.
+Do not enable paid services or incur charges without explicit authorization.
+Security
+Keep API processing server-side.
+Never expose private credentials.
+Validate and limit incoming requests.
+Protect against prompt injection.
+Restrict AI responses to the professional knowledge base.
+Avoid collecting unnecessary recruiter personal information.
+Delivery
+
+Document the architecture, model selection, free-tier limitations, deployment configuration, and cost-control mechanisms.
+
+Verify that the chatbot works in all three languages before declaring the feature complete.
+
+The target recurring Cloudflare infrastructure and AI cost is €0/month, subject to the applicable free-tier limits and availability.

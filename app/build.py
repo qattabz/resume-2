@@ -9,6 +9,7 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from docx import Document
 from pypdf import PdfReader
+from canonical import build_canonical
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,7 +60,7 @@ def read_docx(path: Path) -> str:
 
 def normalize_extracted_text(text: str, language: str) -> dict:
     return {
-        "name": "Tajammul Shah",
+        "name": {"en": "Tajammul Shah", "de": "Tajammul Shah", "ar": "تجمل شاه"}[language],
         "headline": "",
         "location": "",
         "contact": {},
@@ -140,6 +141,14 @@ def main() -> None:
     resume_template = env.get_template("resume.html")
     project_template = env.get_template("project.html")
     data_by_language = {code: load_source(code) for code in LANG}
+    extensions = {"json": "json", "yaml": "yml", "toml": "toml", "pdf": "pdf", "docx": "docx"}
+    source_paths = {
+        code: CONFIG["activeFiles"].get(code) or
+        f"resume-data/{CONFIG['activeFormat'].lower()}/{code}.{extensions[CONFIG['activeFormat'].lower()]}"
+        for code in LANG
+    }
+    canonical = build_canonical(data_by_language, source_paths)
+    write(ROOT / "resume-data" / "canonical.json", json.dumps(canonical, ensure_ascii=False, indent=2) + "\n")
 
     for code, meta in LANG.items():
         data = data_by_language[code]
@@ -178,6 +187,9 @@ def main() -> None:
             write(DIST / code / "projects" / slug / "index.html", page)
 
     shutil.copytree(ROOT / "static", DIST / "static", dirs_exist_ok=True)
+    shutil.copytree(ROOT / "resume-data" / "json", DIST / "resume-data" / "json", dirs_exist_ok=True)
+    write(DIST / "resume-data" / "canonical.json", json.dumps(canonical, ensure_ascii=False, indent=2) + "\n")
+    shutil.copy2(ROOT / "resume-data" / "search-synonyms.json", DIST / "resume-data" / "search-synonyms.json")
     for source_dir in (ROOT / "resume-data" / "pdf", ROOT / "resume-data" / "docx"):
         if source_dir.exists():
             shutil.copytree(source_dir, DIST / "resume-data" / source_dir.name, dirs_exist_ok=True)

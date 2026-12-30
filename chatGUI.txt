@@ -1,0 +1,122 @@
+Redesign the existing AI Resume Chatbot GUI to establish a clear visual hierarchy.
+
+IMPORTANT: This is a GUI/UX improvement, not a complete chatbot rewrite.
+
+Do not modify the existing AI model, API integration, backend processing, knowledge base, conversation logic, or multilingual functionality unless strictly necessary for the GUI improvement.
+
+1. Main objective
+
+The conversation/output area must become the dominant visual component.
+
+The current problem is that Input, Suggested Questions, and Output receive approximately equal screen space, making AI responses difficult to see.
+
+Correct this imbalance.
+
+2. Layout proportions
+
+Use the following approximate space distribution:
+
+Conversation/output: 70%.
+Suggested questions: 15%.
+Input: 15%.
+
+Use a flexible layout rather than fixed pixel heights.
+
+3. Conversation/output area
+Allocate the majority of available vertical space.
+Improve text readability.
+Use 15–16px body text on desktop.
+Add appropriate message padding and spacing.
+Visually distinguish AI and visitor messages.
+Use a subtle background contrast.
+Enable independent vertical scrolling.
+Automatically scroll to the latest message.
+Ensure long AI responses remain readable.
+Avoid clipping or hiding generated responses.
+4. Suggested questions
+Reduce their overall height.
+Display compact clickable chips.
+Show a maximum of 3–5 suggestions initially.
+Allow responsive wrapping.
+Keep suggestions visually secondary.
+5. Input area
+Position the input at the bottom of the chatbot.
+Keep it visible while conversation content scrolls.
+Provide a wider text input and clearly visible send button.
+Support Enter to send and Shift+Enter for a new line.
+Ensure mobile usability.
+6. Responsive behaviour
+
+Desktop:
+
+Conversation area should dominate the available height.
+
+Tablet:
+
+Preserve conversation visibility and compact suggestions.
+
+Mobile:
+
+Prioritize conversation visibility.
+Keep the input accessible.
+Prevent the virtual keyboard from hiding the input.
+Avoid excessive scrolling between chatbot sections.
+7. Design quality
+
+Use professional typography, balanced whitespace, accessible contrast, consistent borders, and restrained colours consistent with the résumé website.
+
+8. Technical restrictions
+Inspect the existing chatbot components before editing.
+Reuse the current functional chatbot integration.
+Do not create duplicate components unnecessarily.
+Do not introduce unnecessary dependencies.
+Do not break English, German, or Arabic support.
+Preserve Arabic RTL functionality.
+Do not modify unrelated website components.
+9. Verification
+
+Test:
+
+Short AI responses.
+Long AI responses.
+Multiple consecutive messages.
+Suggested-question selection.
+Input submission.
+Desktop, tablet, and mobile layouts.
+English, German, and Arabic presentation.
+
+The final result must make the AI conversation immediately visible and substantially more prominent than the suggested questions and input controls.
+
+Specific design improvements
+A. Output area – highest priority
+Increase its height substantially.
+
+Use a contrasting background for AI responses.
+
+Make response text larger and easier to read (15–16px).
+
+Add comfortable line spacing.
+
+Distinguish user messages from AI messages.
+
+Enable independent vertical scrolling.
+
+Automatically scroll to the latest response.
+
+B. Suggested questions – compact
+Display small clickable chips.
+
+Use two or three columns depending on screen width.
+
+Limit the initial suggestions to 3–5.
+
+Allow suggestions to change based on conversation context.
+
+C. Input area – fixed at bottom
+Make the text input wider.
+
+Use a clear send button.
+
+Support Enter to send and Shift+Enter for a new line.
+
+Keep the input visible while conversations scroll.

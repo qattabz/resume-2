@@ -1,0 +1,3360 @@
+{
+  "schemaVersion": 1,
+  "sourceReferences": [
+    {
+      "language": "en",
+      "path": "resume-data/json/en.json"
+    },
+    {
+      "language": "de",
+      "path": "resume-data/json/de.json"
+    },
+    {
+      "language": "ar",
+      "path": "resume-data/json/ar.json"
+    }
+  ],
+  "profile": {
+    "id": "profile:main",
+    "sourceReferences": [
+      {
+        "language": "en",
+        "path": "resume-data/json/en.json"
+      },
+      {
+        "language": "de",
+        "path": "resume-data/json/de.json"
+      },
+      {
+        "language": "ar",
+        "path": "resume-data/json/ar.json"
+      }
+    ],
+    "localized": {
+      "en": {
+        "name": "Tajammul Shah",
+        "headline": "Test Manager | System Validation | Software Test & Verification Engineer",
+        "location": "Nuremberg, Bavaria, Germany",
+        "summary": "ISTQB-certified software test and verification manager with 15+ years of experience in embedded ECU software, system validation and internationally distributed team leadership. Experienced across the V-model and product lifecycle: test strategy and planning, effort and cost estimation, risk management, stakeholder coordination, verification evidence and release readiness. Strong background in functional safety (ISO 26262), SOTIF (ISO 21448), automotive cybersecurity (ISO/SAE 21434; UN R155/R156), secure boot, firmware updates and vehicle communication.",
+        "contact": {
+          "phone": "+49 151 29611061",
+          "email": "shah.tajammul.shah@gmail.com",
+          "linkedin": "https://www.linkedin.com/in/tajammul-shah/",
+          "residence": "Permanent residence permit (Niederlassungserlaubnis)",
+          "driving": "Driving licence: Class B"
+        }
+      },
+      "de": {
+        "name": "Tajammul Shah",
+        "headline": "Testmanager | Systemvalidierung | Softwaretest & Verifikation",
+        "location": "Nürnberg, Bayern, Deutschland",
+        "summary": "ISTQB-zertifizierter Software-Test- und Verifikationsmanager mit mehr als 15 Jahren Erfahrung in Embedded-ECU-Software, Systemvalidierung und der Führung international verteilter Teams. Erfahrung entlang des V-Modells und des gesamten Produktlebenszyklus: Teststrategie und -planung, Aufwands- und Kostenschätzung, Risikomanagement, Stakeholder-Koordination, Verifikationsnachweise und Freigabebereitschaft. Fundierte Kenntnisse in funktionaler Sicherheit (ISO 26262), SOTIF (ISO 21448), Automotive Cybersecurity (ISO/SAE 21434; UN R155/R156), Secure Boot, Firmware-Updates und Fahrzeugkommunikation.",
+        "contact": {
+          "phone": "+49 151 29611061",
+          "email": "shah.tajammul.shah@gmail.com",
+          "linkedin": "https://www.linkedin.com/in/tajammul-shah/",
+          "residence": "Niederlassungserlaubnis",
+          "driving": "Führerschein Klasse B"
+        }
+      },
+      "ar": {
+        "name": "تجمل شاه",
+        "headline": "مدير اختبارات | التحقق من الأنظمة | هندسة اختبار البرمجيات والتحقق",
+        "location": "نورمبرغ، بافاريا، ألمانيا",
+        "summary": "مدير اختبار وتحقيق برمجيات معتمد من ISTQB، بخبرة تتجاوز 15 عاماً في برمجيات وحدات التحكم المدمجة، والتحقق من الأنظمة، وقيادة فرق عمل دولية موزعة. خبرة واسعة في منهجية V ومرحلة دورة حياة المنتج، تشمل استراتيجية التخطيط للاختبارات، تقدير الجهد والتكلفة، إدارة المخاطر، تنسيق أصحاب المصلحة، أدلة التحقق، وجاهزية الإصدار. خبرة قوية في السلامة الوظيفية ISO 26262، وSOTIF، وأمن السيارات، والإقلاع الآمن، وتحديثات البرمجيات واتصالات المركبات.",
+        "contact": {
+          "phone": "+49 151 29611061",
+          "email": "shah.tajammul.shah@gmail.com",
+          "linkedin": "https://www.linkedin.com/in/tajammul-shah/",
+          "residence": "تصريح إقامة دائم (Niederlassungserlaubnis)",
+          "driving": "رخصة قيادة: الفئة B"
+        }
+      }
+    }
+  },
+  "companies": [
+    {
+      "id": "company:valeo-eautomotive-gmbh",
+      "names": {
+        "en": "Valeo eAutomotive GmbH",
+        "de": "Valeo eAutomotive GmbH",
+        "ar": "Valeo eAutomotive GmbH"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:k-tronics-gmbh-elektrobit-automotive-gmbh",
+      "names": {
+        "en": "K-TRONICS GmbH / Elektrobit Automotive GmbH",
+        "de": "K-TRONICS GmbH / Elektrobit Automotive GmbH",
+        "ar": "K-TRONICS GmbH / Elektrobit Automotive GmbH"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:ambigai-consultancy-services-gmbh-continental-ag",
+      "names": {
+        "en": "AMBIGAI Consultancy Services GmbH / Continental AG",
+        "de": "AMBIGAI Consultancy Services GmbH / Continental AG",
+        "ar": "AMBIGAI Consultancy Services GmbH / Continental AG"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:cognizant-technology-solutions",
+      "names": {
+        "en": "Cognizant Technology Solutions",
+        "de": "Cognizant Technology Solutions",
+        "ar": "Cognizant Technology Solutions"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:magneti-marelli-um",
+      "names": {
+        "en": "Magneti Marelli UM",
+        "de": "Magneti Marelli UM",
+        "ar": "Magneti Marelli UM"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:kpit-cummins-info-systems-ltd-lear-corporation",
+      "names": {
+        "en": "KPIT Cummins Info Systems Ltd. / Lear Corporation",
+        "de": "KPIT Cummins Info Systems Ltd. / Lear Corporation",
+        "ar": "KPIT Cummins Info Systems Ltd. / Lear Corporation"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:volkswagen-vw",
+      "names": {
+        "en": "Volkswagen (VW)",
+        "de": "Volkswagen (VW)",
+        "ar": "فولكسفاغن"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:elektrobit-internal",
+      "names": {
+        "en": "Elektrobit (internal)",
+        "de": "Elektrobit (intern)",
+        "ar": "Elektrobit"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:jatco",
+      "names": {
+        "en": "JATCO",
+        "de": "JATCO",
+        "ar": "JATCO"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:fiat-chrysler",
+      "names": {
+        "en": "Fiat Chrysler",
+        "de": "Fiat Chrysler",
+        "ar": "Fiat Chrysler"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:porsche",
+      "names": {
+        "en": "Porsche",
+        "de": "Porsche",
+        "ar": "بورشه"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "company:jaguar-land-rover",
+      "names": {
+        "en": "Jaguar Land Rover",
+        "de": "Jaguar Land Rover",
+        "ar": "Jaguar Land Rover"
+      },
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    }
+  ],
+  "employment": [
+    {
+      "id": "employment:vw-e-drive-inverter",
+      "companyId": "company:valeo-eautomotive-gmbh",
+      "projectId": "project:vw-e-drive-inverter",
+      "startDate": {
+        "year": 2019,
+        "month": 5,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2026,
+        "month": 12,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "Valeo eAutomotive GmbH",
+          "role": "Software Test Engineer / Group Test Manager, BSW",
+          "period": "May 2019 – December 2026",
+          "location": "Erlangen, Germany",
+          "summary": "Lead an eight-person test team for VW inverter software across AUTOSAR and non-AUTOSAR components; own test planning, effort and cost estimation, risk tracking and progress reporting."
+        },
+        "de": {
+          "company": "Valeo eAutomotive GmbH",
+          "role": "Software Test Engineer / Gruppen-Testmanager, BSW",
+          "period": "Mai 2019 – Dezember 2026",
+          "location": "Erlangen, Deutschland",
+          "summary": "Leitung eines achtköpfigen Testteams für VW-Invertersoftware mit AUTOSAR- und Nicht-AUTOSAR-Komponenten; verantwortlich für Testplanung, Aufwand und Kosten, Risikoverfolgung und Fortschrittsberichte."
+        },
+        "ar": {
+          "company": "Valeo eAutomotive GmbH",
+          "role": "مهندس اختبار برمجيات / مدير مجموعة الاختبارات – BSW",
+          "period": "مايو 2019 – ديسمبر 2026",
+          "location": "إرلانغن، ألمانيا",
+          "summary": "قيادة فريق اختبار من ثمانية أشخاص لبرمجيات عاكسات فولكسفاغن عبر مكونات AUTOSAR وغير AUTOSAR، مع مسؤولية التخطيط وتقدير الجهد والتكلفة وتتبع المخاطر والتقارير."
+        }
+      }
+    },
+    {
+      "id": "employment:software-over-the-air",
+      "companyId": "company:k-tronics-gmbh-elektrobit-automotive-gmbh",
+      "projectId": "project:software-over-the-air",
+      "startDate": {
+        "year": 2018,
+        "month": 9,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2019,
+        "month": 4,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "K-TRONICS GmbH / Elektrobit Automotive GmbH",
+          "role": "External Consultant / Test Manager",
+          "period": "September 2018 – April 2019",
+          "location": "Erlangen, Germany",
+          "summary": "Coordinated a seven-person team validating cloud, web-interface and vehicle-gateway software; planned system and software verification and maintained test evidence for acceptance."
+        },
+        "de": {
+          "company": "K-TRONICS GmbH / Elektrobit Automotive GmbH",
+          "role": "Externer Berater / Testmanager",
+          "period": "September 2018 – April 2019",
+          "location": "Erlangen, Deutschland",
+          "summary": "Koordination eines siebenköpfigen Teams zur Validierung von Cloud-, Webinterface- und Fahrzeug-Gateway-Software; Planung der System- und Softwareverifikation sowie Pflege der Nachweise für die Abnahme."
+        },
+        "ar": {
+          "company": "K-TRONICS GmbH / Elektrobit Automotive GmbH",
+          "role": "استشاري خارجي / مدير اختبارات",
+          "period": "سبتمبر 2018 – أبريل 2019",
+          "location": "إرلانغن، ألمانيا",
+          "summary": "تنسيق فريق من سبعة أشخاص للتحقق من برمجيات السحابة وواجهة الويب وبوابة المركبة، وتخطيط التحقق البرمجي والنظامي وحفظ أدلة القبول."
+        }
+      }
+    },
+    {
+      "id": "employment:jatco-hydraulic-validation",
+      "companyId": "company:ambigai-consultancy-services-gmbh-continental-ag",
+      "projectId": "project:jatco-hydraulic-validation",
+      "startDate": {
+        "year": 2017,
+        "month": 12,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2018,
+        "month": 8,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "AMBIGAI Consultancy Services GmbH / Continental AG",
+          "role": "External Consultant / Test Manager",
+          "period": "December 2017 – August 2018",
+          "location": "Nuremberg, Germany",
+          "summary": "Led distributed testing and HIL-bench lifecycle activities for JATCO; integrated ECUs and configured hydraulic/PQI test setups for functional, endurance and climate-chamber validation."
+        },
+        "de": {
+          "company": "AMBIGAI Consultancy Services GmbH / Continental AG",
+          "role": "Externer Berater / Testmanager",
+          "period": "Dezember 2017 – August 2018",
+          "location": "Nürnberg, Deutschland",
+          "summary": "Leitung verteilter Tests und des HIL-Teststand-Lebenszyklus für JATCO; Steuergeräteintegration und hydraulische/PQI-Testaufbauten für Funktions-, Dauer- und Klimakammertests."
+        },
+        "ar": {
+          "company": "AMBIGAI Consultancy Services GmbH / Continental AG",
+          "role": "استشاري خارجي / مدير اختبارات",
+          "period": "ديسمبر 2017 – أغسطس 2018",
+          "location": "نورمبرغ، ألمانيا",
+          "summary": "قيادة الاختبارات الموزعة وأنشطة دورة حياة منصات HIL لشركة JATCO، ودمج وحدات ECU وتكوين مختبرات الهيدروليك للتحقق الوظيفي والدوام والبيئي."
+        }
+      }
+    },
+    {
+      "id": "employment:fiat-chrysler-system-validation",
+      "companyId": "company:cognizant-technology-solutions",
+      "projectId": "project:fiat-chrysler-system-validation",
+      "startDate": {
+        "year": 2013,
+        "month": 3,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2017,
+        "month": 4,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "Cognizant Technology Solutions",
+          "role": "Project Associate",
+          "period": "March 2013 – April 2017",
+          "location": "Chennai, India",
+          "summary": "Validated vehicle functions across a 42-ECU dSPACE simulator; developed and automated test cases, UDS diagnostics and network-management tests, and performed MATLAB/Simulink MIL verification."
+        },
+        "de": {
+          "company": "Cognizant Technology Solutions",
+          "role": "Project Associate",
+          "period": "März 2013 – April 2017",
+          "location": "Chennai, Indien",
+          "summary": "Validierung von Fahrzeugfunktionen auf einem dSPACE-Simulator mit 42 Steuergeräten; Entwicklung und Automatisierung von Testfällen, UDS-Diagnose- und Netzwerkmanagementtests sowie MATLAB/Simulink-MIL-Verifikation."
+        },
+        "ar": {
+          "company": "Cognizant Technology Solutions",
+          "role": "زميل مشروع",
+          "period": "مارس 2013 – أبريل 2017",
+          "location": "تشيناي، الهند",
+          "summary": "التحقق من وظائف المركبة عبر محاكاة dSPACE تضم 42 وحدة ECU، وتطوير الاختبارات وأتمتها واختبارات التشخيص UDS وإدارة الشبكة والتحقق MIL."
+        }
+      }
+    },
+    {
+      "id": "employment:porsche-instrument-cluster",
+      "companyId": "company:magneti-marelli-um",
+      "projectId": "project:porsche-instrument-cluster",
+      "startDate": {
+        "year": 2012,
+        "month": 10,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2013,
+        "month": 3,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "Magneti Marelli UM",
+          "role": "Software Test Engineer",
+          "period": "October 2012 – March 2013",
+          "location": "India",
+          "summary": "Tested Porsche instrument-cluster functions using image-processing techniques (OCR/OCV), Vector test systems, UDS diagnostics and CAPL/CAN simulations."
+        },
+        "de": {
+          "company": "Magneti Marelli UM",
+          "role": "Software Test Engineer",
+          "period": "Oktober 2012 – März 2013",
+          "location": "Indien",
+          "summary": "Test von Porsche-Kombiinstrumentfunktionen mit Bildverarbeitung (OCR/OCV), Vector-Testsystemen, UDS-Diagnose sowie CAPL-/CAN-Simulationen."
+        },
+        "ar": {
+          "company": "Magneti Marelli UM",
+          "role": "مهندس اختبار برمجيات",
+          "period": "أكتوبر 2012 – مارس 2013",
+          "location": "الهند",
+          "summary": "اختبار وظائف مجموعة عدادات بورشه باستخدام معالجة الصور وأنظمة Vector وتشخيص UDS ومحاكاة CAPL/CAN."
+        }
+      }
+    },
+    {
+      "id": "employment:jaguar-land-rover-seat-modules",
+      "companyId": "company:kpit-cummins-info-systems-ltd-lear-corporation",
+      "projectId": "project:jaguar-land-rover-seat-modules",
+      "startDate": {
+        "year": 2010,
+        "month": 9,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2012,
+        "month": 10,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "company": "KPIT Cummins Info Systems Ltd. / Lear Corporation",
+          "role": "External Consultant",
+          "period": "September 2010 – October 2012",
+          "location": "Mumbai, India",
+          "summary": "Validated Jaguar Land Rover seat-control modules through requirements-based, functional, diagnostic and network tests; created test cases, reports and CAPL simulations."
+        },
+        "de": {
+          "company": "KPIT Cummins Info Systems Ltd. / Lear Corporation",
+          "role": "Externer Berater",
+          "period": "September 2010 – Oktober 2012",
+          "location": "Mumbai, Indien",
+          "summary": "Validierung von Sitzsteuergeräten für Jaguar Land Rover mit anforderungsbasierten, funktionalen, diagnostischen und Netzwerkmanagementtests; Erstellung von Testfällen, Berichten und CAPL-Simulationen."
+        },
+        "ar": {
+          "company": "KPIT Cummins Info Systems Ltd. / Lear Corporation",
+          "role": "استشاري خارجي",
+          "period": "سبتمبر 2010 – أكتوبر 2012",
+          "location": "مومباي، الهند",
+          "summary": "التحقق من وحدات مقاعد جاكوار لاند روفر عبر الاختبارات القائمة على المتطلبات والوظائف والتشخيص والشبكات، وإنشاء حالات الاختبار والتقارير ومحاكاة CAN."
+        }
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "project:vw-e-drive-inverter",
+      "slug": "vw-e-drive-inverter",
+      "categoryIds": [
+        "project-category:automation",
+        "project-category:automotive",
+        "project-category:project-management",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:autosar",
+        "skill:can-can-fd",
+        "skill:network-management",
+        "skill:osek-tp",
+        "skill:spi",
+        "skill:test-automation",
+        "skill:xcp",
+        "skill:xetk"
+      ],
+      "companyId": "company:valeo-eautomotive-gmbh",
+      "clientId": "company:volkswagen-vw",
+      "startDate": {
+        "year": 2019,
+        "month": 5,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2026,
+        "month": 12,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "VW e-Drive inverter software",
+          "company": "Valeo eAutomotive GmbH",
+          "client": "Volkswagen (VW)",
+          "period": "May 2019 – December 2026",
+          "role": "Software Test Engineer / Group Test Manager for BSW software components",
+          "overview": "Verification of AUTOSAR and non-AUTOSAR software for electric-drive inverters. The work covered test leadership and hands-on communication, diagnostic and functional verification throughout the project lifecycle.",
+          "responsibilities": [
+            "Planned, estimated, coordinated and reported BSW test activities; tracked progress against the project plan and managed risks and issues.",
+            "Defined and maintained cost-effective strategies and plans for both automated and manual testing.",
+            "Served as communication-testing subject matter expert for CAN, CAN FD, XCP, XETK, OSEK-TP and SPI.",
+            "Developed a reusable test-case generator to standardize and automate communication testing.",
+            "Verified network-management behavior including sleep/wake-up, timeout handling and bus-off recovery.",
+            "Tested inverter BSW functions including the module manager, active discharge and diagnostic services."
+          ],
+          "technologies": [
+            "AUTOSAR",
+            "CAN / CAN FD",
+            "XCP",
+            "XETK",
+            "OSEK-TP",
+            "SPI",
+            "Network management",
+            "Test automation"
+          ]
+        },
+        "de": {
+          "title": "VW e-Drive-Invertersoftware",
+          "company": "Valeo eAutomotive GmbH",
+          "client": "Volkswagen (VW)",
+          "period": "Mai 2019 – Dezember 2026",
+          "role": "Software Test Engineer / Gruppen-Testmanager für BSW-Softwarekomponenten",
+          "overview": "Verifikation von AUTOSAR- und Nicht-AUTOSAR-Software für elektrische Antriebsinverter. Die Aufgaben umfassten Testleitung sowie Kommunikations-, Diagnose- und Funktionstests über den gesamten Projektlebenszyklus.",
+          "responsibilities": [
+            "Planung, Aufwandsschätzung, Koordination und Berichterstattung der BSW-Testaktivitäten; Nachverfolgung des Projektfortschritts sowie Management von Risiken und Problemen.",
+            "Definition und Pflege kosteneffizienter Strategien und Pläne für automatisierte und manuelle Tests.",
+            "Fachexperte für Kommunikationstests mit CAN, CAN FD, XCP, XETK, OSEK-TP und SPI.",
+            "Entwicklung eines wiederverwendbaren Test-Case-Generators zur Standardisierung und Automatisierung von Kommunikationstests.",
+            "Verifikation des Netzwerkmanagements einschließlich Sleep/Wake-up, Timeout-Behandlung und Bus-Off-Recovery.",
+            "Funktionstests an Inverter-BSW-Komponenten wie Modulmanager, aktiver Entladung und Diagnosediensten."
+          ],
+          "technologies": [
+            "AUTOSAR",
+            "CAN / CAN FD",
+            "XCP",
+            "XETK",
+            "OSEK-TP",
+            "SPI",
+            "Netzwerkmanagement",
+            "Testautomatisierung"
+          ]
+        },
+        "ar": {
+          "title": "برمجيات عاكس المحرك الكهربائي لشركة فولكسفاغن",
+          "company": "Valeo eAutomotive GmbH",
+          "client": "فولكسفاغن",
+          "period": "مايو 2019 – ديسمبر 2026",
+          "role": "مهندس اختبار برمجيات / مدير مجموعة الاختبارات – BSW",
+          "overview": "التحقق من برمجيات عاكسات الدفع الكهربائي القائمة على AUTOSAR وغير AUTOSAR، بما يشمل قيادة الاختبارات والتحقق العملي من الاتصالات والتشخيص والوظائف.",
+          "responsibilities": [
+            "التخطيط وتقدير وتنسيق والإبلاغ عن أنشطة اختبار BSW، وتتبع التقدم والمخاطر والمشكلات.",
+            "تحديد وصيانة خطط واستراتيجيات فعالة للاختبارات الآلية واليدوية.",
+            "العمل كخبير موضوعي في اختبار اتصالات CAN وCAN FD وXCP وXETK وOSEK-TP وSPI.",
+            "تطوير مولد حالات اختبار قابل لإعادة الاستخدام لتوحيد اختبارات الاتصالات وأتمتها.",
+            "التحقق من إدارة الشبكة، والنوم/الإيقاظ، والتوقيت، واستعادة الحافلة.",
+            "اختبار وظائف BSW للعاكس، والتفريغ النشط وخدمات التشخيص."
+          ],
+          "technologies": [
+            "AUTOSAR",
+            "CAN / CAN FD",
+            "XCP",
+            "XETK",
+            "OSEK-TP",
+            "SPI",
+            "إدارة الشبكة",
+            "أتمتة الاختبارات"
+          ]
+        }
+      }
+    },
+    {
+      "id": "project:software-over-the-air",
+      "slug": "software-over-the-air",
+      "categoryIds": [
+        "project-category:automotive",
+        "project-category:cloud-computing",
+        "project-category:project-management",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:autosar",
+        "skill:cloud-services",
+        "skill:software-testing",
+        "skill:system-testing",
+        "skill:vehicle-gateways",
+        "skill:web-interfaces"
+      ],
+      "companyId": "company:k-tronics-gmbh-elektrobit-automotive-gmbh",
+      "clientId": "company:elektrobit-internal",
+      "startDate": {
+        "year": 2018,
+        "month": 9,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2019,
+        "month": 4,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "Software Over-the-Air (SOTA) validation",
+          "company": "K-TRONICS GmbH, assigned to Elektrobit",
+          "client": "Elektrobit (internal)",
+          "period": "September 2018 – April 2019",
+          "role": "External Consultant / Test Manager",
+          "overview": "System and software validation of a Software Over-the-Air solution connecting cloud services with vehicle ECUs through web interfaces and gateway modules, including AUTOSAR and non-AUTOSAR components.",
+          "responsibilities": [
+            "Initiated and assigned test activities and coordinated requirements with project stakeholders.",
+            "Planned and executed software and system verification against the agreed test strategy.",
+            "Evaluated measurement and test results and documented effort, evidence and outcomes.",
+            "Maintained test specifications and procedures to support customer acceptance."
+          ],
+          "technologies": [
+            "Cloud services",
+            "Web interfaces",
+            "Vehicle gateways",
+            "System testing",
+            "Software testing",
+            "AUTOSAR"
+          ]
+        },
+        "de": {
+          "title": "Software-Over-the-Air-Validierung (SOTA)",
+          "company": "K-TRONICS GmbH, eingesetzt bei Elektrobit",
+          "client": "Elektrobit (intern)",
+          "period": "September 2018 – April 2019",
+          "role": "Externer Berater / Testmanager",
+          "overview": "System- und Softwarevalidierung einer Software-Over-the-Air-Lösung, die Cloud-Dienste über Webinterfaces und Gateway-Module mit Fahrzeugsteuergeräten verbindet; einschließlich AUTOSAR- und Nicht-AUTOSAR-Komponenten.",
+          "responsibilities": [
+            "Initiierung und Zuweisung von Testaktivitäten sowie Abstimmung der Anforderungen mit Projektbeteiligten.",
+            "Planung und Durchführung von Software- und Systemverifikation gemäß der vereinbarten Teststrategie.",
+            "Auswertung von Messergebnissen sowie Dokumentation von Aufwand, Nachweisen und Ergebnissen.",
+            "Pflege von Testspezifikationen und Verfahren zur Unterstützung der Kundenabnahme."
+          ],
+          "technologies": [
+            "Cloud-Dienste",
+            "Webinterfaces",
+            "Fahrzeug-Gateways",
+            "Systemtests",
+            "Softwaretests",
+            "AUTOSAR"
+          ]
+        },
+        "ar": {
+          "title": "التحقق من تحديث البرمجيات عبر الهواء (SOTA)",
+          "company": "K-TRONICS GmbH، بالانتداب لدى Elektrobit",
+          "client": "Elektrobit",
+          "period": "سبتمبر 2018 – أبريل 2019",
+          "role": "استشاري خارجي / مدير اختبارات",
+          "overview": "التحقق البرمجي والنظامي لحل تحديث البرمجيات عبر الهواء يربط الخدمات السحابية بوحدات المركبة عبر واجهات الويب وبوابات المركبة.",
+          "responsibilities": [
+            "بدء وتوزيع أنشطة الاختبار وتنسيق المتطلبات مع أصحاب المصلحة.",
+            "تخطيط وتنفيذ التحقق البرمجي والنظامي وفق استراتيجية الاختبار.",
+            "تقييم قياسات الاختبار وتوثيق الجهد والأدلة والنتائج.",
+            "صيانة المواصفات والإجراءات لدعم القبول من العميل."
+          ],
+          "technologies": [
+            "الخدمات السحابية",
+            "واجهات الويب",
+            "بوابات المركبة",
+            "اختبار الأنظمة",
+            "اختبار البرمجيات",
+            "AUTOSAR"
+          ]
+        }
+      }
+    },
+    {
+      "id": "project:jatco-hydraulic-validation",
+      "slug": "jatco-hydraulic-validation",
+      "categoryIds": [
+        "project-category:automotive",
+        "project-category:project-management",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:can-diagnostics",
+        "skill:climate-chamber",
+        "skill:ecu-integration",
+        "skill:hil",
+        "skill:hydraulic-systems",
+        "skill:pqi"
+      ],
+      "companyId": "company:ambigai-consultancy-services-gmbh-continental-ag",
+      "clientId": "company:jatco",
+      "startDate": {
+        "year": 2017,
+        "month": 12,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2018,
+        "month": 8,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "JATCO hydraulic transmission subsystem",
+          "company": "AMBIGAI Consultancy Services GmbH, assigned to Continental",
+          "client": "JATCO",
+          "period": "December 2017 – August 2018",
+          "role": "External Consultant / Test Manager",
+          "overview": "Validation of hydraulic transmission-system components, including inverters, hydraulic motors and pumps. Testing combined HIL bench readiness with electro-hydraulic performance and environmental validation.",
+          "responsibilities": [
+            "Coordinated test activities and stakeholders across locations and managed the HIL bench lifecycle.",
+            "Integrated ECU hardware, prepared bench setups and maintained wiring-harness and pinout documentation.",
+            "Configured hydraulic test setups with oil tanks, circuits, sensors and actuators.",
+            "Implemented Pressure, Flow and Current (PQI) validation on motor-pump systems under climate-chamber conditions.",
+            "Planned and performed functional, endurance, pressure, flow, leakage and performance tests and documented qualification evidence."
+          ],
+          "technologies": [
+            "HIL",
+            "Hydraulic systems",
+            "PQI",
+            "ECU integration",
+            "Climate chamber",
+            "CAN diagnostics"
+          ]
+        },
+        "de": {
+          "title": "JATCO-Hydraulik-Getriebesubsystem",
+          "company": "AMBIGAI Consultancy Services GmbH, eingesetzt bei Continental",
+          "client": "JATCO",
+          "period": "Dezember 2017 – August 2018",
+          "role": "Externer Berater / Testmanager",
+          "overview": "Validierung hydraulischer Getriebesystemkomponenten wie Inverter, Hydraulikmotoren und Pumpen. Die Tests kombinierten HIL-Teststand-Bereitschaft mit elektrohydraulischer Leistungs- und Umweltvalidierung.",
+          "responsibilities": [
+            "Koordination von Testaktivitäten und Stakeholdern über verschiedene Standorte sowie Verantwortung für den HIL-Teststand-Lebenszyklus.",
+            "Integration von Steuergerätehardware, Vorbereitung der Teststände sowie Pflege von Kabelbaum- und Pinbelegungsdokumentation.",
+            "Konfiguration hydraulischer Testaufbauten mit Öltanks, Kreisläufen, Sensoren und Aktuatoren.",
+            "Implementierung der Pressure-, Flow- und Current-(PQI-)Validierung an Motor-Pumpen-Systemen unter Klimakammerbedingungen.",
+            "Planung und Durchführung von Funktions-, Dauer-, Druck-, Durchfluss-, Leckage- und Leistungstests sowie Dokumentation der Qualifikationsnachweise."
+          ],
+          "technologies": [
+            "HIL",
+            "Hydrauliksysteme",
+            "PQI",
+            "Steuergeräteintegration",
+            "Klimakammer",
+            "CAN-Diagnose"
+          ]
+        },
+        "ar": {
+          "title": "التحقق من النظام الهيدروليكي لناقل JATCO",
+          "company": "AMBIGAI Consultancy Services Gmbh، بالانتداب لدى Continental",
+          "client": "JATCO",
+          "period": "ديسمبر 2017 – أغسطس 2018",
+          "role": "استشاري خارجي / مدير اختبارات",
+          "overview": "التحقق من مكونات نظام النقل الهيدروليكي، بما يشمل العاكسات والمحركات والمضخات الهيدروليكية على منصة HIL وفي غرف المناخ.",
+          "responsibilities": [
+            "تنسيق أنشطة الاختبار وأصحاب المصلحة وإدارة دورة حياة منصة HIL.",
+            "دمج عتاد ECU وتجهيز المنصة وصيانة توثيق التوصيلات.",
+            "تكوين التجهيزات الهيدروليكية والخزانات والمستشعرات والمشغلات.",
+            "تنفيذ تحقق الضغط والتدفق والتيار لأنظمة المحرك والمضخة.",
+            "تنفيذ اختبارات وظيفية وعمرية وضغط وتسرب وأداء وتوثيق أدلة التأهيل."
+          ],
+          "technologies": [
+            "HIL",
+            "أنظمة هيدروليكية",
+            "PQI",
+            "دمج ECU",
+            "غرفة المناخ",
+            "تشخيص CAN"
+          ]
+        }
+      }
+    },
+    {
+      "id": "project:fiat-chrysler-system-validation",
+      "slug": "fiat-chrysler-system-validation",
+      "categoryIds": [
+        "project-category:automation",
+        "project-category:automotive",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:42-ecu-simulator",
+        "skill:automationdesk",
+        "skill:capl",
+        "skill:controldesk",
+        "skill:dspace-hil",
+        "skill:matlab-simulink",
+        "skill:uds-iso-14229"
+      ],
+      "companyId": "company:cognizant-technology-solutions",
+      "clientId": "company:fiat-chrysler",
+      "startDate": {
+        "year": 2013,
+        "month": 3,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2017,
+        "month": 4,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "Fiat Chrysler vehicle system validation",
+          "company": "Cognizant Technology Solutions, assigned to Chrysler Automotive",
+          "client": "Fiat Chrysler",
+          "period": "March 2013 – April 2017",
+          "role": "Project Associate",
+          "overview": "Vehicle-function validation on a full-size dSPACE hardware-in-the-loop simulator representing a virtual vehicle with 42 body and chassis ECUs.",
+          "responsibilities": [
+            "Analyzed requirements and design specifications and developed test cases and test specifications.",
+            "Automated test execution using dSPACE AutomationDesk.",
+            "Performed UDS (ISO 14229) diagnostics, ECU integration, network-management and regional vehicle-function testing.",
+            "Analyzed simulator I/O and wiring, supported hardware integration and performed smoke and STIM testing.",
+            "Developed body, chassis and vehicle-dynamics models and performed MATLAB open-loop and closed-loop MIL verification.",
+            "Designed dSPACE ControlDesk panels and tested rest-bus simulations with devices under test."
+          ],
+          "technologies": [
+            "dSPACE HIL",
+            "42-ECU simulator",
+            "AutomationDesk",
+            "UDS / ISO 14229",
+            "MATLAB / Simulink",
+            "ControlDesk",
+            "CAPL"
+          ]
+        },
+        "de": {
+          "title": "Fiat-Chrysler-Fahrzeugsystemvalidierung",
+          "company": "Cognizant Technology Solutions, eingesetzt bei Chrysler Automotive",
+          "client": "Fiat Chrysler",
+          "period": "März 2013 – April 2017",
+          "role": "Project Associate",
+          "overview": "Validierung von Fahrzeugfunktionen auf einem vollständigen dSPACE-Hardware-in-the-Loop-Simulator als virtuelles Fahrzeug mit 42 Karosserie- und Fahrwerkssteuergeräten.",
+          "responsibilities": [
+            "Analyse von Anforderungen und Designspezifikationen sowie Erstellung von Testfällen und Testspezifikationen.",
+            "Automatisierung der Testausführung mit dSPACE AutomationDesk.",
+            "Durchführung von UDS-Diagnose (ISO 14229), Steuergeräteintegration, Netzwerkmanagement und regionalen Fahrzeugfunktionstests.",
+            "Analyse der Simulator-I/O und Verkabelung, Unterstützung der Hardwareintegration sowie Smoke- und STIM-Tests.",
+            "Entwicklung von Karosserie-, Fahrwerks- und Fahrdynamikmodellen sowie MATLAB-Open-Loop- und Closed-Loop-MIL-Verifikation.",
+            "Entwurf von dSPACE-ControlDesk-Panels und Tests von Restbussimulationen mit Prüflingen."
+          ],
+          "technologies": [
+            "dSPACE HIL",
+            "42-Steuergeräte-Simulator",
+            "AutomationDesk",
+            "UDS / ISO 14229",
+            "MATLAB / Simulink",
+            "ControlDesk",
+            "CAPL"
+          ]
+        },
+        "ar": {
+          "title": "التحقق من أنظمة مركبات Fiat Chrysler",
+          "company": "Cognizant Technology Solutions، بالانتداب لدى Chrysler",
+          "client": "Fiat Chrysler",
+          "period": "مارس 2013 – أبريل 2017",
+          "role": "زميل مشروع",
+          "overview": "التحقق من وظائف المركبة على محاكاة dSPACE متصلة بالعتاد تمثل مركبة افتراضية تضم 42 وحدة ECU.",
+          "responsibilities": [
+            "تحليل المتطلبات والمواصفات وتطوير حالات ومواصفات الاختبار.",
+            "أتمتة التنفيذ باستخدام dSPACE AutomationDesk.",
+            "تنفيذ تشخيص UDS ودمج ECU واختبارات الشبكات ووظائف المركبة حسب المناطق.",
+            "تحليل مداخل ومخرجات المحاكاة والتوصيلات ودعم تكامل العتاد واختبارات التدخين وSTIM.",
+            "تطوير نماذج الهيكل والديناميكيات والتحقق MIL في MATLAB/Simulink.",
+            "تصميم لوحات ControlDesk واختبار محاكاة Rest-bus."
+          ],
+          "technologies": [
+            "dSPACE HIL",
+            "محاكاة 42 ECU",
+            "AutomationDesk",
+            "UDS / ISO 14229",
+            "MATLAB / Simulink",
+            "ControlDesk",
+            "CAPL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "project:porsche-instrument-cluster",
+      "slug": "porsche-instrument-cluster",
+      "categoryIds": [
+        "project-category:automation",
+        "project-category:automotive",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:can",
+        "skill:capl",
+        "skill:hil",
+        "skill:ocr-ocv",
+        "skill:uds",
+        "skill:vector-test-system"
+      ],
+      "companyId": "company:magneti-marelli-um",
+      "clientId": "company:porsche",
+      "startDate": {
+        "year": 2012,
+        "month": 10,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2013,
+        "month": 3,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "Porsche instrument-cluster HIL testing",
+          "company": "Magneti Marelli UM",
+          "client": "Porsche",
+          "period": "October 2012 – March 2013",
+          "role": "Senior Engineer / Software Test Engineer",
+          "overview": "Hardware-in-the-loop verification of instrument-cluster functions, combining image processing with vehicle-network and diagnostic testing.",
+          "responsibilities": [
+            "Analyzed requirements and produced test cases and test specifications.",
+            "Automated visual checks using Optical Character Recognition (OCR) and Optical Character Verification (OCV) with a Vector test system.",
+            "Tested UDS diagnostics and instrument-cluster functionality, including gauges and visual, optical and acoustic warning behavior.",
+            "Created CAPL panels and simulations to reproduce real CAN signals and modules."
+          ],
+          "technologies": [
+            "Vector test system",
+            "OCR / OCV",
+            "UDS",
+            "CAPL",
+            "CAN",
+            "HIL"
+          ]
+        },
+        "de": {
+          "title": "HIL-Tests für Porsche-Kombiinstrumente",
+          "company": "Magneti Marelli UM",
+          "client": "Porsche",
+          "period": "Oktober 2012 – März 2013",
+          "role": "Senior Engineer / Software Test Engineer",
+          "overview": "Hardware-in-the-Loop-Verifikation von Kombiinstrumentfunktionen mit Bildverarbeitung sowie Fahrzeugnetzwerk- und Diagnosetests.",
+          "responsibilities": [
+            "Analyse von Anforderungen und Erstellung von Testfällen und Testspezifikationen.",
+            "Automatisierung visueller Prüfungen mit Optical Character Recognition (OCR) und Optical Character Verification (OCV) in einem Vector-Testsystem.",
+            "Tests von UDS-Diagnose und Kombiinstrumentfunktionen einschließlich Anzeigen sowie visueller, optischer und akustischer Warnungen.",
+            "Erstellung von CAPL-Panels und Simulationen zur Nachbildung realer CAN-Signale und Steuergeräte."
+          ],
+          "technologies": [
+            "Vector-Testsystem",
+            "OCR / OCV",
+            "UDS",
+            "CAPL",
+            "CAN",
+            "HIL"
+          ]
+        },
+        "ar": {
+          "title": "اختبار مجموعة عدادات بورشه عبر HIL",
+          "company": "Magneti Marelli UM",
+          "client": "بورشه",
+          "period": "أكتوبر 2012 – مارس 2013",
+          "role": "مهندس أول / مهندس اختبار برمجيات",
+          "overview": "التحقق من وظائف مجموعة العدادات عبر HIL، بدمج معالجة الصور واختبار شبكة المركبة والتشخيص.",
+          "responsibilities": [
+            "تحليل المتطلبات وإنتاج حالات ومواصفات الاختبار.",
+            "أتمتة الفحوصات البصرية باستخدام OCR وOCV عبر نظام Vector.",
+            "اختبار تشخيص UDS ووظائف مجموعة العدادات والتحذيرات البصرية والصوتية.",
+            "إنشاء لوحات ومحاكاة CAPL لإعادة إنشاء إشارات CAN ووحداتها."
+          ],
+          "technologies": [
+            "نظام Vector",
+            "OCR / OCV",
+            "UDS",
+            "CAPL",
+            "CAN",
+            "HIL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "project:jaguar-land-rover-seat-modules",
+      "slug": "jaguar-land-rover-seat-modules",
+      "categoryIds": [
+        "project-category:automotive",
+        "project-category:software-validation"
+      ],
+      "industryIds": [
+        "industry:automotive"
+      ],
+      "skillIds": [
+        "skill:can",
+        "skill:capl",
+        "skill:ecu-testing",
+        "skill:network-management",
+        "skill:uds-iso-14229"
+      ],
+      "companyId": "company:kpit-cummins-info-systems-ltd-lear-corporation",
+      "clientId": "company:jaguar-land-rover",
+      "startDate": {
+        "year": 2010,
+        "month": 9,
+        "precision": "month"
+      },
+      "endDate": {
+        "year": 2012,
+        "month": 10,
+        "precision": "month"
+      },
+      "datePrecision": "month",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "title": "Jaguar Land Rover seat-module validation",
+          "company": "KPIT Cummins Info Systems Ltd., assigned to Lear Corporation",
+          "client": "Jaguar Land Rover",
+          "period": "September 2010 – October 2012",
+          "role": "External Consultant",
+          "overview": "Requirements-based verification of driver, passenger and rear seat-control modules for Jaguar Land Rover.",
+          "responsibilities": [
+            "Analyzed requirements and design specifications and created test cases, test specifications and reports.",
+            "Performed ISO 14229 UDS diagnostics, functional tests and network-management tests.",
+            "Developed CAPL panels and simulations to reproduce real CAN signals and validate the modules."
+          ],
+          "technologies": [
+            "ECU testing",
+            "UDS / ISO 14229",
+            "CAN",
+            "CAPL",
+            "Network management"
+          ]
+        },
+        "de": {
+          "title": "Validierung von Jaguar-Land-Rover-Sitzmodulen",
+          "company": "KPIT Cummins Info Systems Ltd., eingesetzt bei Lear Corporation",
+          "client": "Jaguar Land Rover",
+          "period": "September 2010 – Oktober 2012",
+          "role": "Externer Berater",
+          "overview": "Anforderungsbasierte Verifikation der Fahrer-, Beifahrer- und hinteren Sitzsteuergeräte für Jaguar Land Rover.",
+          "responsibilities": [
+            "Analyse von Anforderungen und Designspezifikationen sowie Erstellung von Testfällen, Testspezifikationen und Berichten.",
+            "Durchführung von UDS-Diagnose nach ISO 14229, Funktionstests und Netzwerkmanagementtests.",
+            "Entwicklung von CAPL-Panels und Simulationen zur Nachbildung realer CAN-Signale und Validierung der Steuergeräte."
+          ],
+          "technologies": [
+            "Steuergerätetests",
+            "UDS / ISO 14229",
+            "CAN",
+            "CAPL",
+            "Netzwerkmanagement"
+          ]
+        },
+        "ar": {
+          "title": "التحقق من وحدات مقاعد جاكوار لاند روفر",
+          "company": "KPIT Cummins، بالانتداب لدى Lear Corporation",
+          "client": "Jaguar Land Rover",
+          "period": "سبتمبر 2010 – أكتوبر 2012",
+          "role": "استشاري خارجي",
+          "overview": "التحقق القائم على المتطلبات لوحدات مقاعد السائق والراكب والمقاعد الخلفية.",
+          "responsibilities": [
+            "تحليل المتطلبات والمواصفات وإنشاء حالات ومواصفات وتقارير الاختبار.",
+            "تنفيذ تشخيص UDS واختبارات الوظائف وإدارة الشبكة.",
+            "تطوير لوحات ومحاكاة CAPL لإعادة إنشاء إشارات CAN والتحقق من الوحدات."
+          ],
+          "technologies": [
+            "اختبار ECU",
+            "UDS / ISO 14229",
+            "CAN",
+            "CAPL",
+            "إدارة الشبكة"
+          ]
+        }
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill:test-strategy-and-planning",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Test strategy and planning",
+        "de": "Teststrategie und -planung",
+        "ar": "استراتيجية تخطيط الاختبارات"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:team-leadership",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Team leadership",
+        "de": "Teamführung",
+        "ar": "قيادة الفرق"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:resource-and-cost-estimation",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Resource and cost estimation",
+        "de": "Ressourcen- und Kostenschätzung",
+        "ar": "تقدير الموارد والتكلفة"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:risk-based-testing",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Risk-based testing",
+        "de": "Risikobasiertes Testen",
+        "ar": "اختبار قائم على المخاطر"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:requirements-traceability",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Requirements traceability",
+        "de": "Anforderungs-Traceability",
+        "ar": "تتبع المتطلبات"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:defect-lifecycle-management",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Defect lifecycle management",
+        "de": "Fehler-Lifecycle-Management",
+        "ar": "إدارة العيوب"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:test-reporting",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Test reporting",
+        "de": "Testreporting",
+        "ar": "تقارير الاختبارات"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:supplier-and-customer-coordination",
+      "categoryId": "skill-category:test-management-leadership",
+      "names": {
+        "en": "Supplier and customer coordination",
+        "de": "Lieferanten- und Kundenkoordination",
+        "ar": "تنسيق الموردين والعملاء"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:iso-26262",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "ISO 26262",
+        "de": "ISO 26262",
+        "ar": "ISO 26262"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:asil-oriented-verification",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "ASIL-oriented verification",
+        "de": "ASIL-orientierte Verifikation",
+        "ar": "التحقق الموجه حسب ASIL"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:iso-21448-sotif",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "ISO 21448 / SOTIF",
+        "de": "ISO 21448 / SOTIF",
+        "ar": "ISO 21448 / SOTIF"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:iso-sae-21434",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "ISO/SAE 21434",
+        "de": "ISO/SAE 21434",
+        "ar": "ISO/SAE 21434"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:fmea-and-fault-injection",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "FMEA and fault injection",
+        "de": "FMEA und Fault Injection",
+        "ar": "FMEA وححقن الأعطال"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:robustness-and-fuzz-testing",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "Robustness and fuzz testing",
+        "de": "Robustheits- und Fuzz-Tests",
+        "ar": "اختبارات المتانة وFuzz"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:secure-boot",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "Secure boot",
+        "de": "Secure Boot",
+        "ar": "Secure Boot"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:pki-x-509",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "PKI / X.509",
+        "de": "PKI / X.509",
+        "ar": "PKI / X.509"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:digital-signatures",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "Digital signatures",
+        "de": "Digitale Signaturen",
+        "ar": "التوقيعات الرقمية"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:hsm",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "HSM",
+        "de": "HSM",
+        "ar": "HSM"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:anti-rollback",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "Anti-rollback",
+        "de": "Anti-Rollback",
+        "ar": "Anti-rollback"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:ota-security",
+      "categoryId": "skill-category:safety-security-governance",
+      "names": {
+        "en": "OTA security",
+        "de": "OTA-Sicherheit",
+        "ar": "أمن OTA"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:autosar",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "AUTOSAR",
+        "de": "AUTOSAR",
+        "ar": "AUTOSAR"
+      },
+      "projectIds": [
+        "project:software-over-the-air",
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:can-can-fd",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "CAN / CAN FD",
+        "de": "CAN / CAN FD",
+        "ar": "CAN / CAN FD"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:lin",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "LIN",
+        "de": "LIN",
+        "ar": "LIN"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:automotive-ethernet",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "Automotive Ethernet",
+        "de": "Automotive Ethernet",
+        "ar": "Automotive Ethernet"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:doip",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "DoIP",
+        "de": "DoIP",
+        "ar": "DoIP"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:uds-iso-14229",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "UDS / ISO 14229",
+        "de": "UDS / ISO 14229",
+        "ar": "UDS / ISO 14229"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation",
+        "project:jaguar-land-rover-seat-modules"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:xcp-xetk",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "XCP / XETK",
+        "de": "XCP / XETK",
+        "ar": "XCP / XETK"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:hil-mil",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "HIL / MIL",
+        "de": "HIL / MIL",
+        "ar": "HIL / MIL"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:network-management",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "Network management",
+        "de": "Netzwerkmanagement",
+        "ar": "إدارة الشبكة"
+      },
+      "projectIds": [
+        "project:jaguar-land-rover-seat-modules",
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:adas",
+      "categoryId": "skill-category:embedded-automotive-systems",
+      "names": {
+        "en": "ADAS",
+        "de": "ADAS",
+        "ar": "ADAS"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:python",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Python",
+        "de": "Python",
+        "ar": "Python"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:embedded-c",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Embedded C",
+        "de": "Embedded C",
+        "ar": "Embedded C"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:capl",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "CAPL",
+        "de": "CAPL",
+        "ar": "CAPL"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation",
+        "project:jaguar-land-rover-seat-modules",
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:javascript",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "JavaScript",
+        "de": "JavaScript",
+        "ar": "JavaScript"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:pytest",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "pytest",
+        "de": "pytest",
+        "ar": "pytest"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:playwright",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Playwright",
+        "de": "Playwright",
+        "ar": "Playwright"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:vector-canoe",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Vector CANoe",
+        "de": "Vector CANoe",
+        "ar": "Vector CANoe"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:dspace-automationdesk",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "dSPACE AutomationDesk",
+        "de": "dSPACE AutomationDesk",
+        "ar": "dSPACE AutomationDesk"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:matlab-simulink",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "MATLAB / Simulink",
+        "de": "MATLAB / Simulink",
+        "ar": "MATLAB / Simulink"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:jenkins",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Jenkins",
+        "de": "Jenkins",
+        "ar": "Jenkins"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:git-gitlab",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Git / GitLab",
+        "de": "Git / GitLab",
+        "ar": "Git / GitLab"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:rest-apis",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "REST APIs",
+        "de": "REST-APIs",
+        "ar": "REST APIs"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:fastapi",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "FastAPI",
+        "de": "FastAPI",
+        "ar": "FastAPI"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:postman",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Postman",
+        "de": "Postman",
+        "ar": "Postman"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:jira",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Jira",
+        "de": "Jira",
+        "ar": "Jira"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:confluence",
+      "categoryId": "skill-category:automation-software-tools",
+      "names": {
+        "en": "Confluence",
+        "de": "Confluence",
+        "ar": "Confluence"
+      },
+      "projectIds": [],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:xcp",
+      "categoryId": null,
+      "names": {
+        "en": "XCP",
+        "de": "XCP",
+        "ar": "XCP"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:xetk",
+      "categoryId": null,
+      "names": {
+        "en": "XETK",
+        "de": "XETK",
+        "ar": "XETK"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:osek-tp",
+      "categoryId": null,
+      "names": {
+        "en": "OSEK-TP",
+        "de": "OSEK-TP",
+        "ar": "OSEK-TP"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:spi",
+      "categoryId": null,
+      "names": {
+        "en": "SPI",
+        "de": "SPI",
+        "ar": "SPI"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:test-automation",
+      "categoryId": null,
+      "names": {
+        "en": "Test automation",
+        "de": "Testautomatisierung",
+        "ar": "أتمتة الاختبارات"
+      },
+      "projectIds": [
+        "project:vw-e-drive-inverter"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:cloud-services",
+      "categoryId": null,
+      "names": {
+        "en": "Cloud services",
+        "de": "Cloud-Dienste",
+        "ar": "الخدمات السحابية"
+      },
+      "projectIds": [
+        "project:software-over-the-air"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:web-interfaces",
+      "categoryId": null,
+      "names": {
+        "en": "Web interfaces",
+        "de": "Webinterfaces",
+        "ar": "واجهات الويب"
+      },
+      "projectIds": [
+        "project:software-over-the-air"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:vehicle-gateways",
+      "categoryId": null,
+      "names": {
+        "en": "Vehicle gateways",
+        "de": "Fahrzeug-Gateways",
+        "ar": "بوابات المركبة"
+      },
+      "projectIds": [
+        "project:software-over-the-air"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:system-testing",
+      "categoryId": null,
+      "names": {
+        "en": "System testing",
+        "de": "Systemtests",
+        "ar": "اختبار الأنظمة"
+      },
+      "projectIds": [
+        "project:software-over-the-air"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:software-testing",
+      "categoryId": null,
+      "names": {
+        "en": "Software testing",
+        "de": "Softwaretests",
+        "ar": "اختبار البرمجيات"
+      },
+      "projectIds": [
+        "project:software-over-the-air"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:hil",
+      "categoryId": null,
+      "names": {
+        "en": "HIL",
+        "de": "HIL",
+        "ar": "HIL"
+      },
+      "projectIds": [
+        "project:jatco-hydraulic-validation",
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:hydraulic-systems",
+      "categoryId": null,
+      "names": {
+        "en": "Hydraulic systems",
+        "de": "Hydrauliksysteme",
+        "ar": "أنظمة هيدروليكية"
+      },
+      "projectIds": [
+        "project:jatco-hydraulic-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:pqi",
+      "categoryId": null,
+      "names": {
+        "en": "PQI",
+        "de": "PQI",
+        "ar": "PQI"
+      },
+      "projectIds": [
+        "project:jatco-hydraulic-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:ecu-integration",
+      "categoryId": null,
+      "names": {
+        "en": "ECU integration",
+        "de": "Steuergeräteintegration",
+        "ar": "دمج ECU"
+      },
+      "projectIds": [
+        "project:jatco-hydraulic-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:climate-chamber",
+      "categoryId": null,
+      "names": {
+        "en": "Climate chamber",
+        "de": "Klimakammer",
+        "ar": "غرفة المناخ"
+      },
+      "projectIds": [
+        "project:jatco-hydraulic-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:can-diagnostics",
+      "categoryId": null,
+      "names": {
+        "en": "CAN diagnostics",
+        "de": "CAN-Diagnose",
+        "ar": "تشخيص CAN"
+      },
+      "projectIds": [
+        "project:jaguar-land-rover-seat-modules",
+        "project:jatco-hydraulic-validation",
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:dspace-hil",
+      "categoryId": null,
+      "names": {
+        "en": "dSPACE HIL",
+        "de": "dSPACE HIL",
+        "ar": "dSPACE HIL"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:42-ecu-simulator",
+      "categoryId": null,
+      "names": {
+        "en": "42-ECU simulator",
+        "de": "42-Steuergeräte-Simulator",
+        "ar": "محاكاة 42 ECU"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:automationdesk",
+      "categoryId": null,
+      "names": {
+        "en": "AutomationDesk",
+        "de": "AutomationDesk",
+        "ar": "AutomationDesk"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:controldesk",
+      "categoryId": null,
+      "names": {
+        "en": "ControlDesk",
+        "de": "ControlDesk",
+        "ar": "ControlDesk"
+      },
+      "projectIds": [
+        "project:fiat-chrysler-system-validation"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:vector-test-system",
+      "categoryId": null,
+      "names": {
+        "en": "Vector test system",
+        "de": "Vector-Testsystem",
+        "ar": "نظام Vector"
+      },
+      "projectIds": [
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:ocr-ocv",
+      "categoryId": null,
+      "names": {
+        "en": "OCR / OCV",
+        "de": "OCR / OCV",
+        "ar": "OCR / OCV"
+      },
+      "projectIds": [
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:uds",
+      "categoryId": null,
+      "names": {
+        "en": "UDS",
+        "de": "UDS",
+        "ar": "UDS"
+      },
+      "projectIds": [
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:can",
+      "categoryId": null,
+      "names": {
+        "en": "CAN",
+        "de": "CAN",
+        "ar": "CAN"
+      },
+      "projectIds": [
+        "project:jaguar-land-rover-seat-modules",
+        "project:porsche-instrument-cluster"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    },
+    {
+      "id": "skill:ecu-testing",
+      "categoryId": null,
+      "names": {
+        "en": "ECU testing",
+        "de": "Steuergerätetests",
+        "ar": "اختبار ECU"
+      },
+      "projectIds": [
+        "project:jaguar-land-rover-seat-modules"
+      ],
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "education:bachelor-of-technology-electronics-communications",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "qualification": "Bachelor of Technology, Electronics & Communications",
+          "institution": "Jawaharlal Nehru Technological University",
+          "year": "2008"
+        },
+        "de": {
+          "qualification": "Bachelor of Technology, Elektronik & Kommunikation",
+          "institution": "Jawaharlal Nehru Technological University",
+          "year": "2008"
+        },
+        "ar": {
+          "qualification": "بكالوريوس تكنولوجيا في الإلكترونيات والاتصالات",
+          "institution": "جامعة جواهرلال نهرو التكنولوجية",
+          "year": "2008"
+        }
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "id": "certification:istqb-certified-tester-foundation-level",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": "ISTQB Certified Tester – Foundation Level",
+        "de": "ISTQB Certified Tester – Foundation Level",
+        "ar": "ISTQB Certified Tester – Foundation Level"
+      }
+    }
+  ],
+  "languages": [
+    {
+      "id": "language:english",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "name": "English",
+          "level": "C1"
+        },
+        "de": {
+          "name": "Englisch",
+          "level": "C1"
+        },
+        "ar": {
+          "name": "الإنجليزية",
+          "level": "C1"
+        }
+      }
+    },
+    {
+      "id": "language:german",
+      "sourceReferences": [
+        {
+          "language": "en",
+          "path": "resume-data/json/en.json"
+        },
+        {
+          "language": "de",
+          "path": "resume-data/json/de.json"
+        },
+        {
+          "language": "ar",
+          "path": "resume-data/json/ar.json"
+        }
+      ],
+      "localized": {
+        "en": {
+          "name": "German",
+          "level": "B1"
+        },
+        "de": {
+          "name": "Deutsch",
+          "level": "B1"
+        },
+        "ar": {
+          "name": "الألمانية",
+          "level": "B1"
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "skill-category:test-management-leadership",
+      "type": "skill",
+      "labels": {
+        "en": "Test management & leadership",
+        "de": "Testmanagement & Führung",
+        "ar": "إدارة الاختبارات والقيادة"
+      }
+    },
+    {
+      "id": "skill-category:safety-security-governance",
+      "type": "skill",
+      "labels": {
+        "en": "Safety, security & governance",
+        "de": "Sicherheit, Security & Governance",
+        "ar": "السلامة والأمن والحوكمة"
+      }
+    },
+    {
+      "id": "skill-category:embedded-automotive-systems",
+      "type": "skill",
+      "labels": {
+        "en": "Embedded & automotive systems",
+        "de": "Embedded- & Automotive-Systeme",
+        "ar": "الأنظمة المدمجة وأنظمة السيارات"
+      }
+    },
+    {
+      "id": "skill-category:automation-software-tools",
+      "type": "skill",
+      "labels": {
+        "en": "Automation, software & tools",
+        "de": "Automatisierung, Software & Tools",
+        "ar": "الأتمتة والبرمجيات والأدوات"
+      }
+    },
+    {
+      "id": "project-category:automation",
+      "type": "project",
+      "labels": {
+        "en": "Automation",
+        "de": "Automatisierung",
+        "ar": "الأتمتة"
+      }
+    },
+    {
+      "id": "project-category:automotive",
+      "type": "project",
+      "labels": {
+        "en": "Automotive",
+        "de": "Automobil",
+        "ar": "السيارات"
+      }
+    },
+    {
+      "id": "project-category:cloud-computing",
+      "type": "project",
+      "labels": {
+        "en": "Cloud computing",
+        "de": "Cloud Computing",
+        "ar": "الحوسبة السحابية"
+      }
+    },
+    {
+      "id": "project-category:project-management",
+      "type": "project",
+      "labels": {
+        "en": "Project management",
+        "de": "Projektmanagement",
+        "ar": "إدارة المشاريع"
+      }
+    },
+    {
+      "id": "project-category:software-validation",
+      "type": "project",
+      "labels": {
+        "en": "Software validation",
+        "de": "Softwarevalidierung",
+        "ar": "التحقق من البرمجيات"
+      }
+    }
+  ],
+  "industries": [],
+  "achievements": []
+}

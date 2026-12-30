@@ -51,8 +51,8 @@
           <div class="hero-actions">
             <a class="button" href="#contact">Kontakt</a>
             
-            <a class="button button-secondary" href="/resume-data/pdf/de.pdf" download>Lebenslauf — PDF</a>
-            <a class="button button-secondary" href="/resume-data/docx/de.docx" download>Lebenslauf — DOCX</a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_1P_Resume_DE.pdf" download><span lang="de">Einseitiges Résumé</span></a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_Full_Resume_DE.pdf" download><span lang="de">Vollständiger Lebenslauf</span></a>
             
           </div>
         </div>
@@ -177,7 +177,7 @@
     </section>
 
     <section class="section section-tint">
-      <div class="container two-column">
+      <div class="container two-column" id="education">
         <article>
           <div class="section-heading"><p class="eyebrow">Ausbildung</p><h2>Ausbildung</h2></div>
           <div class="credential"><h3>Bachelor of Technology, Elektronik &amp; Kommunikation</h3><p>Jawaharlal Nehru Technological University</p><p class="muted">2008</p></div>
@@ -206,5 +206,49 @@
   </main>
 
   <footer><div class="container footer-wrap"><span>Beruflicher Lebenslauf · Nürnberg, Deutschland</span><span>Konfigurierte Inhaltsquelle: JSON</span></div></footer>
+  <aside class="recruiter-chat" data-language="de">
+  <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="recruiter-chat-panel">
+    <span class="chat-launcher-icon" aria-hidden="true">✦</span>
+    <span class="chat-launcher-label" data-i18n="launch">Ask about my experience</span>
+  </button>
+  <section class="chat-panel" id="recruiter-chat-panel" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <div><p class="chat-kicker" data-i18n="kicker">Recruiter assistant</p><h2 id="chat-title" data-i18n="title">Explore the résumé</h2></div>
+      <div class="chat-header-actions">
+        <label class="visually-hidden" for="chat-language" data-i18n="languageLabel"></label>
+        <select id="chat-language" aria-label="Chat language">
+          <option value="en">EN</option><option value="de">DE</option><option value="ar">AR</option>
+        </select>
+        <button class="chat-close" type="button" data-i18n-aria="close" aria-label="Close chat">×</button>
+      </div>
+    </header>
+    <div class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text">
+      <p class="chat-welcome" data-i18n="welcome">Ask about documented experience, projects, skills or qualifications.</p>
+    </div>
+    <div class="chat-suggestions" aria-label="Suggested questions" data-i18n-aria="suggestionsLabel">
+      <p data-i18n="suggestionsLabel">Suggested questions</p>
+      <button type="button" data-question="experience">What experience is documented?</button>
+      <button type="button" data-question="leadership">What leadership experience is described?</button>
+      <button type="button" data-question="project">Tell me about a project.</button>
+    </div>
+    <form class="chat-form">
+      <label class="visually-hidden" for="chat-question" data-i18n="inputLabel">Your question</label>
+      <textarea id="chat-question" name="question" maxlength="1000" rows="2" required data-i18n-placeholder="placeholder"></textarea>
+      <div class="chat-form-footer">
+        <small data-i18n="privacy">No personal details needed.</small>
+        <button class="chat-send" type="submit" data-i18n="send">Ask</button>
+      </div>
+    </form>
+    <footer class="chat-footer">
+      <a href="/resume-data/pdf/Tajammul_Shah_1P_Resume_EN.pdf" download data-cv="en-one">One-page Résumé</a>
+      <a href="/resume-data/pdf/Tajammul_Shah_Full_Resume_EN.pdf" download data-cv="en-full">Résumé (Full)</a>
+      <a href="/resume-data/pdf/Tajammul_Shah_1P_Resume_DE.pdf" download data-cv="de-one">Einseitiges Résumé</a>
+      <a href="/resume-data/pdf/Tajammul_Shah_Full_Resume_DE.pdf" download data-cv="de-full">Vollständiger Lebenslauf</a>
+      <a href="/resume-data/pdf/Tajammul_Shah_1P_Resume_AR.pdf" download data-cv="ar-one">السيرة الذاتية من صفحة واحدة</a>
+      <a href="/resume-data/pdf/Tajammul_Shah_Full_Resume_AR.pdf" download data-cv="ar-full">السيرة الذاتية الكاملة</a>
+    </footer>
+  </section>
+</aside>
+<script src="/static/chat.js" defer></script>
 </body>
 </html>

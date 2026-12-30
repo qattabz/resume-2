@@ -1,0 +1,435 @@
+ADVANCED AI RESUME ASSISTANT
+Intelligent Canonical Search, Synonym Resolution and Keyword-Based Retrieval
+
+Act as a Senior AI Architect, Search Engineer, NLP Specialist and Recruitment Technology Developer.
+
+Upgrade the existing AI Resume Assistant into an intelligent, evidence-based professional knowledge retrieval system.
+
+The chatbot must understand specific recruiter questions, search the complete canonical résumé database, calculate accurate results and generate natural-language responses using verified information.
+
+This is an enhancement to the existing chatbot, not a replacement of the website or chatbot architecture.
+
+Preserve all existing functionality, including English, German, Arabic, RTL support, Cloudflare Workers AI integration and the existing GUI improvements.
+
+1. CANONICAL RESUME KNOWLEDGE MODEL
+
+Establish one normalized and authoritative résumé knowledge model.
+
+Organize information into structured entities:
+
+Personal profile.
+Employment history.
+Companies.
+Job positions.
+Employment periods.
+Professional projects.
+Project categories.
+Project responsibilities.
+Technologies.
+Skills.
+Certifications.
+Education.
+Achievements.
+Industries.
+Languages.
+
+Every record must have a stable identifier.
+
+Preserve original source references wherever possible.
+
+Do not create duplicate employment or project records when the same information exists in multiple source documents.
+
+The canonical data model must remain independent of the selected source format (JSON, YAML, TOML, PDF or DOCX).
+
+2. INTELLIGENT QUESTION CLASSIFICATION
+
+Implement a query understanding engine that identifies the user's intent before retrieving information.
+
+Support at least these intents:
+
+Project-related intents
+Count all projects.
+Count AI projects.
+Count automation projects.
+Find projects by technology.
+Find projects by company.
+Find projects by year.
+Find projects by industry.
+Find projects by role.
+Retrieve detailed project information.
+Employment-related intents
+List previous employers.
+Identify employer in a particular year.
+Identify employer during a specified date range.
+Retrieve job titles.
+Retrieve employment durations.
+Search employment history by company.
+Identify overlapping employment periods where documented.
+Skills-related intents
+Search technologies.
+Find projects using a technology.
+Identify documented expertise.
+Search skills by category.
+Compare skills with project evidence.
+Education and certification intents
+Find qualifications.
+Search certifications.
+Identify certification dates.
+Retrieve educational background.
+General profile intents
+Professional experience.
+Leadership experience.
+Industry exposure.
+International experience.
+Languages.
+Career progression.
+3. CANONICAL SEARCH ENGINE
+
+Implement deterministic structured queries against the normalized résumé model.
+
+Examples:
+
+Question: "How many projects has he worked on?"
+
+Operation: COUNT unique documented project IDs.
+
+Question: "How many AI projects has he completed?"
+
+Operation: COUNT unique project IDs matching the explicitly documented AI classification and approved AI-related taxonomy.
+
+Question: "Which company was he working for in 2020?"
+
+Operation: Find employment records satisfying:
+
+start_date <= 2020-12-31
+
+AND
+
+end_date >= 2020-01-01
+
+For ongoing positions, handle null end dates correctly.
+
+If multiple employers overlap, return all relevant records and explain the overlap.
+
+If the date is incomplete or ambiguous, explain the limitation.
+
+Never use generative AI to calculate factual counts when deterministic data is available.
+
+4. SYNONYM AND SEMANTIC NORMALIZATION ENGINE
+
+Create a dedicated multilingual synonym dictionary.
+
+Support:
+
+English.
+German.
+Arabic.
+
+Normalize:
+
+Case.
+Whitespace.
+Punctuation.
+Common abbreviations.
+Singular/plural variations.
+Common spelling differences.
+Technical terminology.
+Equivalent expressions.
+
+Examples:
+
+AI = Artificial Intelligence = Künstliche Intelligenz = الذكاء الاصطناعي
+
+ML = Machine Learning = Maschinelles Lernen = تعلم الآلة
+
+Automation = Process Automation = Prozessautomatisierung = أتمتة العمليات
+
+Project Management = Projektmanagement = إدارة المشاريع
+
+Employment = Work Experience = Berufserfahrung = الخبرة المهنية
+
+Company = Employer = Arbeitgeber = جهة العمل
+
+Create configurable synonym groups rather than hardcoding synonym handling throughout the application.
+
+Support multiple synonyms per canonical concept.
+
+Do not assume that related concepts are always identical.
+
+For example, Artificial Intelligence, Machine Learning and Robotic Process Automation must remain distinguishable categories even if they can participate in broader searches.
+
+5. SIMILAR-SENTENCE SEARCH
+
+Implement intelligent matching for differently phrased questions with equivalent meaning.
+
+Examples:
+
+How many projects has he completed?
+How many projects has he worked on?
+What is the total number of projects?
+How large is his project portfolio?
+
+All should resolve to the same project-count intent.
+
+Support multilingual sentence variations.
+
+Use a layered approach:
+
+Language detection.
+Query normalization.
+Intent classification.
+Entity and date extraction.
+Synonym expansion.
+Canonical data retrieval.
+Optional semantic relevance matching.
+Result ranking.
+
+Use Cloudflare Workers AI only where necessary and within the available free-tier quota.
+
+Do not make an AI model call for every simple exact-match or counting query.
+
+6. KEYWORD-BASED SEARCH
+
+Implement a dedicated keyword retrieval mechanism.
+
+Support:
+
+Exact keyword matching.
+Partial keyword matching.
+Multiple keywords.
+AND-based searches.
+OR-based searches.
+Phrase matching.
+Technology aliases.
+Company names.
+Project titles.
+Skills.
+Employment dates.
+Industry terminology.
+
+Examples:
+
+Python
+
+SAP
+
+AI
+
+Cloud
+
+Python AND Automation
+
+Azure OR AWS
+
+Project Manager 2020
+
+CompanyName 2021
+
+Use an appropriate relevance-ranking mechanism, preferably BM25 or a lightweight equivalent.
+
+Give exact canonical matches higher priority than approximate matches.
+
+Return matched records with relevant metadata.
+
+7. HYBRID SEARCH AND RESULT RANKING
+
+Combine:
+
+A. Structured canonical search.
+
+B. Synonym-expanded keyword search.
+
+C. Optional semantic search.
+
+Rank results using:
+
+Exact entity matches.
+Exact dates.
+Exact technology matches.
+Canonical category matches.
+Synonym matches.
+Keyword relevance.
+Semantic similarity.
+
+Deduplicate results before presenting them.
+
+When an exact structured answer is available, prioritize it over semantic guesses.
+
+8. FACTUAL ACCURACY AND EVIDENCE
+
+All answers must be grounded in the canonical knowledge base.
+
+For every factual answer, retain internal references to the supporting records.
+
+Where practical, provide links to:
+
+Employment detail.
+Project detail.
+Skills.
+Certifications.
+Relevant CV sections.
+
+Never fabricate:
+
+Project counts.
+AI project counts.
+Employers.
+Employment dates.
+Years of experience.
+Job titles.
+Qualifications.
+Technologies.
+Achievements.
+
+Clearly distinguish:
+
+Verified information.
+Calculated information.
+Approximate information.
+Information not available in the source documents.
+
+If the records do not contain the answer, state that it cannot be verified from the available résumé information.
+
+9. PROJECT CLASSIFICATION AND COUNTING
+
+Create a consistent project taxonomy.
+
+Possible categories:
+
+Artificial Intelligence.
+Machine Learning.
+Generative AI.
+AI Automation.
+Robotic Process Automation.
+Software Development.
+Cloud Computing.
+Data Engineering.
+Business Intelligence.
+Digital Transformation.
+Enterprise Architecture.
+Cybersecurity.
+Project Management.
+
+Allow projects to belong to multiple categories.
+
+Use unique project IDs when counting.
+
+Prevent duplicate counting when a project has multiple categories.
+
+Do not classify a project as an AI project merely because it contains a general automation component.
+
+Only count documented AI involvement or explicitly supported AI classifications.
+
+10. EMPLOYMENT TIMELINE SEARCH
+
+Implement date-aware employment queries.
+
+Support:
+
+Which company was he working for in 2020?
+Where did he work between 2019 and 2022?
+What was his most recent employer?
+How long did he work at Company X?
+Which positions overlapped in 2021?
+
+Handle:
+
+Start dates.
+End dates.
+Ongoing employment.
+Partial dates.
+Multiple employers.
+Gaps in employment.
+
+Do not assume a missing date.
+
+11. MULTILINGUAL CONSISTENCY
+
+The same canonical knowledge model must serve all three language versions.
+
+The user must be able to ask in English, German or Arabic.
+
+Intent classification, synonym expansion, keyword search and factual retrieval must work across all supported languages.
+
+Preserve Arabic RTL presentation.
+
+Search should support both translated terms and original company, project and technology names.
+
+12. PERFORMANCE AND COST OPTIMIZATION
+
+Prioritize deterministic retrieval for:
+
+Counts.
+Dates.
+Employer lookup.
+Exact keyword searches.
+Project filtering.
+
+Use AI inference only for:
+
+Complex natural-language understanding.
+Ambiguous intent resolution.
+Optional semantic matching.
+Natural-language answer generation.
+
+Cache frequently requested results where appropriate.
+
+Implement request limits and prevent unnecessary AI inference.
+
+Remain within Cloudflare's applicable free-tier limits.
+
+Do not introduce paid external AI APIs without explicit approval.
+
+13. CHATBOT RESPONSE FORMAT
+
+Use a professional recruiter-friendly response format.
+
+Where relevant, provide:
+
+Direct answer.
+Exact count or relevant date.
+Supporting evidence.
+Matching companies or projects.
+Links to detailed pages.
+Clarification if the data is incomplete.
+
+Avoid excessively long responses.
+
+For project and employment search results, use structured result cards where appropriate.
+
+14. TESTING AND ACCEPTANCE CRITERIA
+
+Create a dedicated search test suite.
+
+Test at least:
+
+Project total counting.
+AI project counting.
+Company identification.
+Historical employer lookup for 2020.
+Date-range employment search.
+Technology search.
+Multiple-keyword search.
+Synonym matching.
+Similar-sentence matching.
+English queries.
+German queries.
+Arabic queries.
+Duplicate project prevention.
+Missing information handling.
+Ambiguous date handling.
+Unsupported factual questions.
+
+Use actual canonical résumé data for integration tests.
+
+Do not invent expected counts or employer names.
+
+Compare the chatbot results against independently calculated database results.
+
+15. FINAL OBJECTIVE
+
+Deliver an intelligent, multilingual, evidence-based recruiter assistant that behaves like a professional recruitment knowledge system.
+
+It must answer specific factual questions accurately, understand synonyms and equivalent sentences, support keyword-based searching, and retrieve relevant professional information from the canonical résumé database.
+
+The system must distinguish documented facts from assumptions and must never invent professional experience.

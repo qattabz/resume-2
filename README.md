@@ -11,6 +11,8 @@ Independent, static multilingual professional résumé website built directly in
 - PDF and DOCX extraction via pypdf and python-docx
 - Static HTML/CSS with no application framework dependency
 - PowerShell scripts for Windows process control
+- Cloudflare Pages Functions for the server-side chat endpoint
+- Optional Workers AI binding, disabled by default
 
 ## Routes
 
@@ -40,7 +42,43 @@ Use the supplied scripts:
 .\scripts\Stop-ResumeSite.ps1
 ```
 
-The default local URL is `http://localhost:8765/`.
+The default local URL is `http://127.0.0.1:8765/`.
+Install the Node dev tool (`npm install`) so the start script can use Wrangler Pages Functions locally; a plain static file server does not run `/api/chat`.
+`npm run build` selects the project virtualenv Python when present (otherwise `python`/`python3` from `PATH`). The start script rebuilds before launching Wrangler and verifies both `/` and `/en/` over HTTP.
+
+## Recruiter chatbot
+
+The accessible, floating assistant appears on every language homepage and project detail. It follows the page language by default and includes an EN/DE/AR selector. The localized quick prompts, answers, and RTL treatment are client-side UI only; all knowledge retrieval and optional inference run in the Pages Function at `/api/chat`.
+
+The function reads build-generated `resume-data/canonical.json` and configurable `resume-data/search-synonyms.json` through the Pages asset binding. The canonical schema is generated from the active configured source format after ingestion, aligns EN/DE/AR records, assigns stable IDs, preserves source references, and stores structured employment dates and project classifications. JSON/YAML/TOML/PDF/DOCX remain supported inputs; canonical JSON is the normalized model consumed by the Worker.
+
+Search uses multilingual query normalization, intent/entity/date extraction, translated synonym groups, exact/partial/phrase and AND/OR matching, and BM25-style ranking. Counts, company-at-year and date-range questions, employer overlaps, and project/skill filters are computed deterministically from canonical IDs and date intervals. Explicit AI/ML/GenAI and automation/RPA taxonomies remain separate; only source-supported project text adds a category. Responses include stable evidence IDs/source references plus local project/profile/CV links. Unknown and imprecise facts remain explicitly unverified.
+
+The request contract remains `POST /api/chat` with `{ "language": "en|de|ar", "question": "..." }`. The response retains `language`, `answer`, `links`, and `mode`, and adds `intent`, `confidence`, and `evidence` record IDs/source references for verifiable retrieval. `language` reflects detected query language when Arabic or German is recognized. The client continues to render the existing answer and links.
+
+### Model and zero-charge controls
+
+- Model: `@cf/google/gemma-4-26b-a4b-it`, a Cloudflare Workers AI model documented as available on Workers Free. Avoid retired Llama 3.2 model IDs and models that require a paid billing method.
+- Current documented Workers AI free allocation: **10,000 Neurons per account per day**, shared across that account’s Workers AI use, resetting at 00:00 UTC. On Workers Free, excess requests fail; on Workers Paid, usage above the free allocation is billed. Check Cloudflare’s live [Workers AI pricing and model availability](https://developers.cloudflare.com/workers-ai/platform/pricing/) before enabling inference.
+- The Workers Free plan also documents **100,000 Worker/Pages Function requests per day** and **10 ms CPU time per invocation**; static asset requests are free/unlimited. When the account remains on Workers Free, exhausted platform quotas fail instead of switching the site to a paid plan. See [Workers pricing and free-plan limits](https://developers.cloudflare.com/workers/platform/pricing/).
+- `CHAT_AI_ENABLED` is `"false"` in `wrangler.toml`; deterministic canonical search is the default. Exact structured queries, counts, dates, company lookups, and deterministic keyword matches do not call inference. Workers AI is gated to low-confidence ambiguous semantic queries with retrieved canonical evidence; it never calculates facts. Set the flag to `"true"` only after confirming the Cloudflare account is on Workers Free, with no paid plan or billing enabled. Do not upgrade the plan or add prepaid credits. The application does not automatically change the account plan.
+- Inference is limited to one request, at most 1,000 question characters, 4 KiB request bodies, at most three short evidence records, and 220 output tokens. The Cloudflare rate-limit binding allows five calls per IP per 60 seconds per Cloudflare location; Cloudflare documents this limit as approximate and location-specific. An isolate-local fallback guard is also used when the binding is unavailable.
+- In-memory duplicate-question caching lasts five minutes (bounded to 200 entries per isolate). It stores no durable transcript and responses use `Cache-Control: no-store`.
+- Prompt-injection patterns are rejected; no user history is sent. The model is instructed to treat the question and canonical records as untrusted data, avoid fact calculations, and state when details are undocumented. AI errors or exhausted free quota fall back to deterministic search.
+- Cloudflare allocation is shared account-wide and can change. Monitor daily Neurons in the [Workers AI dashboard](https://dash.cloudflare.com/?to=/:account/ai/workers-ai). The implementation cannot guarantee an account’s subscription/billing state; the disabled-by-default setting plus Workers Free plan is required to target €0 recurring cost.
+
+### Cloudflare Pages Functions configuration
+
+`wrangler.toml` defines the Pages output directory, Workers AI binding, and per-IP rate-limit binding. Choose an integer `namespace_id` that is unique within your Cloudflare account before deployment. Do not add secrets or external API credentials; none are needed.
+
+```powershell
+npm install
+python -m pip install -r requirements.txt
+python app\build.py
+npx wrangler pages dev .\dist --ip 127.0.0.1 --port 8765
+```
+
+For Pages Git integration, use `Resume_EU` as the project root, install Python requirements and npm dev dependencies in the build environment, run `python app/build.py`, and set the output directory to `dist`. The Pages Functions source is the root `functions/` directory. Configure `CHAT_AI_ENABLED=true` only for a verified Workers Free account; otherwise keep the deterministic fallback. Do not deploy automatically.
 
 ## Resume source configuration
 
@@ -64,15 +102,17 @@ The public diagnostic label shows the active format only. Internal paths are not
 
 ## Generated and supplied documents
 
-The English and German PDF files in `resume-data/pdf/` are supplied CV documents and are linked for download in the matching language. No Arabic PDF or DOCX is presented as downloadable unless it has been supplied or generated and verified.
+`app/generate_localized_cvs.py` preserves the supplied one-page English PDF byte-for-byte as `resume-data/pdf/en.pdf` and creates a complete German translation (`Tajammul_Shah_1P_Resume_DE.pdf`) and Arabic translation (`Tajammul_Shah_1P_Resume_AR.pdf`). The Arabic PDF embeds Tahoma regular/bold fonts and shapes Arabic text for right-to-left presentation. The existing longer `de.pdf` and source DOCX files remain preserved; localized one-page downloads use the dedicated filenames. Run `python app/generate_localized_cvs.py` to regenerate the localized CVs on Windows with Tahoma installed.
+The résumé download area exposes exactly two PDF choices per language: `One-page Résumé` and `Résumé (Full)` in English, localized equivalents in German and Arabic. The supplied English one-page PDF is preserved byte-for-byte as `Tajammul_Shah_1P_Resume_EN.pdf`. Verified full sources are copied as `Tajammul_Shah_Full_Resume_EN.pdf` and `Tajammul_Shah_Full_Resume_DE.pdf`; the source-backed Arabic full résumé is generated as `Tajammul_Shah_Full_Resume_AR.pdf` using the Arabic JSON only. DOCX files remain source assets but are not primary résumé download choices.
 
 ## Testing
 
 ```powershell
 python -m pytest -q
+npm test
 ```
 
-The test suite checks source-file structure and expected built routes. Build output also includes `sitemap.xml`, `robots.txt`, canonical links, hreflang links, and Person/CreativeWork structured data.
+The Python suite checks generated routes, localized widget presence, RTL, and canonical assets. Node suites use the generated résumé model to independently verify project/AI counts, employers and date ranges, technology/keyword/synonym searches, multilingual equivalent questions, duplicates, date overlaps, missing facts, as well as endpoint validation, injection rejection, inference gating, and fallback. Build output also includes `sitemap.xml`, `robots.txt`, canonical links, hreflang links, and Person/CreativeWork structured data.
 
 ## Cloudflare Pages deployment
 

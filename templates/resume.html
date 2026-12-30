@@ -51,11 +51,14 @@
           <div class="hero-actions">
             <a class="button" href="#contact">{{ data.ui.contact }}</a>
             {% if code == 'en' %}
-            <a class="button button-secondary" href="/resume-data/pdf/en.pdf" download>CV — English PDF</a>
-            <a class="button button-secondary" href="/resume-data/docx/en.docx" download>CV — English DOCX</a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_1P_Resume_EN.pdf" download><span lang="en">One-page Résumé</span></a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_Full_Resume_EN.pdf" download><span lang="en">Résumé (Full)</span></a>
             {% elif code == 'de' %}
-            <a class="button button-secondary" href="/resume-data/pdf/de.pdf" download>Lebenslauf — PDF</a>
-            <a class="button button-secondary" href="/resume-data/docx/de.docx" download>Lebenslauf — DOCX</a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_1P_Resume_DE.pdf" download><span lang="de">Einseitiges Résumé</span></a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_Full_Resume_DE.pdf" download><span lang="de">Vollständiger Lebenslauf</span></a>
+            {% elif code == 'ar' %}
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_1P_Resume_AR.pdf" download><span lang="ar">السيرة الذاتية من صفحة واحدة</span></a>
+            <a class="button button-secondary" href="/resume-data/pdf/Tajammul_Shah_Full_Resume_AR.pdf" download><span lang="ar">السيرة الذاتية الكاملة</span></a>
             {% endif %}
           </div>
         </div>
@@ -109,7 +112,7 @@
     </section>
 
     <section class="section section-tint">
-      <div class="container two-column">
+      <div class="container two-column" id="education">
         <article>
           <div class="section-heading"><p class="eyebrow">{{ data.ui.education }}</p><h2>{{ data.ui.education }}</h2></div>
           {% for item in data.education %}<div class="credential"><h3>{{ item.qualification }}</h3><p>{{ item.institution }}</p><p class="muted">{{ item.year }}</p></div>{% endfor %}
@@ -140,5 +143,6 @@
   </main>
 
   <footer><div class="container footer-wrap"><span>{{ data.ui.footer }}</span><span>{{ data.ui.source }}: {{ active_format | upper }}</span></div></footer>
+  {% include "chat-widget.html" %}
 </body>
 </html>

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "count",
+      "aliases": {
+        "en": ["how many", "count", "number of", "total", "total number", "how large", "size of"],
+        "de": ["wie viele", "anzahl", "zahl der", "gesamtzahl", "insgesamt", "wie groß"],
+        "ar": ["كم عدد", "عدد", "إجمالي", "المجموع", "كم مشروع"]
+      }
+    },
+    {
+      "id": "project",
+      "aliases": {
+        "en": ["project", "projects", "project portfolio", "project experience", "project work"],
+        "de": ["projekt", "projekte", "projektportfolio", "projekterfahrung"],
+        "ar": ["مشروع", "مشاريع", "المشاريع", "خبرة المشاريع"]
+      }
+    },
+    {
+      "id": "artificial-intelligence",
+      "aliases": {
+        "en": ["ai", "artificial intelligence"],
+        "de": ["ki", "künstliche intelligenz"],
+        "ar": ["الذكاء الاصطناعي"]
+      }
+    },
+    {
+      "id": "machine-learning",
+      "aliases": {
+        "en": ["ml", "machine learning"],
+        "de": ["maschinelles lernen"],
+        "ar": ["تعلم الآلة", "التعلم الآلي"]
+      }
+    },
+    {
+      "id": "generative-ai",
+      "aliases": {
+        "en": ["generative ai", "genai"],
+        "de": ["generative ki"],
+        "ar": ["الذكاء الاصطناعي التوليدي"]
+      }
+    },
+    {
+      "id": "automation",
+      "aliases": {
+        "en": ["automation", "test automation", "process automation", "automated testing"],
+        "de": ["automatisierung", "testautomatisierung", "prozessautomatisierung", "automatisierte tests"],
+        "ar": ["الأتمتة", "أتمتة العمليات", "أتمتة الاختبارات"]
+      }
+    },
+    {
+      "id": "rpa",
+      "aliases": {
+        "en": ["rpa", "robotic process automation"],
+        "de": ["robotergestützte prozessautomatisierung"],
+        "ar": ["أتمتة العمليات الروبوتية"]
+      }
+    },
+    {
+      "id": "company",
+      "aliases": {
+        "en": ["company", "companies", "employer", "employers", "previous employer", "former employer", "organization", "where did he work"],
+        "de": ["unternehmen", "arbeitgeber", "arbeitgebern", "frühere arbeitgeber", "firma", "bei wem arbeitete"],
+        "ar": ["شركة", "الشركة", "جهة العمل", "صاحب العمل", "أين عمل"]
+      }
+    },
+    {
+      "id": "employment",
+      "aliases": {
+        "en": ["employment", "work experience", "career history", "job history", "work", "worked", "working"],
+        "de": ["beschäftigung", "berufserfahrung", "beruflicher werdegang", "arbeit", "arbeitete", "gearbeitet"],
+        "ar": ["العمل", "الخبرة المهنية", "التاريخ الوظيفي", "عمل", "يعمل"]
+      }
+    },
+    {
+      "id": "duration",
+      "aliases": {
+        "en": ["how long", "duration", "length of employment", "tenure"],
+        "de": ["wie lange", "dauer", "beschäftigungsdauer"],
+        "ar": ["كم المدة", "مدة العمل", "مدة التوظيف"]
+      }
+    },
+    {
+      "id": "technology",
+      "aliases": {
+        "en": ["technology", "technologies", "tool", "tools", "tech stack"],
+        "de": ["technologie", "technologien", "werkzeug", "tools"],
+        "ar": ["تقنية", "التقنيات", "أداة", "الأدوات"]
+      }
+    },
+    {
+      "id": "skill",
+      "aliases": {
+        "en": ["skill", "skills", "expertise", "competency", "competencies", "proficient"],
+        "de": ["kompetenz", "kompetenzen", "kenntnisse", "fähigkeiten", "expertise"],
+        "ar": ["مهارة", "مهارات", "خبرة", "كفاءة", "الكفاءات"]
+      }
+    },
+    {
+      "id": "education",
+      "aliases": {
+        "en": ["education", "degree", "qualification", "university", "academic background"],
+        "de": ["ausbildung", "studium", "abschluss", "qualifikation", "hochschule"],
+        "ar": ["التعليم", "الشهادة الجامعية", "المؤهل", "الجامعة"]
+      }
+    },
+    {
+      "id": "certification",
+      "aliases": {
+        "en": ["certification", "certifications", "certificate", "certified"],
+        "de": ["zertifizierung", "zertifizierungen", "zertifikat", "zertifiziert"],
+        "ar": ["شهادة مهنية", "الشهادات", "اعتماد", "معتمد"]
+      }
+    },
+    {
+      "id": "date",
+      "aliases": {
+        "en": ["date", "when", "what year", "in which year"],
+        "de": ["datum", "wann", "in welchem jahr", "welches jahr"],
+        "ar": ["تاريخ", "متى", "في أي عام", "أي سنة"]
+      }
+    },
+    {
+      "id": "leadership",
+      "aliases": {
+        "en": ["leadership", "team lead", "managed a team", "led a team", "management"],
+        "de": ["führung", "führungserfahrung", "leitungserfahrung", "teamleitung", "team geführt", "management"],
+        "ar": ["القيادة", "قيادة الفريق", "إدارة الفريق", "إدارة"]
+      }
+    },
+    {
+      "id": "project-management",
+      "aliases": {
+        "en": ["project management", "test management", "team management"],
+        "de": ["projektmanagement", "testmanagement", "teammanagement"],
+        "ar": ["إدارة المشاريع", "إدارة الاختبارات", "إدارة الفريق"]
+      }
+    },
+    {
+      "id": "industry",
+      "aliases": {
+        "en": ["industry", "sector", "domain"],
+        "de": ["branche", "industrie", "sektor"],
+        "ar": ["قطاع", "الصناعة", "المجال"]
+      }
+    },
+    {
+      "id": "role",
+      "aliases": {
+        "en": ["role", "job title", "job titles", "position", "responsibility"],
+        "de": ["rolle", "position", "berufsbezeichnung", "verantwortung"],
+        "ar": ["الدور", "المسمى الوظيفي", "المنصب", "المسؤولية"]
+      }
+    },
+    {
+      "id": "latest",
+      "aliases": {
+        "en": ["most recent", "latest", "current", "last employer"],
+        "de": ["zuletzt", "aktuell", "letzter arbeitgeber", "neueste"],
+        "ar": ["الأحدث", "الأخير", "الحالي", "آخر جهة عمل"]
+      }
+    },
+    {
+      "id": "overlap",
+      "aliases": {
+        "en": ["overlap", "overlapping", "at the same time", "concurrent"],
+        "de": ["überschneidung", "überschneiden", "gleichzeitig", "parallel"],
+        "ar": ["تداخل", "متزامن", "في الوقت نفسه"]
+      }
+    },
+    {
+      "id": "employment-gap",
+      "aliases": {
+        "en": ["employment gap", "career gap", "gap in employment", "gaps"],
+        "de": ["beschäftigungslücke", "berufliche lücke", "lücken"],
+        "ar": ["فجوة وظيفية", "فجوات العمل", "فجوة في العمل"]
+      }
+    },
+    {
+      "id": "date-range",
+      "aliases": {
+        "en": ["between", "from", "during", "throughout"],
+        "de": ["zwischen", "von", "während"],
+        "ar": ["بين", "من", "خلال"]
+      }
+    }
+  ],
+  "technologyAliases": [
+    {"canonical": "CAN", "aliases": ["CAN bus", "Controller Area Network", "شبكة CAN"]},
+    {"canonical": "CAN / CAN FD", "aliases": ["CAN FD", "CAN-FD"]},
+    {"canonical": "UDS / ISO 14229", "aliases": ["UDS", "Unified Diagnostic Services"]},
+    {"canonical": "HIL", "aliases": ["Hardware-in-the-Loop", "Hardware in the Loop", "HIL testing"]},
+    {"canonical": "dSPACE AutomationDesk", "aliases": ["AutomationDesk", "dSPACE automated testing"]},
+    {"canonical": "AUTOSAR", "aliases": ["AUTomotive Open System ARchitecture"]},
+    {"canonical": "MATLAB / Simulink", "aliases": ["MATLAB", "Simulink"]},
+    {"canonical": "XCP / XETK", "aliases": ["XCP", "XETK"]},
+    {"canonical": "SOTA", "aliases": ["Software Over-the-Air", "Software OTA", "تحديث البرمجيات عبر الهواء"]},
+    {"canonical": "OCR / OCV", "aliases": ["OCR", "OCV", "Optical Character Recognition", "Optical Character Verification"]}
+  ]
+}
