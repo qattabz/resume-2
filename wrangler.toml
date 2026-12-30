@@ -10,7 +10,7 @@ directory = "./dist"
 
 [vars]
 # AI inference is opt-in. Set true only when the account is on Workers Free.
-CHAT_AI_ENABLED = "false"
+CHAT_AI_ENABLED = "true"
 
 [ai]
 binding = "AI"
