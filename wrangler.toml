@@ -1,15 +1,12 @@
 # This project is deployed as Cloudflare Pages, not as a standalone Worker.
 # Pages project root: resume-2; build command: npm run build.
 # Pages Functions are discovered from ./functions relative to this project root.
-
-name = "resume-2"
+name = "tajammul-shah-resume"
+pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-29"
 
-[assets]
-directory = "./dist"
-
 [vars]
-# AI inference is opt-in. Set true only when the account is on Workers Free.
+# Enabled at the user's request after confirming Workers Free and no paid billing.
 CHAT_AI_ENABLED = "true"
 
 [ai]
