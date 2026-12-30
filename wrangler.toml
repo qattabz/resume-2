@@ -1,3 +1,6 @@
+# This project is deployed as Cloudflare Pages, not as a standalone Worker.
+# Pages project root: Resume_EU; build command: npm run build.
+# Pages Functions are discovered from ./functions relative to this project root.
 name = "tajammul-shah-resume"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-29"

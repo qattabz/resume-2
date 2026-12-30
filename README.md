@@ -116,15 +116,18 @@ The Python suite checks generated routes, localized widget presence, RTL, and ca
 
 ## Cloudflare Pages deployment
 
-1. Create a Cloudflare **Pages** project named `tajammul-shah-resume`, connected to the repository.
-2. Set the project root directory to `Resume_EU` (or use this directory as the repository root).
-3. Build command: `npm run build`
-4. Build output directory: `dist`
-5. Environment:
-   `PYTHON_VERSION=3.12`
-6. Install the Python requirements and npm dependencies in the build environment. The `build` script uses the project virtualenv when available, otherwise Python from `PATH`.
-7. Connect the custom domain `tajammulshah.com` and `www.tajammulshah.com` after DNS verification.
-8. Configure HTTPS redirects and the root-domain redirect to `https://www.tajammulshah.com/`.
+The Cloudflare dashboard or Git build integration must be configured as a **Pages project** named `tajammul-shah-resume`—not as a Workers application. Set these Pages project values:
+
+- Root directory: `Resume_EU`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Pages Functions directory: `functions/` at the project root (`Resume_EU/functions/`)
+
+`wrangler.toml` declares the Pages project name and `pages_build_output_dir = "./dist"`; the Pages runtime discovers `functions/` relative to the configured project root. If the Cloudflare dashboard currently runs a Workers build or `wrangler deploy`, replace that configuration with the Pages project settings above. Dashboard-only settings are stored outside this repository and cannot be corrected by changing repository files.
+
+Set `PYTHON_VERSION=3.12` and install the Python requirements and npm dependencies in the Pages build environment. The `build` script uses the project virtualenv when available, otherwise Python from `PATH`.
+
+Connect the custom domain `tajammulshah.com` and `www.tajammulshah.com` after DNS verification, then configure HTTPS redirects and the root-domain redirect to `https://www.tajammulshah.com/`.
 
 Do not place secrets in this repository or in Pages environment variables unless strictly required. This build is fully static and does not need API secrets.
 
