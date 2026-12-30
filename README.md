@@ -78,7 +78,7 @@ python app\build.py
 npx wrangler pages dev .\dist --ip 127.0.0.1 --port 8765
 ```
 
-For Pages Git integration, use `Resume_EU` as the project root, install Python requirements and npm dev dependencies in the build environment, run `python app/build.py`, and set the output directory to `dist`. The Pages Functions source is the root `functions/` directory. Configure `CHAT_AI_ENABLED=true` only for a verified Workers Free account; otherwise keep the deterministic fallback. Do not deploy automatically.
+For Pages Git integration, use `Resume_EU` as the project root, install Python requirements and npm dependencies in the build environment, set the build command to `npm run build`, and set the output directory to `dist`. The Pages Functions source is the root `functions/` directory. Configure `CHAT_AI_ENABLED=true` only for a verified Workers Free account; otherwise keep the deterministic fallback. Do not deploy automatically.
 
 ## Resume source configuration
 
@@ -116,18 +116,16 @@ The Python suite checks generated routes, localized widget presence, RTL, and ca
 
 ## Cloudflare Pages deployment
 
-1. Create a Pages project connected to the repository.
-2. Set the build directory to `Resume_EU` only if the project is deployed from this exact folder. If configuring Pages from the outer repository, set root directory `Resume_EU`.
-3. Build command:
-   `python app/build.py`
-4. Build output directory:
-   `dist`
+1. Create a Cloudflare **Pages** project named `tajammul-shah-resume`, connected to the repository.
+2. Set the project root directory to `Resume_EU` (or use this directory as the repository root).
+3. Build command: `npm run build`
+4. Build output directory: `dist`
 5. Environment:
    `PYTHON_VERSION=3.12`
-6. Install `requirements.txt` in the build environment. Cloudflare Pages should run `python -m pip install -r requirements.txt`.
+6. Install the Python requirements and npm dependencies in the build environment. The `build` script uses the project virtualenv when available, otherwise Python from `PATH`.
 7. Connect the custom domain `tajammulshah.com` and `www.tajammulshah.com` after DNS verification.
 8. Configure HTTPS redirects and the root-domain redirect to `https://www.tajammulshah.com/`.
 
 Do not place secrets in this repository or in Pages environment variables unless strictly required. This build is fully static and does not need API secrets.
 
-Git integration will build and publish automatically after commits. No commit or deployment is performed by these scripts.
+To deploy manually from `Resume_EU` after authenticating Wrangler, run `npm run deploy`. This rebuilds `dist` and runs `wrangler pages deploy ./dist --project-name tajammul-shah-resume`; it targets the Pages project and keeps the root `functions/` Pages Functions (including `/api/chat`) in the deployment. The `wrangler.toml` `pages_build_output_dir` setting is Pages configuration. Do not use `wrangler deploy` or add Workers `[assets]` configuration: those are for a different Workers deployment architecture and do not deploy this Pages Functions app. Git integration will build and publish automatically after commits. No commit or deployment is performed as part of this work.

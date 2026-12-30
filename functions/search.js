@@ -145,10 +145,13 @@ function linkFor(record, language) {
 
 function makeDocuments(model, config, language) {
   const docs = [];
-  const add = (record, type, title, body, href, fields = {}) => {
+  const textFrom = (parts) => (Array.isArray(parts) ? parts : [parts])
+    .flat(Infinity)
+    .filter((part) => typeof part === "string" && part.trim())
+    .join(". ");
+  const add = (record, type, title, body, searchText, href = null, fields = {}) => {
     const localizedTitles = typeof title === "object" ? title : { [language]: title };
     const allTitles = Object.values(localizedTitles).filter(Boolean);
-    const allBody = Array.isArray(body) ? body : [body];
     const sourceReferences = record.sourceReferences || model.sourceReferences || [];
     docs.push({
       id: record.id,
@@ -156,7 +159,8 @@ function makeDocuments(model, config, language) {
       slug: record.slug,
       title: localizedTitles[language] || allTitles[0] || record.id,
       titleAliases: allTitles,
-      body: allBody.filter(Boolean).join(". "),
+      body: textFrom(body),
+      searchText: textFrom(searchText),
       href: href || linkFor({ ...record, type }, language),
       sourceReferences,
       fields,
@@ -168,35 +172,51 @@ function makeDocuments(model, config, language) {
     });
   };
   const profile = model.profile;
-  add(profile, "profile", Object.fromEntries(["en", "de", "ar"].map((lang) => [lang, profile.localized?.[lang]?.headline || profile.localized?.[lang]?.name])),
-    Object.values(profile.localized || {}).flatMap((item) => [item.headline, item.summary, item.location]), null);
+  const profileTitles = Object.fromEntries(["en", "de", "ar"].map((lang) =>
+    [lang, profile.localized?.[lang]?.headline || profile.localized?.[lang]?.name]
+  ));
+  const profileSearchFields = (entry) => [entry.headline, entry.summary, entry.location];
+  const profileDisplayFields = (entry) => [entry.summary, entry.location];
+  add(profile, "profile", profileTitles, profileDisplayFields(profile.localized?.[language] || {}),
+    Object.values(profile.localized || {}).flatMap(profileSearchFields));
 
   for (const item of model.employment || []) {
     const localized = item.localized || {};
-    add(item, "employment", Object.fromEntries(["en", "de", "ar"].map((lang) => [lang, `${localized[lang]?.role || ""} — ${localized[lang]?.company || ""}`])),
-      Object.values(localized).flatMap((entry) => [entry.company, entry.role, entry.period, entry.location, entry.summary]), null,
+    const title = Object.fromEntries(["en", "de", "ar"].map((lang) =>
+      [lang, `${localized[lang]?.role || ""} — ${localized[lang]?.company || ""}`]
+    ));
+    const employmentSearchFields = (entry) => [entry.company, entry.role, entry.period, entry.location, entry.summary];
+    const employmentDisplayFields = (entry) => [entry.period, entry.location, entry.summary];
+    add(item, "employment", title, employmentDisplayFields(localized[language] || {}),
+      Object.values(localized).flatMap(employmentSearchFields), null,
       { employmentId: item.id, companyId: item.companyId, projectId: item.projectId });
   }
   for (const item of model.projects || []) {
     const localized = item.localized || {};
     const title = Object.fromEntries(["en", "de", "ar"].map((lang) => [lang, localized[lang]?.title || item.slug]));
-    add(item, "project", title,
-      Object.values(localized).flatMap((entry) => [
-        entry.title, entry.company, entry.client, entry.role, entry.period, entry.overview,
-        ...(entry.responsibilities || []), ...(entry.technologies || [])
-      ]), null, {
+    const projectFields = (entry) => [
+      entry.title, entry.company, entry.client, entry.role, entry.period, entry.overview,
+      ...(entry.responsibilities || []), ...(entry.technologies || [])
+    ];
+    const projectBody = (entry) => [
+      entry.company, entry.client, entry.role, entry.period, entry.overview,
+      ...(entry.responsibilities || []), ...(entry.technologies || [])
+    ];
+    add(item, "project", title, projectBody(localized[language] || {}),
+      Object.values(localized).flatMap(projectFields), null, {
         projectId: item.id, companyId: item.companyId,
         companyNames: Object.values(localized).flatMap((entry) => [entry.company, entry.client]),
         roleNames: Object.values(localized).map((entry) => entry.role).filter(Boolean)
       });
   }
   for (const item of model.companies || []) {
-    add(item, "company", item.names, Object.values(item.names || {}), null, { companyId: item.id });
+    add(item, "company", item.names, item.names?.[language], Object.values(item.names || {}),
+      null, { companyId: item.id });
   }
   const categories = new Map((model.categories || []).map((item) => [item.id, item]));
   const groupedSkills = new Map();
   for (const item of model.skills || []) {
-    add(item, "skill", item.names, Object.values(item.names || {}), null, {
+    add(item, "skill", item.names, item.names?.[language], Object.values(item.names || {}), null, {
       skillId: item.id, categoryId: item.categoryId, projectIds: item.projectIds || []
     });
     if (item.categoryId) {
@@ -207,24 +227,28 @@ function makeDocuments(model, config, language) {
   for (const [categoryId, skills] of groupedSkills) {
     const category = categories.get(categoryId);
     const labels = category?.labels || {};
-    add({ id: categoryId, sourceReferences: model.sourceReferences }, "skill-category", labels,
-      [...Object.values(labels), ...skills.flatMap((item) => Object.values(item.names || {}))], null,
+    add({ id: categoryId, sourceReferences: model.sourceReferences }, "skill-category", labels, labels[language],
+      [...Object.values(labels), ...skills.flatMap((item) => Object.values(item.names || {}))],
+      null,
       { skillIds: skills.map((item) => item.id) });
   }
   for (const item of model.education || []) {
     const localized = item.localized || {};
+    const educationFields = (entry) => [entry.qualification, entry.institution, entry.year];
     add(item, "education", Object.fromEntries(["en", "de", "ar"].map((lang) => [lang, localized[lang]?.qualification])),
-      Object.values(localized).flatMap((entry) => [entry.qualification, entry.institution, entry.year]));
+      [localized[language]?.institution, localized[language]?.year],
+      Object.values(localized).flatMap(educationFields));
   }
-  for (const item of model.certifications || []) add(item, "certification", item.localized,
+  for (const item of model.certifications || []) add(item, "certification", item.localized, "",
     Object.values(item.localized || {}));
   for (const item of model.languages || []) {
     const localized = item.localized || {};
+    const languageFields = (entry) => [entry.name, entry.level];
     add(item, "language", Object.fromEntries(["en", "de", "ar"].map((lang) => [lang, localized[lang]?.name])),
-      Object.values(localized).flatMap((entry) => [entry.name, entry.level]));
+      localized[language]?.level, Object.values(localized).flatMap(languageFields));
   }
-  for (const item of model.industries || []) add(item, "industry", item.labels, Object.values(item.labels || {}));
-  for (const item of docs) item.aliases = [];
+  for (const item of model.industries || []) add(item, "industry", item.labels, item.labels?.[language],
+    Object.values(item.labels || {}));
   return docs;
 }
 
@@ -250,9 +274,10 @@ function expandTerms(question, config, language) {
 }
 
 function bm25(docs, queryTerms, question) {
-  const documentTokens = docs.map((doc) => toDocTokens(`${doc.title} ${doc.titleAliases.join(" ")} ${doc.body} ${doc.aliases.join(" ")}`, "en"));
+  const documentTokens = docs.map((doc) =>
+    toDocTokens(`${doc.titleAliases.join(" ")} ${doc.searchText}`, "en")
+  );
   const avgLength = documentTokens.reduce((sum, list) => sum + list.length, 0) / Math.max(1, docs.length);
-  const query = normalize(question);
   return docs.map((doc, index) => {
     const list = documentTokens[index];
     const frequencies = new Map();
@@ -270,7 +295,7 @@ function bm25(docs, queryTerms, question) {
       score += idf * ((frequency * 2.2) / (frequency + 1.2 * (0.25 + 0.75 * list.length / Math.max(1, avgLength))));
     }
     if (doc.titleAliases.some((title) => hasPhrase(question, title))) score += 12;
-    if (doc.body && hasPhrase(doc.body, query)) score += 8;
+    if (doc.searchText && hasPhrase(doc.searchText, question)) score += 8;
     for (const entityName of doc.fields.companyNames || []) if (entityName && hasPhrase(question, entityName)) score += 10;
     return { ...doc, score: Number(score.toFixed(4)) };
   });
@@ -422,6 +447,12 @@ function sortAndUnique(items) {
   return items.filter((item) => !seen.has(item.id) && seen.add(item.id));
 }
 
+function documentSummary(item, limit = 360) {
+  const body = String(item.body || "").trim();
+  if (!body || normalize(body) === normalize(item.title)) return item.title;
+  return `${item.title}: ${body.slice(0, limit)}`;
+}
+
 function responseFor(model, config, question, requestedLanguage = "en") {
   const language = languageOf(question, requestedLanguage);
   const text = TEXT[language];
@@ -462,7 +493,7 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     evidence = projects.map((item) => ({ id: item.id, title: item.localized?.[language]?.title, href: `/${language}/projects/${item.slug}/`, sourceReferences: item.sourceReferences }));
   } else if (intent.intent === "keyword-search") {
     const list = ranked.slice(0, 4);
-    answer = list.length ? text.found(list.map((item) => `• ${item.title}: ${item.body.slice(0, 360)}`)) : UNKNOWN[language];
+    answer = list.length ? text.found(list.map((item) => `• ${documentSummary(item)}`)) : UNKNOWN[language];
     evidence = list;
   } else if ([
     "count-ai-projects", "count-ml-projects", "count-genai-projects",
@@ -668,15 +699,18 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     ));
     const selected = matches.length ? matches : documents.filter((item) => item.type === wantedType);
     answer = selected.length
-      ? text.qualifications(selected.map((item) => `• ${item.title}${item.body && item.body.includes(item.title) ? ` — ${item.body.slice(0, 350)}` : ""}`))
+      ? text.qualifications(selected.map((item) => `• ${documentSummary(item, 350)}`))
       : UNKNOWN[language];
     evidence = selected;
   }
 
   if (!answer) {
-    const list = ranked.slice(0, 4);
+    const candidates = intent.concepts.has("leadership")
+      ? ranked.filter((item) => item.type === "skill" || item.type === "skill-category")
+      : ranked;
+    const list = candidates.slice(0, 4);
     if (list.length) {
-      answer = text.found(list.map((item) => `• ${item.title}: ${item.body.slice(0, 360)}`));
+      answer = text.found(list.map((item) => `• ${documentSummary(item)}`));
       evidence = list;
     } else answer = UNKNOWN[language];
   }
@@ -706,7 +740,9 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     mode: "search",
     ambiguous: Boolean(intent.ambiguous && ranked.length > 0 && ranked[0].score < 3.5),
     context: ranked.slice(0, 3).map((item) => ({
-      id: item.id, title: item.title, type: item.type, text: item.body.slice(0, 1800), href: item.href
+      id: item.id, title: item.title, type: item.type,
+      text: normalize(item.body) === normalize(item.title) ? "" : item.body.slice(0, 1800),
+      href: item.href
     }))
   };
 }

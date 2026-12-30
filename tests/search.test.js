@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { classify, responseFor } from "../functions/search.js";
+import { bm25, classify, expandTerms, makeDocuments, responseFor } from "../functions/search.js";
 
 const root = new URL("../", import.meta.url);
 const model = JSON.parse(await readFile(new URL("resume-data/canonical.json", root), "utf8"));
@@ -221,6 +221,53 @@ test("translated concept aliases and original technology names are searchable", 
   assert.equal(arabic.language, "ar");
   const technology = answer("CAN bus", "en");
   assert.ok(technology.evidence.some((item) => item.id.startsWith("skill:")));
+});
+
+test("leadership responses use only the selected language and avoid repeated labels", () => {
+  const cases = [
+    {
+      question: "What leadership experience is documented?",
+      language: "en",
+      present: "Team leadership",
+      absent: ["Teamführung", "قيادة الفرق", "Testmanagement & Führung", "إدارة الاختبارات والقيادة"]
+    },
+    {
+      question: "Welche Führungserfahrung ist dokumentiert?",
+      language: "de",
+      present: "Teamführung",
+      absent: ["Team leadership", "قيادة الفرق", "Test management & leadership", "إدارة الاختبارات والقيادة"]
+    },
+    {
+      question: "ما هي خبرة القيادة الموثقة؟",
+      language: "ar",
+      present: "قيادة الفرق",
+      absent: ["Team leadership", "Teamführung", "Test management & leadership", "Testmanagement & Führung"]
+    }
+  ];
+  for (const scenario of cases) {
+    const result = answer(scenario.question, scenario.language);
+    assert.equal(result.language, scenario.language);
+    assert.ok(result.answer.includes(scenario.present), result.answer);
+    assert.ok(result.answer.length < 220, result.answer);
+    for (const phrase of scenario.absent) assert.ok(!result.answer.includes(phrase), result.answer);
+  }
+
+  const english = answer(cases[0].question);
+  assert.doesNotMatch(english.answer, /Team leadership: Team leadership/iu);
+  assert.doesNotMatch(english.answer, /Test management & leadership: Test management & leadership/iu);
+});
+
+test("multilingual search text indexes translated project descriptions without displaying them", () => {
+  const docs = makeDocuments(model, synonyms, "en");
+  const query = "Which project includes Cloud-Dienste?";
+  const matches = bm25(docs, expandTerms(query, synonyms, "en"), query)
+    .filter((item) => item.score > 0);
+  const project = matches.find((item) => item.id === "project:software-over-the-air");
+  assert.ok(project, JSON.stringify(matches.slice(0, 5).map(({ id, score }) => ({ id, score }))));
+  assert.match(project.searchText, /Cloud-Dienste/u);
+  assert.doesNotMatch(project.body, /Cloud-Dienste/u);
+  assert.match(answer(query, "en").answer, /Software Over-the-Air \(SOTA\) validation/u);
+  assert.doesNotMatch(answer(query, "en").answer, /Cloud-Dienste/u);
 });
 
 test("company and project searches do not duplicate canonical projects", () => {
