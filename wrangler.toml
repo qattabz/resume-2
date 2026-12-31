@@ -14,3 +14,13 @@ CHAT_AI_ENABLED = "true"
 
 [ai]
 binding = "AI"
+
+
+{
+  "observability": {
+    "logs": {
+      "enabled": false,
+      "invocation_logs": true
+    }
+  }
+}
