@@ -1,9 +1,12 @@
-# This project is deployed as Cloudflare Pages, not as a standalone Worker.
-# Pages project root: resume-2; build command: npm run build.
-# Pages Functions are discovered from ./functions relative to this project root.
-name = "tajammul-shah-resume"
-pages_build_output_dir = "./dist"
+# A Worker routes /api/* before falling back to static assets from ./dist.
+name = "resume-2"
+main = "./functions/_worker.js"
 compatibility_date = "2026-12-29"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [vars]
 # Enabled at the user's request after confirming Workers Free and no paid billing.

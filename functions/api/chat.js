@@ -57,7 +57,7 @@ async function allowed(request, env) {
     try {
       return (await env.CHAT_RATE_LIMIT.limit({ key: ip })).success;
     } catch {
-      // Pages does not configure a rate-limit binding; use the isolate-local guard.
+      // No binding is configured here; retain the isolate-local guard.
     }
   }
   const now = Date.now();

@@ -18,7 +18,7 @@ function Get-ResumeSitePid {
 function Stop-ResumeSiteInstance {
     $pidValue = Get-ResumeSitePid
     if ($null -eq $pidValue) {
-        Write-Host "No recorded Resume EU process is running."
+        Write-Host "No recorded Resume-2 process is running."
         return
     }
 
@@ -27,8 +27,8 @@ function Stop-ResumeSiteInstance {
     $commandLine = [string]$rootProcess.CommandLine
     if (-not $rootProcess -or -not $rootProcess.CommandLine -or
         $commandLine.IndexOf($Root, [StringComparison]::OrdinalIgnoreCase) -lt 0 -or
-        $commandLine -notmatch "(?i)wrangler\.js.*\bpages dev\b.*--port\s+$Port(?:\s|$)") {
-        throw "Recorded PID $pidValue is not verifiably owned by this Resume EU directory; refusing to stop it."
+        $commandLine -notmatch "(?i)wrangler\.js.*\bdev\b.*--port\s+$Port(?:\s|$)") {
+        throw "Recorded PID $pidValue is not verifiably owned by this Resume-2 directory; refusing to stop it."
     }
 
     $tree = [System.Collections.Generic.List[object]]::new()
@@ -58,6 +58,6 @@ function Stop-ResumeSiteInstance {
     if ($remaining.Count -gt 0) {
         throw "Resume EU process tree is still running: $($remaining.Id -join ', ')."
     }
-    Write-Host "Stopped Resume EU process $pidValue and its application child processes."
+    Write-Host "Stopped Resume-2 process $pidValue and its application child processes."
     if (Test-Path $PidFile) { Remove-Item $PidFile -Force }
 }
