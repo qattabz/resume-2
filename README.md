@@ -2,6 +2,39 @@
 
 Independent, static multilingual professional résumé website built directly in this `resume-2` directory.
 
+
+
+Project files needed
+
+wrangler.toml
+Your current Cloudflare configuration.
+
+package.json
+To understand your build scripts and dependencies.
+
+scripts/build.mjs
+To integrate the chatbot into your existing build process.
+
+Your shared website HTML/template
+The file that generates your navigation, footer, or shared page layout.
+
+
+
+
+current architecture already supports the approach we need:
+        Static website generated into ./dist.
+        Worker entry point at ./functions/_worker.js.
+        API requests routed through the Worker.
+        Workers AI binding named AI.
+        Chatbot backend can live inside the existing Worker.
+
+
+
+
+
+
+
+
 ## Technology
 
 - Python 3 for a repeatable static build

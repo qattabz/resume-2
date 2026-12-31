@@ -16,6 +16,26 @@ CHAT_AI_ENABLED = "true"
 binding = "AI"
 
 
+
+
+
+
+[[ratelimits]]
+name = "CHAT_RATE_LIMIT"
+namespace_id = "847261"
+
+[ratelimits.simple]
+limit = 5
+period = 60
+
+
+
+
+
+
+
+
+
 [observability]
 enabled = false
 head_sampling_rate = 1

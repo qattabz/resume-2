@@ -54,6 +54,26 @@
   let language = widget.dataset.language || document.documentElement.lang || "en";
   let busy = false;
 
+
+  const conversationHistory = [];
+  const MAX_HISTORY_MESSAGES = 10;
+
+  function rememberMessage(role, content) {
+    conversationHistory.push({ role, content });
+
+    while (conversationHistory.length > MAX_HISTORY_MESSAGES) {
+      conversationHistory.shift();
+    }
+  }
+
+
+
+
+
+
+
+
+
   function text(element, value) { element.textContent = value; }
 
   function applyLanguage(next) {
@@ -139,6 +159,7 @@
     busy = true;
     sendButton.disabled = true;
     addMessage("user", value);
+    rememberMessage("user", value);
     const thinking = document.createElement("p");
     thinking.className = "chat-thinking";
     thinking.textContent = copy[language].thinking;
@@ -148,7 +169,11 @@
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ language, question: value })
+        //body: JSON.stringify({ language, question: value })
+        body: JSON.stringify({
+        language,
+        question: value,
+        history: conversationHistory.slice(0, -1)})
       });
       const payload = await response.json();
       thinking.remove();
@@ -156,6 +181,11 @@
         addMessage("assistant", response.status === 429 ? copy[language].rate : copy[language].unavailable);
       } else {
         addMessage("assistant", payload.answer, payload.links || []);
+
+        rememberMessage("assistant", payload.answer);
+
+
+
       }
     } catch {
       thinking.remove();
