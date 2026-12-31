@@ -277,13 +277,18 @@ test("company and project searches do not duplicate canonical projects", () => {
   assert.ok(ids.length > 0);
 });
 
-test("missing and unsupported information is explicitly not documented", () => {
-  for (const [question, language, expected] of [
-    ["What is his favorite dessert?", "en", /not documented/i],
-    ["Was ist sein Lieblingsdessert?", "de", /nicht dokumentiert/i],
-    ["ما طعامه المفضل؟", "ar", /غير موثقة/u]
+test("unsupported search fallback exactly matches the API copy in all locales", () => {
+  const expected = {
+    en: "I'd be happy to help, but I couldn't find enough documented information about that in Tajammul's portfolio. You can explore his profile or contact him for further details.",
+    de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
+    ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
+  };
+  for (const [language, question] of [
+    ["en", "What is his favorite dessert?"],
+    ["de", "Was ist sein Lieblingsdessert?"],
+    ["ar", "ما طعامه المفضل؟"]
   ]) {
-    assert.match(answer(question, language).answer, expected);
+    assert.equal(answer(question, language).answer, expected[language]);
   }
 });
 
@@ -300,7 +305,7 @@ test("partial or unsupported dates do not create employer facts", () => {
   undated.employment[0].startDate = null;
   undated.employment[0].endDate = null;
   const result = responseFor(undated, synonyms, "Which company was he working for in 1800?", "en");
-  assert.match(result.answer, /not documented|missing|imprecise/i);
+  assert.match(result.answer, /couldn't find enough documented information|missing|imprecise/i);
   assert.equal(result.evidence.length, 0);
 });
 

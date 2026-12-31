@@ -1,5 +1,5 @@
 const UNKNOWN = {
-  en: "I'd be happy to help, but I couldn't find enough documented information about that in Tajammul's portfolio. You can explore his profile or contact him for further details.",
+  en: "I'd be happy to help, but I couldn't find enough documented information about that in Mr.Shah's portfolio. You can explore his profile or contact him for further details.",
   de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
   ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
 };

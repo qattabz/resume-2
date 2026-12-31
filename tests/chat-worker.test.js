@@ -73,7 +73,7 @@ test("returns the documented-information limitation for unsupported questions", 
     { ip: "198.51.100.2" }
   );
   const body = await response.json();
-  assert.match(body.answer, /nicht dokumentiert/i);
+  assert.match(body.answer, /keine ausreichenden Informationen im dokumentierten Profil finden/i);
   assert.equal(body.language, "de");
 });
 
@@ -164,7 +164,7 @@ test("does not pass prompt-injection attempts to inference", async () => {
   );
   const body = await response.json();
   assert.equal(body.mode, "safe-fallback");
-  assert.match(body.answer, /not documented/i);
+  assert.match(body.answer, /couldn't find enough documented information/i);
   assert.equal(calls.ai, 0);
 });
 
