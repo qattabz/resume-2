@@ -1,7 +1,7 @@
 const UNKNOWN = {
-  en: "That information is not documented in the supplied résumé or project records.",
-  de: "Diese Information ist im bereitgestellten Lebenslauf oder in den Projektdaten nicht dokumentiert.",
-  ar: "هذه المعلومة غير موثقة في السيرة الذاتية أو بيانات المشاريع المقدمة."
+  en: "I'd be happy to help, but I couldn't find enough documented information about that in Tajammul's portfolio. You can explore his profile or contact him for further details.",
+  de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
+  ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
 };
 
 const TEXT = {
