@@ -1,37 +1,107 @@
-const UNKNOWN = {
-  en: "I'd be happy to help, but I couldn't find enough documented information about that in Mr.Shah's portfolio. You can explore his profile or contact him for further details.",
-  de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
-  ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
+// Default message when information is not found
+// const UNKNOWN = {
+//   en: "I'd be happy to help, but I couldn't find enough documented information about that in Mr.Shah's portfolio. You can explore his profile or contact him for further details.",
+//   de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
+//   ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
+// };
+
+
+
+
+
+  const UNKNOWN = {
+  en: "I'd be happy to help you explore this further. However, I couldn't find enough supporting information about this particular topic in Tajammul's documented professional profile. You are welcome to ask about another aspect of his experience, projects, or technical skills.",
+
+  de: "Sehr gerne unterstütze ich Sie dabei. Zu diesem speziellen Thema konnte ich jedoch nicht genügend Informationen im dokumentierten beruflichen Profil von Tajammul finden. Sie können mich gerne zu seinen weiteren Erfahrungen, Projekten oder technischen Kompetenzen fragen.",
+
+  ar: "يسعدني مساعدتك في استكشاف هذا الموضوع بشكل أكبر. ومع ذلك، لم أجد معلومات موثقة كافية حول هذا الجانب تحديداً في الملف المهني لتجمّل. يمكنك سؤالي عن خبراته الأخرى أو مشاريعه أو مهاراته التقنية."
 };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 const TEXT = {
   en: {
-    projects: (count) => `${count} unique documented project${count === 1 ? "" : "s"} are in the résumé.`,
-    ai: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document AI, machine learning, or generative AI.`,
-    machineLearning: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document machine learning.`,
-    generativeAi: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document generative AI.`,
-    automation: (count) => `${count} unique project${count === 1 ? "" : "s"} explicitly document automation.`,
-    rpa: (count) => `${count} unique project${count === 1 ? "" : "s"} explicitly document robotic process automation (RPA).`,
-    employerYear: (year, rows) => `Employment records covering ${year}:`,
-    range: (from, to, rows) => `Employment records overlapping ${from}–${to}:`,
-    latest: (row) => `The most recent documented position is ${row.role} at ${row.company} (${row.period}).`,
-    employers: (rows) => `Documented employers and positions:\n${rows.join("\n")}`,
-    jobTitles: (rows) => `Documented job titles:\n${rows.join("\n")}`,
-    durations: (rows) => `Documented employment durations (approximate, using the source date precision):\n${rows.join("\n")}`,
-    gaps: (rows) => `Uncovered intervals between dated employment records:\n${rows.join("\n")}`,
-    noGaps: "No gaps are evident between the dated employment records; missing or partial dates may limit this comparison.",
-    overlap: (rows) => `Documented employment periods overlap:\n${rows.join("\n")}`,
-    technology: (name, projects) => projects.length
-      ? `${name} is documented in ${projects.length} project${projects.length === 1 ? "" : "s"}:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}`
-      : `${name} is listed as a documented skill; no project-specific use is recorded.`,
-    found: (records) => `Relevant documented records:\n${records.join("\n")}`,
-    noOverlap: "No overlapping employment periods can be established from the recorded dates.",
-    incompleteDates: "Some employment dates are missing or too imprecise to verify this fully.",
-    overlapNote: "The résumé records have month-level dates; the overlapping month is shown without inferring a day.",
-    qualifications: (rows) => `Documented qualifications:\n${rows.join("\n")}`,
-    certificationDateUnknown: (rows) => `The supplied records do not document a date for these certifications:\n${rows.join("\n")}`,
-    evidenceLabel: "Evidence"
+  projects: (count) =>
+    `Tajammul's résumé includes ${count} documented project${count === 1 ? "" : "s"}. I'd be happy to walk you through some of them.`,
+
+  ai: (count) =>
+    `${count} documented project${count === 1 ? "" : "s"} mention AI, machine learning, or generative AI.`,
+
+  latest: (row) =>
+    `According to the résumé, Tajammul's most recent documented position is ${row.role} at ${row.company} (${row.period}).`,
+
+  employers: (rows) =>
+    `Of course! Here is an overview of Tajammul's documented professional experience:\n${rows.join("\n")}`,
+
+  jobTitles: (rows) =>
+    `Certainly! These are the professional roles listed in Tajammul's résumé:\n${rows.join("\n")}`,
+
+  technology: (name, projects) => projects.length
+    ? `Absolutely! Tajammul's experience with ${name} is reflected in the following documented ${projects.length === 1 ? "project" : "projects"}:\n${projects.map(item =>
+        `• ${item.title} — ${item.company} (${item.period})`
+      ).join("\n")}\n\nI'd be happy to explain the responsibilities and technical contributions associated with these projects.`
+    : `Certainly! ${name} is listed among Tajammul's documented skills. However, the résumé does not specify a particular project demonstrating its use.`,
+
+  found: (records) =>
+    `Of course! I found some relevant information in Tajammul's professional profile:\n${records.join("\n")}\n\nI hope this gives you a helpful starting point.`,
+
+  evidenceLabel: "Supporting information"
   },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // en: {
+  //   projects: (count) => `${count} unique documented project${count === 1 ? "" : "s"} are in the résumé.`,
+  //   ai: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document AI, machine learning, or generative AI.`,
+  //   machineLearning: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document machine learning.`,
+  //   generativeAi: (count) => `${count} project${count === 1 ? "" : "s"} explicitly document generative AI.`,
+  //   automation: (count) => `${count} unique project${count === 1 ? "" : "s"} explicitly document automation.`,
+  //   rpa: (count) => `${count} unique project${count === 1 ? "" : "s"} explicitly document robotic process automation (RPA).`,
+  //   employerYear: (year, rows) => `Employment records covering ${year}:`,
+  //   range: (from, to, rows) => `Employment records overlapping ${from}–${to}:`,
+  //   latest: (row) => `The most recent documented position is ${row.role} at ${row.company} (${row.period}).`,
+  //   employers: (rows) => `Documented employers and positions:\n${rows.join("\n")}`,
+  //   jobTitles: (rows) => `Documented job titles:\n${rows.join("\n")}`,
+  //   durations: (rows) => `Documented employment durations (approximate, using the source date precision):\n${rows.join("\n")}`,
+  //   gaps: (rows) => `Uncovered intervals between dated employment records:\n${rows.join("\n")}`,
+  //   noGaps: "No gaps are evident between the dated employment records; missing or partial dates may limit this comparison.",
+  //   overlap: (rows) => `Documented employment periods overlap:\n${rows.join("\n")}`,
+  //   technology: (name, projects) => projects.length
+  //     ? `${name} is documented in ${projects.length} project${projects.length === 1 ? "" : "s"}:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}`
+  //     : `${name} is listed as a documented skill; no project-specific use is recorded.`,
+  //   found: (records) => `Relevant documented records:\n${records.join("\n")}`,
+  //   noOverlap: "No overlapping employment periods can be established from the recorded dates.",
+  //   incompleteDates: "Some employment dates are missing or too imprecise to verify this fully.",
+  //   overlapNote: "The résumé records have month-level dates; the overlapping month is shown without inferring a day.",
+  //   qualifications: (rows) => `Documented qualifications:\n${rows.join("\n")}`,
+  //   certificationDateUnknown: (rows) => `The supplied records do not document a date for these certifications:\n${rows.join("\n")}`,
+  //   evidenceLabel: "Evidence"
+  // },
   de: {
     projects: (count) => `${count} eindeutige Projekte sind im Lebenslauf dokumentiert.`,
     ai: (count) => `${count} Projekte dokumentieren ausdrücklich KI, maschinelles Lernen oder generative KI.`,
@@ -453,6 +523,69 @@ function documentSummary(item, limit = 360) {
   return `${item.title}: ${body.slice(0, limit)}`;
 }
 
+
+
+
+
+
+
+
+function makeConversational(answer, language, intent) {
+  if (!answer || answer === UNKNOWN[language]) {
+    return answer;
+  }
+
+  const prefixes = {
+    en: {
+      default: "Of course! ",
+      projects: "Certainly! ",
+      employment: "I'd be happy to help. ",
+      technology: "Absolutely! "
+    },
+    de: {
+      default: "Sehr gerne! ",
+      projects: "Natürlich! ",
+      employment: "Gerne gebe ich Ihnen einen Überblick. ",
+      technology: "Selbstverständlich! "
+    },
+    ar: {
+      default: "بكل سرور! ",
+      projects: "بالتأكيد! ",
+      employment: "يسعدني أن أقدم لك نظرة عامة. ",
+      technology: "بكل تأكيد! "
+    }
+  };
+
+  const category =
+    intent.startsWith("project") || intent.startsWith("count")
+      ? "projects"
+      : intent.startsWith("employment") ||
+        intent.startsWith("employer")
+        ? "employment"
+        : intent.includes("technology") ||
+          intent.includes("skill")
+          ? "technology"
+          : "default";
+
+  const prefix = prefixes[language][category];
+
+  // Avoid adding a greeting when a template already has one.
+  if (/^(of course|certainly|absolutely|sehr gerne|natürlich|بكل سرور)/iu.test(answer.trim())) {
+    return answer;
+  }
+
+  return prefix + answer.charAt(0).toLowerCase() + answer.slice(1);
+  }
+
+
+
+
+
+
+
+
+
+
 function responseFor(model, config, question, requestedLanguage = "en") {
   const language = languageOf(question, requestedLanguage);
   const text = TEXT[language];
@@ -714,6 +847,28 @@ function responseFor(model, config, question, requestedLanguage = "en") {
       evidence = list;
     } else answer = UNKNOWN[language];
   }
+
+
+
+
+
+
+  // ADD HERE: Make the response more conversational
+  answer = makeConversational(
+    answer,
+    language,
+    intent.intent
+  );
+
+  // Existing code continues unchanged
+
+
+
+
+
+
+
+
 
   const normalizedEvidence = evidence.map((item) => ({
     id: item.id,
