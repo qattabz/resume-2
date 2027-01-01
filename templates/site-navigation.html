@@ -1,0 +1,54 @@
+{% macro render_menu_items(items, depth) -%}
+<ul class="site-menu-list" data-menu-level="{{ depth }}">
+  {% for item in items %}
+  <li class="site-menu-item{% if item.children %} has-children{% endif %}{% if page_navigation.settings.highlight_active_page and item.current %} is-current{% elif page_navigation.settings.highlight_active_page and item.contains_current %} has-current-descendant{% endif %}" data-item-id="{{ item.id }}">
+    <div class="site-menu-row">
+      <a class="site-page-link" href="{{ item.path }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% if item.children %}
+      <button
+        class="site-submenu-toggle"
+        type="button"
+        data-submenu-toggle
+        aria-expanded="false"
+        aria-controls="site-submenu-{{ item.id }}"
+        aria-label="{{ page_navigation.labels.expand }}: {{ item.label }}"
+      >&gt;</button>
+      {% endif %}
+    </div>
+    {% if item.children %}
+    <div class="site-submenu" id="site-submenu-{{ item.id }}">
+      {{ render_menu_items(item.children, depth + 1) }}
+    </div>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+<nav class="site-navigation" aria-label="{{ page_navigation.labels.site }}">
+  <a class="site-home-link" href="/" {% if page_navigation.home_current %}aria-current="page"{% endif %}>{{ page_navigation.labels.home }}</a>
+  <details
+    class="site-menu"
+    data-site-menu
+    data-open-on-hover="{{ 'true' if page_navigation.settings.open_on_hover else 'false' }}"
+    data-hover-delay="{{ page_navigation.settings.hover_delay_ms }}"
+    data-close-delay="{{ page_navigation.settings.close_delay_ms }}"
+    data-mobile-navigation="{{ 'true' if page_navigation.settings.enable_mobile_navigation else 'false' }}"
+    data-highlight-active="{{ 'true' if page_navigation.settings.highlight_active_page else 'false' }}"
+    data-max-levels="{{ page_navigation.settings.max_menu_levels }}"
+  >
+    <summary>
+      {{ page_navigation.labels.menu_title }}
+      <svg class="site-menu-ai-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+        <path d="M9 4V2m6 2V2M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM2 11v4m20-4v4" />
+        <circle cx="9" cy="12" r="1" />
+        <circle cx="15" cy="12" r="1" />
+        <path d="M9 16h6" />
+      </svg>
+    </summary>
+    <div class="site-menu-panel">
+      <button class="site-menu-back" type="button" data-menu-back hidden>{{ page_navigation.labels.back }}</button>
+      {{ render_menu_items(page_navigation["items"], 2) }}
+    </div>
+  </details>
+</nav>

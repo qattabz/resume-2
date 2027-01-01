@@ -19,9 +19,12 @@ paths:
         Accepts one question plus optional recent conversation turns for resolving
         short follow-ups. History may clarify references but is not evidence for
         candidate facts. Requests are same-origin only. The deployment applies a
-        4 KiB body limit, a 1,000-character question limit, and an isolate-local
-        fallback rate limit of five requests per IP per minute when no platform
-        rate-limit binding is configured.                 With language "auto" (the default), English, German, Arabic, Mandarin,
+        16 KiB body limit, a 4,000-character question limit, and a required
+        Cloudflare rate-limit binding configured for five requests per IP per
+        minute. Missing or failing rate/quota controls fail closed. Requests
+        requiring Workers AI must include a valid one-time Turnstile token
+        after the server returns ai_verification_required. With language "auto"
+        (the default), English, German, Arabic, Mandarin,
         Cantonese, French, Spanish, Russian, Urdu, and Hindi are detected
         locally. The seven additional languages use deterministic local patterns
         for common recruiter questions and return a localized no-match response
@@ -30,7 +33,10 @@ paths:
         Other languages require Workers AI to detect and translate the query;
         the answer is then translated from deterministic evidence-grounded
         results. Workers AI does not supply candidate evidence or calculate
-        résumé facts.
+        résumé facts. AI inference is guarded by a Durable Object global daily
+        Neuron reservation and a configurable per-IP daily limit; both reset
+        at 00:00 UTC. Neuron accounting reconciles recognized provider usage
+        metadata and otherwise charges the conservative reservation.
       requestBody:
         required: true
         content:
@@ -46,9 +52,11 @@ paths:
                 value:
                   language: en
                   question: "How many years?"
-                  history:
-                    - role: user
-                      content: "What experience with Python is documented?"
+              aiBackedQuestion:
+                value:
+                  language: pt
+                  question: "Qual é a primeira empresa?"
+                  turnstileToken: "one-time-turnstile-token"
       responses:
         "200":
           description: Answer, confidence metadata, entities, and source evidence
@@ -107,7 +115,7 @@ paths:
                   value:
                     error: "invalid_input"
         "403":
-          description: Cross-origin request rejected
+          description: Cross-origin request rejected or AI-backed request needs a valid Turnstile token
           content:
             application/json:
               schema:
@@ -116,6 +124,10 @@ paths:
                 crossOrigin:
                   value:
                     error: "cross_origin_request"
+                verificationRequired:
+                  value:
+                    error: "ai_verification_required"
+                    message: "AI assistance is temporarily unavailable. Questions supported by local search remain available."
         "413":
           description: Request body or question exceeds the configured limit
           content:
@@ -137,7 +149,7 @@ paths:
                   value:
                     error: "json_required"
         "429":
-          description: Rate limit exceeded; retry after the supplied interval
+          description: Request rate or daily AI Neuron quota exceeded
           headers:
             Retry-After:
               schema:
@@ -151,8 +163,12 @@ paths:
                 rateLimited:
                   value:
                     error: "rate_limited"
+                dailyBudget:
+                  value:
+                    error: "ai_daily_quota_exceeded"
+                    message: "The chatbot's daily AI budget is used up. Please try again after 00:00 UTC. Questions supported by local search remain available."
         "503":
-          description: Knowledge source or required language detection/translation service unavailable
+          description: Knowledge, quota, rate-limit, Turnstile, or required language detection/translation service unavailable
           content:
             application/json:
               schema:
@@ -167,7 +183,57 @@ paths:
                 translationUnavailable:
                   value:
                     error: "answer_translation_unavailable"
+                quotaUnavailable:
+                  value:
+                    error: "ai_quota_unavailable"
+                verificationUnavailable:
+                  value:
+                    error: "ai_verification_unavailable"
+  /api/chat/config:
+    get:
+      operationId: getChatConfig
+      summary: Get the public chatbot verification configuration
+      description: Returns only the Turnstile enabled state and public site key. No secret is returned.
+      responses:
+        "200":
+          description: Public Turnstile widget configuration
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [turnstileEnabled, turnstileSiteKey]
+                properties:
+                  turnstileEnabled:
+                    type: boolean
+                  turnstileSiteKey:
+                    type: [string, "null"]
+        "405":
+          description: Method not allowed
+  /api/chat/usage:
+    get:
+      operationId: getChatUsage
+      summary: Read aggregate chatbot daily quota statistics
+      description: Requires the configured AI_USAGE_ADMIN_TOKEN; reports aggregate counters only, never per-IP identifiers.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Aggregate UTC-day quota and reservation counters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatUsage"
+        "401":
+          description: Missing or invalid bearer token
+        "404":
+          description: Usage reporting is disabled
+        "503":
+          description: Durable quota ledger unavailable
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
   schemas:
     ChatRequest:
       type: object
@@ -183,7 +249,7 @@ components:
         question:
           type: string
           minLength: 1
-          maxLength: 1000
+          maxLength: 4000
         history:
           type: array
           description: "Optional history; only the most recent eight valid turns are used."
@@ -197,6 +263,10 @@ components:
               content:
                 type: string
                 description: "Long content is truncated before use."
+        turnstileToken:
+          type: string
+          maxLength: 2048
+          description: "One-time token required only when this request reaches a Workers AI path."
     ChatResponse:
       type: object
       required:
@@ -367,4 +437,55 @@ components:
       required: [error]
       properties:
         error:
+          type: string
+        message:
+          type: string
+    ChatUsage:
+      type: object
+      required:
+        - day
+        - resetsAt
+        - limitNeurons
+        - perClientLimitNeurons
+        - usedNeurons
+        - reservedNeurons
+        - remainingNeurons
+        - inferenceRequests
+        - deniedRequests
+        - conservativeAccountingRequests
+        - activeClients
+      properties:
+        day:
+          type: string
+          format: date
+        resetsAt:
+          type: string
+          format: date-time
+        limitNeurons:
+          type: number
+        perClientLimitNeurons:
+          type: number
+        usedNeurons:
+          type: number
+        reservedNeurons:
+          type: number
+        projectedNeurons:
+          type: number
+        remainingNeurons:
+          type: number
+        inferenceRequests:
+          type: integer
+        deniedRequests:
+          type: integer
+        conservativeAccountingRequests:
+          type: integer
+        activeClients:
+          type: integer
+        averageNeuronsPerInference:
+          type: number
+        warningThresholds:
+          type: array
+          items:
+            type: integer
+        accounting:
           type: string

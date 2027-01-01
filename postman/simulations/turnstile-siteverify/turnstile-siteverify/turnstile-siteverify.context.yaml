@@ -1,0 +1,149 @@
+# Simulation context — Turnstile Siteverify
+#
+# Generated 2027-01-01.
+#
+# What is believed to be true about the services this simulation stands in for,
+# and what each belief rests on. A `null` is something nobody has established
+# yet.
+#
+# Written from a fixed template and never recreated. How to read it, and how to
+# write a run back into it, is in the api-simulation skill
+# (skills/api-simulation/reference/context_file.md).
+
+simulation: "Turnstile Siteverify"
+generated: "2027-01-01"
+
+# What this simulation stands in for and what work it unblocks. Both need
+# hindsight, so they are the last thing to write. The members it serves, their
+# route keys and the hosts they answer for are in the .sim.yaml beside this file.
+purpose:
+  stands_in_for: Cloudflare Turnstile Siteverify at POST /turnstile/v0/siteverify.
+    The local mock models documented form/JSON request fields, successful
+    validation, and rejected/replayed tokens.
+  unblocks: Local verification of the chatbot's one-time server-side Siteverify
+    request and replay handling against a stand-in. Unit tests separately cover
+    hostname/action mismatches and fail-closed provider errors. No request
+    contacts Cloudflare or uses production credentials.
+
+# What the code relies on about a dependency's behaviour — one claim per entry,
+# each { id, status, claim, reason, verification, source, updated_at }.
+#
+#   status        supported     evidence supports it, within a stated scope
+#                 contradicted  evidence gives a counterexample
+#                 unknown       available evidence cannot establish or reject it
+#                 conflicting   applicable sources disagree
+#
+#   reason        why the evidence adds up to that status
+#   verification  what was checked and what it showed — a contract read, a
+#                 request made and its response, a handler inspected. Name what
+#                 is still planned or blocked, and what has gone stale and why.
+#   source        where to go to re-check it: a file and line range, a run, a
+#                 published contract. A claim with nothing to point at is
+#                 `unknown`.
+#   updated_at    the day this entry was last written, YYYY-MM-DD. Set it when
+#                 you add a claim and again whenever you change one, so a claim
+#                 nobody has touched in months is visible as such.
+#
+# A claim is about the dependency, not about the simulation — what the caller
+# is taken to be, which plan or permission is assumed, the order calls go in,
+# what gets retried, the shape of the data.
+#
+#   - id: charges-idempotent-for-24h
+#     status: supported
+#     claim: Payments treats a repeated Idempotency-Key as the same charge for
+#       24 hours. Beyond that it is a new charge.
+#     reason: The contract guarantees it for that window, and a run inside the
+#       window agreed. The 24-hour boundary itself is untested.
+#     verification: Read the provider's API reference for POST /charges, then
+#       sent the same key twice 10 minutes apart and got the first charge id
+#       back both times.
+#     source: the provider's API reference for POST /charges; runs/idempotency-001
+#     updated_at: "2027-01-01"
+assumptions:
+  - id: siteverify-accepts-form-encoded-validation
+    status: supported
+    claim: Cloudflare Siteverify accepts POST requests with application/x-www-form-urlencoded
+      fields secret and response, and optional remoteip, and returns a JSON validation result.
+    reason: Cloudflare's published server-side validation documentation lists
+      both form-encoded and JSON request formats. The chatbot sends the form
+      format, and the local simulation exercised that request shape. The
+      simulation is a stand-in and does not prove a live Siteverify response.
+    verification: On 2027-01-01, read Cloudflare's Siteverify documentation and
+      ran the chatbot through the local Postman simulation on 127.0.0.1:4610.
+      The simulation logged two form-encoded POSTs to /turnstile/v0/siteverify,
+      each with provider-stub HTTP 200; the caller accepted the first response
+      and rejected the replay with HTTP 403 before another inference call.
+      No request was made to the real provider.
+    source: >-
+      https://developers.cloudflare.com/turnstile/get-started/server-side-validation/;
+      functions/api/chat.js; postman/specs/turnstile-siteverify.yaml;
+      postman/mocks/turnstile-siteverify/default.js;
+      postman/simulations/turnstile-siteverify/turnstile-siteverify/turnstile-siteverify.sim.yaml;
+      scripts/verify-turnstile-simulation.mjs
+    updated_at: "2027-01-01"
+  - id: siteverify-success-fields-bind-host-and-action
+    status: supported
+    claim: A successful Siteverify result includes a success flag and returns
+      the hostname and configured action used by the chatbot to bind the
+      one-time token to the requested Worker host and chat action.
+    reason: The published documentation describes the validation result and
+      shows hostname and action fields; the handler rejects a false success
+      flag, a hostname mismatch, or an action other than chat. The simulation
+      covered success and both mismatches, but used synthetic provider data.
+    verification: On 2027-01-01, inspected the Cloudflare validation
+      documentation and ran unit tests with synthetic Siteverify responses. A
+      matching hostname/action reached inference; mismatches returned HTTP 403
+      before inference.
+      Production widget configuration and real provider responses remain
+      unverified.
+    source: >-
+      https://developers.cloudflare.com/turnstile/get-started/server-side-validation/;
+      functions/api/chat.js; tests/chat-worker.test.js;
+      scripts/verify-turnstile-simulation.mjs
+    updated_at: "2027-01-01"
+  - id: production-turnstile-credentials-and-host-are-unverified
+    status: unknown
+    claim: The production Turnstile keys, allowed hostname, and chat action are
+      configured to produce successful Siteverify responses for the deployed
+      site.
+    reason: No production keys were available and no live Siteverify request
+      was made. The local mock uses synthetic keys and a synthetic host.
+    verification: On 2027-01-01, only a local simulation was run. Before
+      production AI use, create/configure the Turnstile widget for the site's
+      hostnames, store both keys as Worker secrets, and verify a real token
+      against the deployed Worker.
+    source: >-
+      README.md, Cloudflare Worker configuration; wrangler.toml;
+      postman/mocks/turnstile-siteverify/default.js
+    updated_at: "2027-01-01"
+  - id: turnstile-token-replay-is-eventually-rejected
+    status: supported
+    claim: Cloudflare documents Turnstile tokens as single-use and expired
+      tokens as invalid, while noting that duplicate-token detection is
+      eventually consistent.
+    reason: The published service-side validation documentation states a
+      300-second validity window, single-use intent, and a 99% repeat-rejection
+      objective for validations at least five seconds after the first success.
+      The local mock rejects a repeated token immediately, which is only a
+      simulation assumption and does not establish provider timing.
+    verification: On 2027-01-01, checked the Cloudflare token characteristics
+      and replay guidance. In the local simulation the first request returned
+      200 through the chatbot and a repeated token returned 403 before any
+      additional AI call; this verifies caller handling against the mock only.
+    source: >-
+      https://developers.cloudflare.com/turnstile/get-started/server-side-validation/;
+      postman/mocks/turnstile-siteverify/default.js;
+      postman/simulations/turnstile-siteverify/turnstile-siteverify/turnstile-siteverify.sim.yaml;
+      scripts/verify-turnstile-simulation.mjs
+    updated_at: "2027-01-01"
+
+# What the claims above were written against: { id, date, commit, cli }, from
+# `git rev-parse HEAD` and `postman --version`. Append an entry when either
+# differs, and say so when the tree is dirty — a sha alone reads as a clean
+# checkout. A claim carried over from an older fingerprint is one nothing has
+# re-checked since.
+fingerprints:
+  - id: turnstile-siteverify-2027-01-01
+    date: "2027-01-01"
+    commit: "unavailable (folder-backed session has no Git metadata)"
+    cli: "Postman CLI 1.102.0; uncommitted changes"

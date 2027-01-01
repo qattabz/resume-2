@@ -29,6 +29,7 @@ test("non-API requests are served by the static assets binding", async () => {
 test("POST /api/chat delegates to the existing résumé chat handler", async () => {
   const env = {
     CHAT_AI_ENABLED: "false",
+    CHAT_RATE_LIMIT: { limit: async () => ({ success: true }) },
     ASSETS: {
       fetch: async (request) => {
         const name = new URL(request.url).pathname.split("/").at(-1);

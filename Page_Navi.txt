@@ -1,0 +1,120 @@
+Task: Improve Website Navigation and User Experience
+
+Implement additional navigation features across the entire application to improve usability and make navigation between pages and sections easier.
+
+1. Add a Home Navigation Option
+Add a navigation option named "Home" to the website.
+The Home option must navigate users back to the Main Page (homepage).
+Make the Home option consistently accessible across all internal pages.
+Ensure it works on both desktop and mobile layouts.
+Follow the existing website navigation structure, styling, and design system.
+Highlight the Home option appropriately when the user is already on the Main Page.
+Ensure navigation does not cause unnecessary page reloads if the application uses client-side routing.
+2. Add a "Return to Top" Option on Every Page
+
+Implement a "Return to Top" navigation feature across all website pages and relevant content sections.
+
+Requirements:
+
+Add a Return to Top control to every page.
+The control should allow users to return smoothly to the top of the current page.
+Display the control when the user scrolls down beyond a configurable threshold.
+Hide the control when the user is already at or near the top.
+Position it consistently, preferably as a floating button in the bottom-right corner.
+Use an appropriate upward arrow icon with an accessible label such as "Return to Top".
+Ensure it does not obstruct important content or existing navigation elements.
+Support desktop, tablet, and mobile screen sizes.
+Respect the user's reduced-motion accessibility preferences.
+3. Section-Level Navigation
+
+Where pages contain multiple sections or long-form content:
+
+Provide a Return to Top option that takes the user to the beginning of the current page.
+Where appropriate, include section navigation or anchor links for easier navigation between content sections.
+Ensure section navigation works correctly without interfering with the main page navigation.
+4. Design and Accessibility
+Maintain consistency with the existing UI/UX design.
+Use the application's existing colors, typography, icons, and button styles.
+Provide hover, focus, and active states.
+Ensure keyboard accessibility.
+Include descriptive ARIA labels for navigation controls.
+Avoid introducing unnecessary visual clutter.
+5. Technical Implementation
+
+Before making changes:
+
+Review the existing application architecture and routing configuration.
+Identify the shared navigation components and page layouts.
+Identify all pages and reusable section components.
+Implement navigation features through reusable components rather than duplicating code on every page.
+Ensure the implementation does not break existing functionality or page layouts.
+6. Acceptance Criteria
+Every internal page provides access to the Main Page through a clearly labelled Home option.
+Every page has a functional Return to Top feature.
+Return to Top appears only when appropriate based on scroll position.
+Scrolling back to the top works smoothly and accessibly.
+Navigation works consistently across desktop and mobile devices.
+Existing routes, links, and application functionality remain unchanged.
+The implementation follows existing project conventions and design patterns.
+
+7. Add a Complete Website Pages Navigation Menu
+
+Implement a navigation menu that provides users with a clear and organized list of the Main Page and all other pages available in the application.
+
+A. Page Listing
+Provide a clearly labelled navigation option such as "Pages" or "Site Navigation".
+When clicked, display a list of all available website pages.
+Include the Main Page (Home) as the first item in the list.
+List all other existing pages with their appropriate page titles.
+Automatically reflect new pages when they are added to the application, without requiring manual updates to the navigation menu.
+Display the current page with a distinct active or selected state.
+B. Navigation Behaviour
+Allow users to navigate directly to any listed page.
+Ensure all links point to the correct existing application routes.
+Preserve existing routing functionality.
+Avoid duplicate entries.
+Do not display inaccessible, deleted, or unpublished pages.
+Ensure navigation works correctly on desktop, tablets, and mobile devices.
+C. UI/UX Requirements
+Use a clean, modern, and intuitive navigation design.
+Consider a dropdown menu, expandable sidebar, or dedicated navigation panel based on the existing application layout.
+Use appropriate icons alongside page names where suitable.
+Make the navigation menu easy to access without occupying excessive screen space.
+On mobile devices, provide a responsive collapsible navigation menu.
+Highlight the currently active page.
+Close the navigation menu automatically after a page is selected on mobile.
+D. Centralized Page Configuration
+
+Where possible, maintain a centralized page/route configuration so the navigation menu automatically identifies and lists available pages.
+
+Example:
+
+javascript
+const pages = [
+  { title: "Home", path: "/" },
+  { title: "About", path: "/about" },
+  { title: "Services", path: "/services" },
+  { title: "Contact", path: "/contact" }
+];
+
+
+Use the actual routes and page names available in the existing application rather than introducing placeholder pages.
+
+E. Acceptance Criteria
+Users can view a complete list of available website pages.
+Home is always listed first.
+Every listed page is accessible through a working navigation link.
+The current page is clearly identified.
+The navigation list stays synchronized with the application's available routes.
+The feature works consistently across desktop and mobile layouts.
+
+Final navigation structure recommendation:
+
+Home – Return to the Main Page.
+
+Pages – Expandable list of all website pages.
+
+Return to Top – Floating button available throughout the website.
+
+Important: Implement these features consistently throughout the entire application, not just on the homepage or selected pages. Prioritize reusable components, accessibility, responsive design, and maintainability.
+

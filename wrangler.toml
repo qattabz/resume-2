@@ -11,10 +11,26 @@ run_worker_first = ["/api/*"]
 [vars]
 # Enabled at the user's request after confirming Workers Free and no paid billing.
 CHAT_AI_ENABLED = "true"
+AI_DAILY_NEURON_LIMIT = "1000"
+AI_DAILY_NEURON_LIMIT_PER_IP = "500"
+AI_DAILY_WARNING_THRESHOLDS = "50,75,90,100"
+# Current published token rates for MODEL in functions/api/chat.js.
+AI_INPUT_NEURONS_PER_MILLION = "9091"
+AI_OUTPUT_NEURONS_PER_MILLION = "27273"
+AI_NEURON_RESERVATION_MARGIN_PERCENT = "125"
+AI_MAX_PROMPT_LENGTH = "4000"
+AI_MAX_REQUEST_SIZE = "16384"
 
 [ai]
 binding = "AI"
 
+[[durable_objects.bindings]]
+name = "AI_QUOTA"
+class_name = "ChatAiQuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatAiQuota"]
 
 
 

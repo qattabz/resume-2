@@ -41,6 +41,16 @@ LANG = {
     "de": {"code": "de", "dir": "ltr", "label": "Deutsch"},
     "ar": {"code": "ar", "dir": "rtl", "label": "العربية"},
 }
+DEFAULT_PROFILE_PATHS = {"en": "/en/", "de": "/de/", "ar": "/ar/"}
+DEFAULT_PROJECT_ROUTE_TEMPLATE = "/{language}/projects/{slug}/"
+NAVIGATION_LABEL_FIELDS = (
+    "menuTitle",
+    "siteLabel",
+    "homeLabel",
+    "backLabel",
+    "expandLabel",
+    "returnToTopLabel",
+)
 
 
 def load_source(language: str) -> dict:
@@ -321,19 +331,269 @@ def resolve_talk_pointer(config: dict, language: str) -> dict:
 
 def language_routes(page_type: str, slug: str | None = None) -> dict:
     routes = {}
+    navigation = CONFIG["site"].get("navigation", {})
+    settings = navigation.get("settings", {})
     for code in LANG:
         if page_type == "home":
-            routes[code] = f"/{code}/"
+            routes[code] = settings.get("profilePaths", DEFAULT_PROFILE_PATHS).get(code, f"/{code}/")
         else:
-            routes[code] = f"/{code}/projects/{slug}/"
+            routes[code] = project_route(code, slug or "")
     return routes
 
 
-def main() -> None:
-    if DIST.exists():
-        shutil.rmtree(DIST)
-    DIST.mkdir(parents=True)
+def project_route(language: str, slug: str, settings: dict | None = None) -> str:
+    if not isinstance(slug, str) or not slug or any(char in slug for char in ("/", "\\", "?", "#")) or slug in (".", ".."):
+        raise ValueError(f"Invalid project slug for generated route: {slug!r}")
+    if settings is None:
+        template = CONFIG["site"]["navigation"]["settings"].get(
+            "projectRouteTemplate", DEFAULT_PROJECT_ROUTE_TEMPLATE
+        )
+    else:
+        template = settings["project_route_template"]
+    return template.format(language=language, slug=slug)
 
+
+def route_output_path(route: str) -> Path:
+    parts = route.strip("/").split("/")
+    if not route.startswith("/") or not route.endswith("/") or not parts or any(part in ("", ".", "..") for part in parts):
+        raise ValueError(f"Invalid generated route path: {route!r}")
+    return DIST.joinpath(*parts, "index.html")
+
+
+def resolve_return_to_top_threshold(config: dict) -> int:
+    threshold = config.get("site", {}).get("navigation", {}).get("settings", {}).get("returnToTopThreshold")
+    if type(threshold) is not int or not 1 <= threshold <= 5000:
+        raise ValueError("site.navigation.settings.returnToTopThreshold must be a whole number between 1 and 5000.")
+    return threshold
+
+
+def resolve_navigation_settings(config: dict) -> dict:
+    navigation = config.get("site", {}).get("navigation")
+    if not isinstance(navigation, dict):
+        raise ValueError("site.navigation must be configured.")
+    settings = navigation.get("settings")
+    if not isinstance(settings, dict):
+        raise ValueError("site.navigation.settings must be configured.")
+
+    labels = {}
+    for key in NAVIGATION_LABEL_FIELDS:
+        translations = settings.get(key)
+        if not isinstance(translations, dict) or any(
+            not isinstance(translations.get(code), str) or not translations[code].strip()
+            for code in LANG
+        ):
+            raise ValueError(f"site.navigation.settings.{key} must have non-empty labels for every language.")
+        labels[key] = translations
+
+    max_levels = settings.get("maxMenuLevels")
+    if type(max_levels) is not int or not 1 <= max_levels <= 8:
+        raise ValueError("site.navigation.settings.maxMenuLevels must be a whole number between 1 and 8.")
+    hover_delay = settings.get("hoverDelayMs", 150)
+    close_delay = settings.get("closeDelayMs", 200)
+    if type(hover_delay) is not int or not 0 <= hover_delay <= 2000:
+        raise ValueError("site.navigation.settings.hoverDelayMs must be a whole number between 0 and 2000.")
+    if type(close_delay) is not int or not 0 <= close_delay <= 2000:
+        raise ValueError("site.navigation.settings.closeDelayMs must be a whole number between 0 and 2000.")
+    for key in ("openOnHover", "highlightActivePage", "enableMobileNavigation"):
+        if not isinstance(settings.get(key), bool):
+            raise ValueError(f"site.navigation.settings.{key} must be a boolean.")
+
+    project_template = settings.get("projectRouteTemplate")
+    if not isinstance(project_template, str):
+        raise ValueError("site.navigation.settings.projectRouteTemplate must be a route template.")
+    if "{language}" not in project_template or "{slug}" not in project_template:
+        raise ValueError("projectRouteTemplate must include {language} and {slug}.")
+    try:
+        sample_route = project_template.format(language="en", slug="sample-project")
+    except (KeyError, ValueError, IndexError) as error:
+        raise ValueError("projectRouteTemplate must use only {language} and {slug}.") from error
+    if (
+        not sample_route.startswith("/") or not sample_route.endswith("/") or
+        "?" in sample_route or "#" in sample_route or "\\" in sample_route or
+        any(part in (".", "..") for part in sample_route.strip("/").split("/"))
+    ):
+        raise ValueError("projectRouteTemplate must produce a safe absolute path ending in '/'.")
+
+    profile_paths = settings.get("profilePaths")
+    if not isinstance(profile_paths, dict) or set(profile_paths) != set(LANG):
+        raise ValueError("site.navigation.settings.profilePaths must define one route for every language.")
+    paths = list(profile_paths.values())
+    if any(not isinstance(path, str) for path in paths) or len(set(paths)) != len(paths) or any(
+        not path.startswith("/") or not path.endswith("/") or path == "/" or
+        "\\" in path or "?" in path or "#" in path or
+        any(part in ("", ".", "..") for part in path.strip("/").split("/"))
+        for path in paths
+    ):
+        raise ValueError("profilePaths must contain unique safe absolute routes ending in '/'.")
+
+    threshold = resolve_return_to_top_threshold(config)
+    return {
+        "labels": labels,
+        "max_menu_levels": max_levels,
+        "open_on_hover": settings["openOnHover"],
+        "hover_delay_ms": hover_delay,
+        "close_delay_ms": close_delay,
+        "highlight_active_page": settings["highlightActivePage"],
+        "enable_mobile_navigation": settings["enableMobileNavigation"],
+        "return_to_top_threshold": threshold,
+        "project_route_template": project_template,
+        "profile_paths": profile_paths,
+        "items": navigation.get("items"),
+    }
+
+
+def build_page_navigation(data_by_language: dict, current_path: str, language: str, config: dict) -> dict:
+    settings = resolve_navigation_settings(config)
+    raw_items = settings["items"]
+    if not isinstance(raw_items, list) or not raw_items:
+        raise ValueError("site.navigation.items must be a non-empty list.")
+
+    routes = {"/", *settings["profile_paths"].values()}
+    project_slugs = {
+        code: {project["slug"] for project in data_by_language[code].get("projects", [])}
+        for code in LANG
+    }
+    for code, slugs in project_slugs.items():
+        routes.update(project_route(code, slug, settings) for slug in slugs)
+
+    item_ids = set()
+    item_paths = set()
+    visited_objects = {}
+
+    def expand_items(items: list, ancestors: set[int] | None = None) -> list:
+        if ancestors is None:
+            ancestors = set()
+        expanded = []
+        for item in items:
+            if not isinstance(item, dict):
+                raise ValueError("Every site.navigation item must be an object.")
+            identity = id(item)
+            if identity in ancestors:
+                raise ValueError("Circular site.navigation item hierarchy.")
+            if identity in visited_objects:
+                raise ValueError("A site.navigation item cannot be reused in multiple menu positions.")
+            visited_objects[identity] = item
+
+            item_id = item.get("id")
+            path = item.get("path")
+            if not isinstance(item_id, str) or not item_id.strip() or item_id in item_ids:
+                raise ValueError("Navigation item IDs must be non-empty and unique.")
+            if not isinstance(path, str) or path not in routes:
+                raise ValueError(f"Navigation item {item_id!r} must target a generated site route.")
+            if path in item_paths:
+                raise ValueError(f"Duplicate navigation destination: {path}")
+            item_ids.add(item_id)
+            item_paths.add(path)
+
+            visible = item.get("visible", True)
+            if not isinstance(visible, bool):
+                raise ValueError(f"Navigation item {item_id!r} visible must be a boolean.")
+            labels = item.get("labels")
+            if not isinstance(labels, dict) or any(
+                not isinstance(labels.get(code), str) or not labels[code].strip()
+                for code in LANG
+            ):
+                raise ValueError(f"Navigation item {item_id!r} needs a non-empty label for every language.")
+
+            children = item.get("children", [])
+            source = item.get("childrenSource")
+            if not isinstance(children, list):
+                raise ValueError(f"Navigation item {item_id!r} children must be a list.")
+            if source is not None and (source != "projects" or children):
+                raise ValueError(f"Navigation item {item_id!r} has an invalid childrenSource.")
+            if source == "projects":
+                project_language = item.get("projectLanguage")
+                if project_language not in LANG:
+                    raise ValueError(f"Navigation item {item_id!r} has an unsupported projectLanguage.")
+                projects = data_by_language[project_language].get("projects", [])
+                slugs = [project["slug"] for project in projects]
+                order = item.get("projectOrder", [])
+                hidden = item.get("hiddenProjects", [])
+                if (
+                    not isinstance(order, list) or
+                    any(not isinstance(slug, str) for slug in order) or
+                    len(order) != len(set(order)) or any(slug not in slugs for slug in order) or
+                    not isinstance(hidden, list) or
+                    any(not isinstance(slug, str) for slug in hidden) or
+                    len(hidden) != len(set(hidden)) or any(slug not in slugs for slug in hidden)
+                ):
+                    raise ValueError(f"Navigation item {item_id!r} has invalid project ordering or visibility.")
+                by_slug = {project["slug"]: project for project in projects}
+                ordered_slugs = order + [slug for slug in slugs if slug not in order]
+                children = [
+                    {
+                        "id": f"project-{project_language}-{slug}",
+                        "labels": {
+                            code: next(
+                                (candidate["title"] for candidate in data_by_language[code].get("projects", [])
+                                 if candidate["slug"] == slug),
+                                by_slug[slug]["title"],
+                            )
+                            for code in LANG
+                        },
+                        "path": project_route(project_language, slug, settings),
+                        "visible": slug not in hidden,
+                        "children": [],
+                    }
+                    for slug in ordered_slugs
+                ]
+
+            next_ancestors = ancestors | {identity}
+            children = expand_items(children, next_ancestors) if children else []
+            if visible:
+                expanded.append({
+                    "id": item_id,
+                    "labels": labels,
+                    "label": labels[language],
+                    "path": path,
+                    "visible": visible,
+                    "children": children,
+                })
+        return expanded
+
+    expanded_items = expand_items(raw_items)
+
+    def limit_levels(items: list, depth: int) -> list:
+        result = []
+        for item in items:
+            children = limit_levels(item["children"], depth + 1) if depth < settings["max_menu_levels"] else []
+            current = item["path"] == current_path
+            contains_current = current or any(child["contains_current"] for child in children)
+            result.append({
+                "id": item["id"],
+                "label": item["label"],
+                "path": item["path"],
+                "current": current,
+                "contains_current": contains_current,
+                "children": children,
+            })
+        return result
+
+    localized_labels = settings["labels"]
+    return {
+        "items": limit_levels(expanded_items, 1),
+        "labels": {
+            "menu_title": localized_labels["menuTitle"][language],
+            "site": localized_labels["siteLabel"][language],
+            "home": localized_labels["homeLabel"][language],
+            "back": localized_labels["backLabel"][language],
+            "expand": localized_labels["expandLabel"][language],
+            "return_to_top": localized_labels["returnToTopLabel"][language],
+        },
+        "settings": {
+            "max_menu_levels": settings["max_menu_levels"],
+            "open_on_hover": settings["open_on_hover"],
+            "hover_delay_ms": settings["hover_delay_ms"],
+            "close_delay_ms": settings["close_delay_ms"],
+            "highlight_active_page": settings["highlight_active_page"],
+            "enable_mobile_navigation": settings["enable_mobile_navigation"],
+            "return_to_top_threshold": settings["return_to_top_threshold"],
+        },
+        "home_current": current_path == "/",
+    }
+
+
+def main() -> None:
     env = Environment(
         loader=FileSystemLoader(str(ROOT / "templates")),
         autoescape=select_autoescape(["html", "xml"]),
@@ -357,6 +617,11 @@ def main() -> None:
         for code in LANG
     }
     canonical = build_canonical(data_by_language, source_paths)
+    build_page_navigation(data_by_language, "/", "en", CONFIG)
+
+    if DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True)
     write(ROOT / "resume-data" / "canonical.json", json.dumps(canonical, ensure_ascii=False, indent=2) + "\n")
 
     for code, meta in LANG.items():
@@ -368,13 +633,18 @@ def main() -> None:
             meta=meta,
             routes=routes,
             chat_initially_open=False,
-            canonical=f"{CONFIG['site']['baseUrl']}/{code}/",
+            canonical=f"{CONFIG['site']['baseUrl']}{routes[code]}",
+            page_navigation=build_page_navigation(
+                data_by_language, routes[code], code, CONFIG
+            ),
+            project_routes={project["slug"]: language_routes("project", project["slug"])[code]
+                            for project in data.get("projects", [])},
             photo_src=photos[code],
             talk_pointer=resolve_talk_pointer(CONFIG, code),
             chat_language_options=chat_language_options,
             chat_quick_languages=chat_quick_languages,
         )
-        out = DIST / code / "index.html"
+        out = route_output_path(routes[code])
         write(out, page)
 
     root_page = landing_template.render(
@@ -384,6 +654,9 @@ def main() -> None:
         routes=language_routes("home"),
         chat_initially_open=False,
         canonical=f"{CONFIG['site']['baseUrl']}/",
+        page_navigation=build_page_navigation(
+            data_by_language, "/", "en", CONFIG
+        ),
         photo_src=main_photo,
         animate_main_photo=animate_main_photo,
         tagline=CONFIG["site"]["tagline"],
@@ -404,11 +677,14 @@ def main() -> None:
                 code=code,
                 meta=LANG[code],
                 routes=routes,
-                canonical=f"{CONFIG['site']['baseUrl']}/{code}/projects/{slug}/",
+                canonical=f"{CONFIG['site']['baseUrl']}{routes[code]}",
+                page_navigation=build_page_navigation(
+                    data_by_language, routes[code], code, CONFIG
+                ),
                 chat_language_options=chat_language_options,
                 chat_quick_languages=chat_quick_languages,
             )
-            write(DIST / code / "projects" / slug / "index.html", page)
+            write(route_output_path(routes[code]), page)
 
     shutil.copytree(ROOT / "static", DIST / "static", dirs_exist_ok=True)
     shutil.copytree(ROOT / "resume-data" / "json", DIST / "resume-data" / "json", dirs_exist_ok=True)
@@ -420,7 +696,15 @@ def main() -> None:
 
     generate_sitemap(data_by_language)
     write(DIST / "robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://www.tajammulshah.com/sitemap.xml\n")
-    write(DIST / "404.html", env.get_template("404.html").render(base_url=CONFIG["site"]["baseUrl"]))
+    write(
+        DIST / "404.html",
+        env.get_template("404.html").render(
+            base_url=CONFIG["site"]["baseUrl"],
+            page_navigation=build_page_navigation(
+                data_by_language, "/404.html", "en", CONFIG
+            ),
+        ),
+    )
 
     print(f"Built 1 root page, 3 language homepages, and "
           f"{sum(len(d.get('projects', [])) for d in data_by_language.values())} project-detail pages.")
@@ -428,10 +712,11 @@ def main() -> None:
 
 def generate_sitemap(data_by_language: dict) -> None:
     urls = [f"{CONFIG['site']['baseUrl']}/"]
+    profile_routes = language_routes("home")
     for code in LANG:
-        urls.append(f"{CONFIG['site']['baseUrl']}/{code}/")
+        urls.append(f"{CONFIG['site']['baseUrl']}{profile_routes[code]}")
         for project in data_by_language[code].get("projects", []):
-            urls.append(f"{CONFIG['site']['baseUrl']}/{code}/projects/{project['slug']}/")
+            urls.append(f"{CONFIG['site']['baseUrl']}{language_routes('project', project['slug'])[code]}")
     body = [
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
@@ -439,14 +724,13 @@ def generate_sitemap(data_by_language: dict) -> None:
     for url in dict.fromkeys(urls):
         body.append("  <url>")
         body.append(f"    <loc>{url}</loc>")
-        if url in {
-            f"{CONFIG['site']['baseUrl']}/",
-            *(f"{CONFIG['site']['baseUrl']}/{code}/" for code in LANG),
-        }:
+        if url in {f"{CONFIG['site']['baseUrl']}/", *(
+            f"{CONFIG['site']['baseUrl']}{profile_routes[code]}" for code in LANG
+        )}:
             for code in LANG:
                 body.append(
                     f'    <xhtml:link rel="alternate" hreflang="{code}" '
-                    f'href="{CONFIG["site"]["baseUrl"]}/{code}/" />'
+                    f'href="{CONFIG["site"]["baseUrl"]}{profile_routes[code]}" />'
                 )
             body.append(
                 f'    <xhtml:link rel="alternate" hreflang="x-default" '

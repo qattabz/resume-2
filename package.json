@@ -6,6 +6,7 @@
     "build": "node scripts/build.mjs",
     "deploy": "npm run build && wrangler deploy",
     "test": "node --test tests/*.test.js",
+    "test:turnstile-simulation": "node scripts/verify-turnstile-simulation.mjs",
     "evaluate:intents": "node scripts/evaluate-intents.mjs"
   },
   "devDependencies": {

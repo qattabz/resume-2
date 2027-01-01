@@ -1,0 +1,47 @@
+add custom logging around your Workers AI inference call.
+
+For example:
+
+
+javascript
+const startTime = Date.now();
+
+const prompt = messages;
+
+const result = await env.AI.run(
+  "@cf/meta/llama-3.1-8b-instruct",
+  { messages: prompt }
+);
+
+console.log({
+  event: "ai_generation",
+  timestamp: new Date().toISOString(),
+  model: "@cf/meta/llama-3.1-8b-instruct",
+  input: prompt,
+  output: result.response,
+  duration_ms: Date.now() - startTime
+});
+This is an illustrative example; adapt the input and output fields to your actual model and response format.
+
+
+
+Consider configurable retention and redaction.
+
+
+My recommendation for the Chatbot	
+	
+Implement a dedicated AI usage and audit logging system with these fields:	
+Field	                Purpose
+
+input prompt        Request body / user prompt
+OutPut Response     AI-generated response
+Timestamp	        When AI was called
+User ID	            Who made the request
+Session ID	        Which conversation
+Model	            Which AI model
+Input Neurons	    Input consumption
+Output Neurons	    Output consumption
+Total Neurons	    Total consumption
+Request status	    Success / blocked / failed
+Duration	        Inference time
+IP / risk metadata	Abuse detection

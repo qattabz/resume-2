@@ -8,11 +8,112 @@
   "site": {
     "baseUrl": "https://www.tajammulshah.com",
     "port": 8765,
+    "navigation": {
+      "settings": {
+        "menuTitle": {
+          "en": "Resume",
+          "de": "Lebenslauf",
+          "ar": "السيرة الذاتية"
+        },
+        "siteLabel": {
+          "en": "Site navigation",
+          "de": "Seitennavigation",
+          "ar": "التنقل في الموقع"
+        },
+        "homeLabel": {
+          "en": "Home",
+          "de": "Startseite",
+          "ar": "الرئيسية"
+        },
+        "backLabel": {
+          "en": "Back",
+          "de": "Zurück",
+          "ar": "رجوع"
+        },
+        "expandLabel": {
+          "en": "Open submenu",
+          "de": "Untermenü öffnen",
+          "ar": "فتح القائمة الفرعية"
+        },
+        "returnToTopLabel": {
+          "en": "Return to top",
+          "de": "Zurück nach oben",
+          "ar": "العودة إلى الأعلى"
+        },
+        "returnToTopThreshold": 400,
+        "maxMenuLevels": 4,
+        "openOnHover": true,
+        "hoverDelayMs": 150,
+        "closeDelayMs": 200,
+        "highlightActivePage": true,
+        "enableMobileNavigation": true,
+        "projectRouteTemplate": "/{language}/projects/{slug}/",
+        "profilePaths": {
+          "en": "/en/",
+          "de": "/de/",
+          "ar": "/ar/"
+        }
+      },
+      "items": [
+        {
+          "id": "home",
+          "labels": {
+            "en": "Home",
+            "de": "Startseite",
+            "ar": "الرئيسية"
+          },
+          "path": "/",
+          "visible": true
+        },
+        {
+          "id": "profile-en",
+          "labels": {
+            "en": "English profile",
+            "de": "Profil auf Englisch",
+            "ar": "الملف المهني بالإنجليزية"
+          },
+          "path": "/en/",
+          "visible": true,
+          "childrenSource": "projects",
+          "projectLanguage": "en",
+          "projectOrder": [],
+          "hiddenProjects": []
+        },
+        {
+          "id": "profile-de",
+          "labels": {
+            "en": "German profile",
+            "de": "Deutsches Profil",
+            "ar": "الملف المهني بالألمانية"
+          },
+          "path": "/de/",
+          "visible": true,
+          "childrenSource": "projects",
+          "projectLanguage": "de",
+          "projectOrder": [],
+          "hiddenProjects": []
+        },
+        {
+          "id": "profile-ar",
+          "labels": {
+            "en": "Arabic profile",
+            "de": "Arabisches Profil",
+            "ar": "الملف المهني بالعربية"
+          },
+          "path": "/ar/",
+          "visible": true,
+          "childrenSource": "projects",
+          "projectLanguage": "ar",
+          "projectOrder": [],
+          "hiddenProjects": []
+        }
+      ]
+    },
     "photos": {
       "main": "welcome-photo.png",
       "en": "profile-photo.png",
       "de": "profile-photo.png",
-      "ar": "profile-photo.png"
+      "ar": "arabic_attire.jpeg"
     },
     "mainPhotoPresentation": "welcome-photo.png",
     "tagline": {

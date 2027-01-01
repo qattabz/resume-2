@@ -98,15 +98,19 @@ Run the labeled regression evaluation with `npm run evaluate:intents`; see `docs
 - Model: `@cf/google/gemma-4-26b-a4b-it`, a Cloudflare Workers AI model documented as available on Workers Free. Avoid retired Llama 3.2 model IDs and models that require a paid billing method.
 - Current documented Workers AI free allocation: **10,000 Neurons per account per day**, shared across that account’s Workers AI use, resetting at 00:00 UTC. On Workers Free, excess requests fail; on Workers Paid, usage above the free allocation is billed. Check Cloudflare’s live [Workers AI pricing and model availability](https://developers.cloudflare.com/workers-ai/platform/pricing/) before enabling inference.
 - The Workers Free plan also documents **100,000 Worker requests per day** and **10 ms CPU time per invocation**; static asset requests are free/unlimited. When the account remains on Workers Free, exhausted platform quotas fail instead of switching the site to a paid plan. See [Workers pricing and free-plan limits](https://developers.cloudflare.com/workers/platform/pricing/).
-- `CHAT_AI_ENABLED` is `"true"` in `wrangler.toml` at the user's request, after they confirmed the Cloudflare account is on Workers Free with no paid billing. EN/DE/AR and the named offline languages' supported question patterns are deterministic and do not call Workers AI; other languages can require inference for question detection/translation and answer translation. Do not upgrade the plan or add prepaid credits. The application does not automatically change the account plan.
-- The endpoint accepts at most 1,000 question characters and 4 KiB request bodies, and allows up to five requests per IP per 60 seconds using an isolate-local in-memory guard. This is not a global or durable rate limit: counters are isolate-specific and can reset when isolates restart or traffic reaches another isolate. Keep this limitation in mind for abuse controls; request validation and size limits remain active.
+- `CHAT_AI_ENABLED` is `"true"` in `wrangler.toml` based on the user's confirmation that the Cloudflare account is on Workers Free with no paid billing. EN/DE/AR and the named offline languages' supported question patterns are deterministic and do not call Workers AI; other languages can require inference for detection or translation. Do not upgrade the plan or add prepaid credits. The application does not automatically change the account plan.
+- `AI_DAILY_NEURON_LIMIT` defaults to **1,000 Neurons per UTC day for this chatbot**, separate from Cloudflare's account-wide 10,000-Neuron free allocation. A SQLite Durable Object serializes global reservations, reconciles each completed inference, and resets the ledger at 00:00 UTC. `AI_DAILY_WARNING_THRESHOLDS` defaults to `50,75,90,100`; threshold crossings are logged once per day. New AI requests are rejected before inference when a reservation cannot fit.
+- The application estimates the maximum request cost from prompt bytes, configured output tokens, the documented model token rates, and a 125% margin. When Workers AI returns recognized usage metadata, the ledger reconciles to it; otherwise it conservatively charges the full reservation. `GET /api/chat/usage` exposes aggregate usage, remaining budget, in-flight reservations, rejected requests, and active-client count only when `AI_USAGE_ADMIN_TOKEN` is configured. This is an application estimate/reconciliation ledger, not Cloudflare's account-wide billing meter; the Workers AI dashboard remains authoritative, and the 1,000-Neuron control depends on the configured model/rates and bounded-output assumptions.
+- `AI_DAILY_NEURON_LIMIT_PER_IP` defaults to 500 Neurons per UTC day. The Durable Object stores only a daily SHA-256 pseudonym derived from the IP and UTC date, never the raw IP in its usage ledger or report. This is a network-level limit, not a verified user/session quota; the chatbot has no sign-in identity, and people sharing a NAT share this cap. The global 1,000-Neuron reservation remains the final aggregate guard.
+- The Worker requires its Cloudflare rate-limit binding (`CHAT_RATE_LIMIT`, configured for five requests per IP per minute in `wrangler.toml`); a missing or failing binding returns HTTP 503 rather than falling back to isolate-local counters. Request bodies are streamed and capped at 16 KiB, questions at 4,000 characters, and invalid input is rejected server-side.
+- Turnstile is required for every Workers AI-backed request and is verified server-side against Cloudflare Siteverify, including success, hostname, and the `chat` action. The browser requests a challenge only after a response indicates that inference needs verification, so deterministic local-language answers remain available without a challenge. If Turnstile is unconfigured or unavailable, AI inference fails closed. Set both Turnstile values as Worker secrets; the site key is returned only by `GET /api/chat/config` for the widget. Tokens, prompts, and raw IPs are not written to application logs. Verification failures and rate-limit rejections are logged without token or prompt content.
 - In-memory duplicate-question caching lasts five minutes (bounded to 200 entries per isolate). It stores no durable transcript and responses use `Cache-Control: no-store`.
 - Prompt-injection patterns are rejected before normal retrieval. Optional user history can clarify short follow-ups, but it is never candidate evidence; only canonical records support candidate claims. For languages outside the deterministic local set, question translation treats input as untrusted text and answer translation is limited to deterministic evidence-backed text. Translation failures return HTTP 503 rather than silently returning an answer in the wrong language.
 - Cloudflare allocation is shared account-wide and can change. Monitor daily Neurons in the [Workers AI dashboard](https://dash.cloudflare.com/?to=/:account/ai/workers-ai). This deployment has inference enabled following the user's confirmation of Workers Free with no paid billing; the application cannot verify future plan or billing changes. Keep the account on Workers Free without paid credits, and disable `CHAT_AI_ENABLED` if that billing state changes.
 
 ### Cloudflare Worker configuration
 
-`wrangler.toml` defines the Worker entry point, static asset directory/binding, and Workers AI binding. `run_worker_first = ["/api/*"]` routes API requests to `functions/_worker.js`; other requests fall through to `ASSETS.fetch(request)`. The entry point delegates `POST /api/chat` to the existing handler, preserving input validation, deterministic résumé search, optional Workers AI, and rate limiting. The per-IP five-per-minute in-memory fallback is isolate-local and not global or durable. No external API credentials are needed.
+`wrangler.toml` defines the Worker entry point, static asset and AI bindings, the global SQLite Durable Object quota ledger, and the platform per-IP rate limiter. `run_worker_first = ["/api/*"]` routes API requests to `functions/_worker.js`; other requests fall through to `ASSETS.fetch(request)`. The entry point serves `POST /api/chat`, `GET /api/chat/config`, and the protected `GET /api/chat/usage`. No AI request may run without both the durable quota binding and configured rate limiter.
 
 ```powershell
 npm install
@@ -115,11 +119,55 @@ python app\build.py
 npx wrangler dev --ip 127.0.0.1 --port 8765
 ```
 
-For Worker deployments, use `resume-2` as the project root, install Python requirements and npm dependencies in the build environment, and run `npm run deploy`. The deployment bundles `functions/_worker.js` with static assets from `dist`. This deployment sets `CHAT_AI_ENABLED=true` based on the user's Workers Free/no-paid-billing confirmation; for any account without that confirmation, keep the deterministic fallback by setting it to `false`.
+Configure credentials in the target Cloudflare environment; do not put them in `wrangler.toml` or the repository. Create a Turnstile widget for the site's hostnames, then set the values and the separate admin token:
+
+```powershell
+npx wrangler secret put AI_TURNSTILE_SITE_KEY
+npx wrangler secret put AI_TURNSTILE_SECRET
+npx wrangler secret put AI_USAGE_ADMIN_TOKEN
+```
+
+`AI_USAGE_ADMIN_TOKEN` must be at least 32 characters. Keep it private; send it as `Authorization: Bearer <token>` only when calling `/api/chat/usage`. The public `/api/chat/config` response contains the Turnstile site key and no secrets. Configure `AI_DAILY_NEURON_LIMIT`, `AI_DAILY_NEURON_LIMIT_PER_IP`, warning thresholds, prompt/body caps, model token rates, and reservation margin in the Worker environment or `wrangler.toml`. Change the `[[ratelimits]]` `limit`/`period` settings there to adjust requests per IP/minute.
+
+The first deployment must apply the `ChatAiQuota` SQLite Durable Object migration. Before enabling production AI, verify the migration/binding, secret values, allowed Turnstile hostnames, and rate-limit binding in Cloudflare. Configure Cloudflare's zone-level WAF/managed rules and edge rate limits for `/api/chat` where available; application controls cannot independently stop network-layer DDoS traffic. To deploy after those checks, use `npm run deploy` from `resume-2`. No deployment or commit is performed by these instructions.
+
+The local Siteverify simulation models a valid token and a rejected/replayed token; it does not call Cloudflare or prove production widget/domain configuration. Start it in one terminal, then use the route-key URL from another:
+
+```powershell
+postman simulation run .\postman\simulations\turnstile-siteverify\turnstile-siteverify\turnstile-siteverify.sim.yaml --port 4617
+$env:TURNSTILE_MOCK_URL = "http://127.0.0.1:4617/turnstile/turnstile/v0/siteverify"
+npm run test:turnstile-simulation
+```
+
+The one-port simulation URL is test-only and accepted by the Worker handler only under `NODE_ENV=test` for loopback. The Postman mock encodes the documented contract locally; the published-mock owner search was skipped because the CLI was signed out in a temporary session. Verify real Siteverify behavior with the configured Cloudflare keys before production use.
 
 ## Resume source configuration
 
 `resume.config.json` controls the active source format and language files.
+The shared **Home** link and **Resume** cascading menu are generated from
+`site.navigation` in `resume.config.json`. Localized menu labels, profile routes,
+project route patterns, visibility, project ordering, hover delays, active-page
+highlighting, and mobile drill-down behavior are configurable there. `maxMenuLevels`
+counts the first menu level as 1 (the configured top-level items); valid values are
+1–8, and deeper children are omitted from the rendered menu. Items with children
+keep their own destination link and use a separate expand control. On desktop,
+submenus open on hover/focus; on mobile, the control drills into one child level
+at a time with a localized Back button. The builder validates labels, route
+targets, unique IDs/destinations, hierarchy depth settings, and project ordering
+before rendering the menu.
+
+The localized labels are configured under `site.navigation.settings` as
+`menuTitle`, `siteLabel`, `homeLabel`, `backLabel`, `expandLabel`, and
+`returnToTopLabel`; each must provide `en`, `de`, and `ar` text. `items` is the
+ordered menu tree. Each item needs a unique `id`, localized `labels`, and a `path`
+that matches a generated route. Use `children` for explicit child items, or
+`childrenSource: "projects"` with `projectLanguage`, `projectOrder`, and
+`hiddenProjects` to generate project destinations from résumé data.
+
+Set `site.navigation.settings.returnToTopThreshold` (pixels; default `400`) to
+control when the accessible Return to top button appears. It is included on the
+welcome, profile, project-detail and 404 pages, and respects reduced-motion
+preferences.
 
 ```json
 {

@@ -19,17 +19,20 @@
   {"@context":"https://schema.org","@type":"Person","name":{{ data.name|tojson }},"jobTitle":{{ data.headline|tojson }},"address":{"@type":"PostalAddress","addressLocality":"Nuremberg","addressCountry":"DE"},"email":{{ data.contact.email|tojson }},"telephone":{{ data.contact.phone|tojson }},"sameAs":[{{ data.contact.linkedin|tojson }}]}
   </script>
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="container nav-wrap">
       <a class="brand" href="/{{ code }}/" aria-label="{{ data.name }}">
         <span class="brand-mark">TS</span><span>{{ data.name }}</span>
       </a>
+      {% include "site-navigation.html" %}
       <nav aria-label="Primary">
         <a href="#profile">{{ data.ui.profile }}</a>
         <a href="#experience">{{ data.ui.experience }}</a>
         <a href="#projects">{{ data.ui.projects }}</a>
+        <a href="#education">{{ data.ui.education }}</a>
+        <a href="#certifications">{{ data.ui.certifications }}</a>
         <a href="#contact">{{ data.ui.contact }}</a>
       </nav>
       <nav class="languages" aria-label="Language selection">
@@ -77,6 +80,7 @@
           <article class="card"><h3>{{ group.title }}</h3><ul>{% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}</ul></article>
           {% endfor %}
         </div>
+        {% include "section-top-link.html" %}
       </div>
     </section>
 
@@ -91,6 +95,7 @@
           </article>
           {% endfor %}
         </div>
+        {% include "section-top-link.html" %}
       </div>
     </section>
 
@@ -108,6 +113,7 @@
           </article>
           {% endfor %}
         </div>
+        {% include "section-top-link.html" %}
       </div>
     </section>
 
@@ -116,12 +122,14 @@
         <article>
           <div class="section-heading"><p class="eyebrow">{{ data.ui.education }}</p><h2>{{ data.ui.education }}</h2></div>
           {% for item in data.education %}<div class="credential"><h3>{{ item.qualification }}</h3><p>{{ item.institution }}</p><p class="muted">{{ item.year }}</p></div>{% endfor %}
+          {% include "section-top-link.html" %}
         </article>
-        <article>
+        <article id="certifications">
           <div class="section-heading"><p class="eyebrow">{{ data.ui.certifications }}</p><h2>{{ data.ui.certifications }}</h2></div>
           {% for item in data.certifications %}<div class="credential"><h3>{{ item }}</h3></div>{% endfor %}
           <h3 class="subheading">{{ data.ui.languages }}</h3>
           <div class="language-list">{% for item in data.languages %}<span><strong>{{ item.name }}</strong> · {{ item.level }}</span>{% endfor %}</div>
+          {% include "section-top-link.html" %}
         </article>
       </div>
     </section>
@@ -139,10 +147,12 @@
       {% if data._extractedText is defined %}
       <div class="container source-note"><h2>{{ data.ui.sourceText }}</h2><p>{{ data.ui.sourceTextHint }}</p><pre>{{ data._extractedText }}</pre></div>
       {% endif %}
+      {% include "section-top-link.html" %}
     </section>
   </main>
 
   <footer><div class="container footer-wrap"><span>{{ data.ui.footer }}</span><span>{{ data.ui.source }}: {{ active_format | upper }}</span></div></footer>
   {% include "chat-widget.html" %}
+  {% include "return-to-top.html" %}
 </body>
 </html>

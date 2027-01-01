@@ -1,0 +1,13 @@
+id: 01a2d24c-57e1-75c5-a39d-fc88e6ecd62c
+simulation: Turnstile Siteverify
+routing: path
+context: ./turnstile-siteverify.context.yaml
+mocks:
+  - id: b2b7b314-9550-4140-8689-cd696a7af841
+    name: Cloudflare Turnstile Siteverify
+    routeKey: turnstile
+    origin:
+      - challenges.cloudflare.com
+    path: postman/mocks/turnstile-siteverify
+    scenarios:
+      - path: postman/mocks/turnstile-siteverify/default.js

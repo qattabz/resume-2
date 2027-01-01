@@ -1,0 +1,263 @@
+Task: Implement a Fully Configurable Hierarchical Navigation Menu
+1. Objective
+Modify the existing website navigation menu to replace the menu option "Pages" with "Resume".
+
+The menu must be fully configurable, allowing administrators or developers to change:
+
+The main menu name.
+Individual menu item names.
+Submenu names.
+The number of menu hierarchy levels.
+The destination page for every menu item.
+The order and visibility of menu items.
+Implement a dynamic, multi-level cascading navigation menu that displays only the next level of navigation when the user hovers over or focuses on the current menu item.
+
+Avoid hardcoding menu names, hierarchy levels, or page destinations throughout the application.
+
+2. Configurable Main Menu Name
+Replace the existing "Pages" menu label with "Resume".
+Make the displayed name configurable.
+Allow the menu label to be changed without modifying the navigation component's source code.
+Use "Resume" as the default value.
+Ensure the configured name is displayed consistently across desktop and mobile layouts.
+Example configuration:
+
+
+javascript
+const navigationConfig = {
+  menuTitle: "Resume"
+};
+3. Configurable Menu Hierarchy Levels
+Implement a configurable parameter that controls the maximum number of navigation levels.
+
+For example:
+
+
+javascript
+const navigationConfig = {
+  menuTitle: "Resume",
+  maxMenuLevels: 4
+};
+The application must support the following hierarchy:
+
+Level 1: Main navigation menu.
+Level 2: First-level submenu.
+Level 3: Second-level submenu.
+Level 4: Third-level submenu.
+Requirements:
+
+Allow the maximum hierarchy depth to be configured.
+Do not hardcode the number of levels in the navigation component.
+Support adding or removing levels through configuration.
+Each menu level must have its own configurable items.
+Prevent menu items from displaying levels beyond the configured maximum.
+Validate the hierarchy configuration to prevent invalid or circular navigation structures.
+4. Dynamic Menu Structure
+Build the menu using a hierarchical configuration structure.
+
+Example:
+
+
+javascript
+const navigationConfig = {
+  menuTitle: "Resume",
+  maxMenuLevels: 4,
+
+  items: [
+    {
+      id: "home",
+      name: "Home",
+      path: "/"
+    },
+    {
+      id: "profile",
+      name: "Profile",
+      path: "/profile",
+      children: [
+        {
+          id: "personal",
+          name: "Personal Details",
+          path: "/profile/personal",
+          children: [
+            {
+              id: "contact",
+              name: "Contact Information",
+              path: "/profile/personal/contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "experience",
+      name: "Experience",
+      path: "/experience",
+      children: [
+        {
+          id: "professional",
+          name: "Professional Experience",
+          path: "/experience/professional"
+        },
+        {
+          id: "projects",
+          name: "Projects",
+          path: "/experience/projects"
+        }
+      ]
+    },
+    {
+      id: "education",
+      name: "Education",
+      path: "/education"
+    }
+  ]
+};
+Use the existing application pages and actual routes. The example is illustrative and must not introduce unnecessary placeholder pages.
+
+5. Cascading Menu Behaviour
+Implement a cascading navigation menu with the following behaviour.
+
+A. Level Visibility
+Display only the first-level menu when the user opens the Resume menu.
+Display the second level only when the cursor is positioned over a first-level item that has children.
+Display the third level only when the cursor is positioned over a second-level item that has children.
+Continue the same behaviour for all configured levels.
+Never display all submenu levels simultaneously.
+Each level must display only its immediate next level.
+B. Hover Behaviour
+Open a submenu when the cursor moves over its parent menu item.
+Keep the submenu open while the cursor is within the parent item or its submenu.
+Close the previous submenu when the cursor moves to another item at the same level.
+Close deeper submenu levels when the user moves away from their parent item.
+Avoid flickering or accidental closing when moving the cursor between menu levels.
+Use a small configurable hover delay if necessary to improve usability.
+C. Navigation Behaviour
+Each menu item must navigate to its own configured destination page.
+A menu item with children must support both submenu expansion and navigation to its own page.
+Use an appropriate interaction pattern, such as a separate expand indicator, so users can access both actions without ambiguity.
+Ensure the correct page opens when any individual menu item is selected.
+Highlight the currently active page and its parent menu hierarchy.
+6. Configurable Names for Every Menu Item
+Every visible menu name must be configurable.
+
+This includes:
+
+Main menu name: Resume.
+Level 1 menu item names.
+Level 2 submenu names.
+Level 3 submenu names.
+All deeper submenu names.
+Optional navigation labels and accessibility descriptions.
+Requirements:
+
+Do not hardcode visible menu labels inside reusable components.
+Read all menu names from the centralized configuration.
+Changing a configured name must automatically update the displayed navigation label.
+Preserve the underlying route and unique item ID when only the displayed name changes.
+Support different labels without changing the destination page.
+Allow future menu items to be added without modifying the navigation component.
+7. Desktop and Mobile Compatibility
+Desktop
+Use hover-based cascading navigation.
+Display each submenu adjacent to its parent menu.
+Use clear visual indicators for items containing additional levels.
+Ensure submenus remain accessible while navigating between levels.
+Mobile and Touch Devices
+Since touch devices do not support conventional hover interactions:
+
+Use tap-to-expand behaviour.
+Display only the next level after a menu item is expanded.
+Provide a clear Back option to return to the previous level.
+Allow navigation to the item's destination page.
+Prevent accidental navigation when the intention is to expand a submenu.
+8. Design and Accessibility
+Follow the existing application design system.
+Maintain consistent typography, colors, spacing, and icons.
+Use smooth but lightweight submenu transitions.
+Provide hover, focus, active, and selected states.
+Support keyboard navigation.
+Support Escape to close the menu or return to the previous level.
+Ensure screen readers can identify menu hierarchy and expanded/collapsed states.
+Respect reduced-motion accessibility preferences.
+Ensure the menu does not overflow the viewport.
+9. Centralized Configuration and Reusable Architecture
+Implement the navigation through reusable components.
+
+Suggested configuration parameters:
+
+
+javascript
+const navigationSettings = {
+  menuTitle: "Resume",
+  maxMenuLevels: 4,
+  openOnHover: true,
+  hoverDelay: 150,
+  closeDelay: 200,
+  showIcons: true,
+  highlightActivePage: true,
+  enableMobileNavigation: true
+};
+Requirements:
+
+Keep menu settings separate from menu data.
+Keep menu data separate from presentation components.
+Make all visible menu names configurable.
+Make menu destinations configurable.
+Make the maximum menu depth configurable.
+Avoid duplicating code for each menu level.
+Use a recursive or otherwise scalable rendering approach.
+Validate that configured menu depth does not exceed the allowed maximum.
+Ensure every configured destination corresponds to a valid application route.
+10. Testing and Acceptance Criteria
+Verify the following:
+
+The existing "Pages" menu is renamed to "Resume".
+Changing the configured menu title updates the displayed name.
+Every menu item name can be changed through configuration.
+The maximum number of menu levels can be changed without modifying component code.
+Each level displays only its immediate child level.
+Hovering over an item opens its corresponding submenu.
+Moving to another item closes the previous submenu correctly.
+The menu does not flicker when moving between parent and child menus.
+Every menu item opens its correct destination page.
+Items with children support both submenu expansion and page navigation.
+Active pages and parent menu items are highlighted.
+Desktop hover navigation works correctly.
+Mobile tap-to-expand navigation works correctly.
+Keyboard navigation and accessibility work correctly.
+Existing website navigation and functionality remain unaffected.
+Important Implementation Instructions
+Before making changes:
+
+Review the existing navigation components and routing architecture.
+Identify how the current "Pages" menu is generated.
+Reuse existing page routes and navigation logic.
+Do not create duplicate pages or routes.
+Preserve existing application functionality.
+Implement a configuration-driven, reusable hierarchical menu rather than separate hardcoded components for each level.
+Expected outcome: A fully configurable cascading navigation menu named "Resume" by default, with configurable names, destinations, and hierarchy depth. Each submenu should open only when its parent item is hovered over (or tapped on mobile), and each menu item must provide access to its respective configured page.
+
+Recommended final menu behaviour
+Resume
+
+Default menu name
+Home
+
+Profile
+
+Personal Details
+
+NEXT LEVEL
+
+Contact Information
+
+Address
+
+Personal Summary
+
+Experience
+
+Education
+
+Illustrative desktop cascading menu. Only the submenu belonging to the currently hovered item should be visible.
+My recommendation: Keep menuTitle, maxMenuLevels, openOnHover, and all menu item names in one centralized configuration. This will make future navigation changes much easier without repeatedly modifying application code.

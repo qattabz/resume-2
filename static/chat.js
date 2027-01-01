@@ -39,6 +39,7 @@
     thinking: "Just a moment, let me look into that for you...",
     unavailable: "I'm sorry, I couldn't retrieve an answer just now. Please try again in a moment. I'd be happy to help once we're back on track.",
     rate: "Thank you for your patience! Please give me a moment before sending your next question.",
+    quota: "The daily AI limit has been reached. Please try again after 00:00 UTC. Questions supported by local search are still available.",
 
     you: "You",
     assistant: "Mr. Shah’s assistant",
@@ -90,6 +91,7 @@
     thinking: "Einen kleinen Moment bitte, ich schaue gerne für Sie nach...",
     unavailable: "Es tut mir leid, momentan kann ich leider keine Antwort abrufen. Versuchen Sie es bitte gleich noch einmal. Ich helfe Ihnen gerne weiter.",
     rate: "Vielen Dank für Ihre Geduld! Bitte warten Sie einen kleinen Moment, bevor Sie Ihre nächste Frage senden.",
+    quota: "Das tägliche KI-Limit ist erreicht. Bitte versuchen Sie es nach 00:00 UTC erneut. Fragen, die die lokale Suche unterstützt, sind weiterhin möglich.",
 
     you: "Sie",
     assistant: "Assistent von Herrn Shah",
@@ -141,6 +143,7 @@
     thinking: "لحظة من فضلك، دعني أبحث عن المعلومات المناسبة...",
     unavailable: "أعتذر، لم أتمكن من الحصول على إجابة في الوقت الحالي. يرجى المحاولة مرة أخرى بعد قليل، وسيسعدني مساعدتك.",
     rate: "شكراً لصبرك! يرجى الانتظار لحظة قصيرة قبل إرسال سؤالك التالي.",
+    quota: "تم بلوغ الحد اليومي لاستخدام الذكاء الاصطناعي. يرجى المحاولة بعد الساعة 00:00 بالتوقيت العالمي. تظل الأسئلة التي تدعمها ميزة البحث المحلي متاحة.",
 
     you: "أنت",
     assistant: "مساعد السيد شاه",
@@ -212,6 +215,10 @@
   const form = widget.querySelector(".chat-form");
   const questionInput = widget.querySelector("#chat-question");
   const sendButton = widget.querySelector(".chat-send");
+  let turnstileConfigPromise;
+  let turnstileScriptPromise;
+  let turnstileWidgetId = null;
+  let turnstilePending = null;
   let uiLanguage = copy[widget.dataset.language]
     ? widget.dataset.language
     : (copy[document.documentElement.lang] ? document.documentElement.lang : "en");
@@ -338,6 +345,66 @@
     transcript.scrollTop = transcript.scrollHeight;
   }
 
+  async function getTurnstileConfig() {
+    if (!turnstileConfigPromise) {
+      turnstileConfigPromise = fetch("/api/chat/config", { cache: "no-store" })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("chat_config_unavailable");
+          return response.json();
+        });
+    }
+    return turnstileConfigPromise;
+  }
+
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve();
+    if (!turnstileScriptPromise) {
+      turnstileScriptPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        script.async = true;
+        script.defer = true;
+        script.onload = () => window.turnstile ? resolve() : reject(new Error("turnstile_unavailable"));
+        script.onerror = () => reject(new Error("turnstile_unavailable"));
+        document.head.append(script);
+      });
+    }
+    return turnstileScriptPromise;
+  }
+
+  async function getTurnstileToken() {
+    const config = await getTurnstileConfig();
+    if (!config.turnstileEnabled || !config.turnstileSiteKey) {
+      throw new Error("turnstile_not_configured");
+    }
+    await loadTurnstile();
+    let container = form.querySelector(".chat-turnstile");
+    if (!container) {
+      container = document.createElement("div");
+      container.className = "chat-turnstile";
+      container.setAttribute("aria-hidden", "true");
+      form.prepend(container);
+    }
+    if (turnstileWidgetId === null) {
+      turnstileWidgetId = window.turnstile.render(container, {
+        sitekey: config.turnstileSiteKey,
+        action: "chat",
+        size: "invisible",
+        callback: (token) => turnstilePending?.resolve(token),
+        "error-callback": () => turnstilePending?.reject(new Error("turnstile_failed")),
+        "expired-callback": () => turnstilePending?.reject(new Error("turnstile_expired")),
+        "timeout-callback": () => turnstilePending?.reject(new Error("turnstile_timeout"))
+      });
+    }
+    return new Promise((resolve, reject) => {
+      turnstilePending = { resolve, reject };
+      window.turnstile.reset(turnstileWidgetId);
+      window.turnstile.execute(turnstileWidgetId);
+    }).finally(() => {
+      turnstilePending = null;
+    });
+  }
+
   async function ask(question) {
     const value = question.trim();
     if (!value || busy) return;
@@ -351,18 +418,31 @@
     transcript.append(thinking);
     transcript.scrollTop = transcript.scrollHeight;
     try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
+      const requestBody = {
         language: responseLanguage,
         question: value,
-        history: conversationHistory.slice(0, -1)})
+        history: conversationHistory.slice(0, -1)
+      };
+      const sendRequest = (body) => fetch("/api/chat", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(body)
       });
-      const payload = await response.json();
+      let response = await sendRequest(requestBody);
+      let payload = await response.json();
+      if (payload.error === "ai_verification_required") {
+        const turnstileToken = await getTurnstileToken();
+        response = await sendRequest({ ...requestBody, turnstileToken });
+        payload = await response.json();
+      }
       thinking.remove();
       if (!response.ok) {
-        addMessage("assistant", response.status === 429 ? copy[uiLanguage].rate : copy[uiLanguage].unavailable);
+        const message = payload.error === "ai_daily_quota_exceeded"
+          ? copy[uiLanguage].quota
+          : response.status === 429
+            ? copy[uiLanguage].rate
+            : copy[uiLanguage].unavailable;
+        addMessage("assistant", message);
       } else {
         addMessage("assistant", payload.answer, payload.links || []);
 

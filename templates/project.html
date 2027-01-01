@@ -14,15 +14,16 @@
   {"@context":"https://schema.org","@type":"CreativeWork","name":{{ project.title|tojson }},"description":{{ project.overview|tojson }},"author":{"@type":"Person","name":{{ data.name|tojson }}}}
   </script>
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="container nav-wrap">
       <a class="brand" href="/{{ code }}/"><span class="brand-mark">TS</span><span>{{ data.name }}</span></a>
+      {% include "site-navigation.html" %}
       <nav class="languages" aria-label="Language selection">
-        <a href="/en/projects/{{ project.slug }}/">EN</a>
-        <a href="/de/projects/{{ project.slug }}/">DE</a>
-        <a href="/ar/projects/{{ project.slug }}/">AR</a>
+        <a href="/en/projects/{{ project.slug }}/" {% if code == 'en' %}aria-current="page"{% endif %}>EN</a>
+        <a href="/de/projects/{{ project.slug }}/" {% if code == 'de' %}aria-current="page"{% endif %}>DE</a>
+        <a href="/ar/projects/{{ project.slug }}/" {% if code == 'ar' %}aria-current="page"{% endif %}>AR</a>
       </nav>
     </div>
   </header>
@@ -33,6 +34,12 @@
         <p class="eyebrow">{{ data.ui.projectDetail }}</p>
         <h1>{{ project.title }}</h1>
         <p class="project-lead">{{ project.overview }}</p>
+        <nav class="project-section-navigation" aria-label="{{ data.ui.projectDetail }}">
+          <a href="#project-overview">{{ data.ui.overview }}</a>
+          {% if project.responsibilities %}<a href="#project-contribution">{{ data.ui.contribution }}</a>{% endif %}
+          {% if project.technologies %}<a href="#project-environment">{{ data.ui.environment }}</a>{% endif %}
+        </nav>
+        {% include "section-top-link.html" %}
       </div>
     </header>
     <section class="section">
@@ -47,18 +54,20 @@
           </dl>
         </aside>
         <div class="project-content">
-          <section><h2>{{ data.ui.overview }}</h2><p>{{ project.overview }}</p></section>
+          <section id="project-overview"><h2>{{ data.ui.overview }}</h2><p>{{ project.overview }}</p>{% include "section-top-link.html" %}</section>
           {% if project.responsibilities %}
-          <section><h2>{{ data.ui.contribution }}</h2><ul>{% for item in project.responsibilities %}<li>{{ item }}</li>{% endfor %}</ul></section>
+          <section id="project-contribution"><h2>{{ data.ui.contribution }}</h2><ul>{% for item in project.responsibilities %}<li>{{ item }}</li>{% endfor %}</ul>{% include "section-top-link.html" %}</section>
           {% endif %}
           {% if project.technologies %}
-          <section><h2>{{ data.ui.environment }}</h2><div class="tag-list">{% for item in project.technologies %}<span>{{ item }}</span>{% endfor %}</div></section>
+          <section id="project-environment"><h2>{{ data.ui.environment }}</h2><div class="tag-list">{% for item in project.technologies %}<span>{{ item }}</span>{% endfor %}</div>{% include "section-top-link.html" %}</section>
           {% endif %}
         </div>
       </div>
+      {% include "section-top-link.html" %}
     </section>
   </main>
   <footer><div class="container footer-wrap"><span>{{ data.ui.footer }}</span><span>{{ data.ui.source }}: {{ active_format | upper }}</span></div></footer>
   {% include "chat-widget.html" %}
+  {% include "return-to-top.html" %}
 </body>
 </html>

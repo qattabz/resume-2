@@ -1,0 +1,32 @@
+$kind: http-example
+name: Daily AI quota exhausted
+request:
+  url: "{{baseUrl}}/api/chat"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "language": "pt",
+        "question": "Qual foi a primeira empresa?",
+        "turnstileToken": "one-time-turnstile-token"
+      }
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Retry-After
+      value: "3600"
+  body:
+    type: json
+    content: |-
+      {
+        "error": "ai_daily_quota_exceeded",
+        "message": "The chatbot's daily AI budget is used up. Please try again after 00:00 UTC. Questions supported by local search remain available."
+      }
+order: 8000

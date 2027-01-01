@@ -23,7 +23,12 @@
       <a class="brand" href="/" aria-label="Welcome">
         <span class="brand-mark">TS</span><span>{{ data.name }}</span>
       </a>
-      <span class="welcome-nav-note">Professional portfolio</span>
+      {% include "site-navigation.html" %}
+      <nav class="languages" aria-label="Language selection">
+        <a href="{{ routes.en }}" lang="en">EN</a>
+        <a href="{{ routes.de }}" lang="de">DE</a>
+        <a href="{{ routes.ar }}" lang="ar">AR</a>
+      </nav>
     </div>
   </header>
   <main id="main" class="welcome-hub">
@@ -157,5 +162,6 @@
   {% else %}
   <script src="/static/quote-rotator.js" defer></script>
   {% endif %}
+  {% include "return-to-top.html" %}
 </body>
 </html>

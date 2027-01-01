@@ -1,0 +1,138 @@
+Task: Implement Configurable AI Usage Limits and Cybersecurity Protections in Cloudflare Workers AI
+1. Objective
+I want to control and restrict the usage of Cloudflare Workers AI to prevent excessive consumption of AI resources, unexpected costs, and potential abuse.
+
+The current Workers AI Text Generation allocation is 10,000 Neurons. I want to introduce a configurable daily usage limit of 1,000 Neurons per day for the Chatbot.
+
+Additionally, implement robust cybersecurity measures to protect the AI service against unauthorized access, automated abuse, malicious requests, and resource exhaustion.
+
+2. AI Usage Limits and Resource Management
+Implement a configurable AI consumption management system with the following requirements:
+
+Set the default daily Chatbot usage limit to 1,000 Neurons.
+Treat the existing 10,000 Neurons as the available allocation, not as the desired daily Chatbot limit.
+Make the daily usage limit configurable through Cloudflare environment variables, Worker configuration, or an appropriate administrative configuration mechanism.
+Track actual Neuron consumption for every AI inference request.
+Maintain cumulative daily usage statistics.
+Automatically reject new AI generation requests when the configured daily limit is reached.
+Reset the daily usage counter automatically at midnight using a clearly defined timezone (preferably UTC).
+Ensure concurrent requests cannot bypass the usage limit through race conditions.
+Provide configurable thresholds and warnings when consumption reaches 50%, 75%, 90%, and 100% of the daily allocation.
+Return a user-friendly response when the daily quota is exhausted.
+Avoid unnecessary AI requests when the quota has already been reached.
+3. Cybersecurity and Abuse Prevention
+Implement a comprehensive security layer to prevent unauthorized or excessive Workers AI usage.
+
+A. Request Protection
+Restrict AI endpoints to authorized application requests.
+Implement secure authentication and authorization.
+Validate and sanitize all incoming user input.
+Enforce maximum prompt length and request payload size.
+Limit the maximum number of AI requests per user and IP address.
+Implement configurable rate limiting.
+Protect against automated bots and scripted abuse.
+Prevent direct unauthorized access to Worker AI endpoints.
+B. Abuse and Attack Prevention
+Implement protection against:
+
+Denial-of-Service (DoS) and resource exhaustion attacks.
+Distributed Denial-of-Service (DDoS) attempts.
+Automated bot traffic.
+API endpoint abuse.
+Prompt injection and malicious prompt manipulation.
+Excessively large or repeated AI requests.
+Authentication bypass and unauthorized access.
+Usage quota manipulation and concurrent request abuse.
+Use Cloudflare security capabilities where appropriate, including WAF, Rate Limiting Rules, Turnstile, and Workers security controls.
+
+C. Usage Monitoring and Detection
+Log AI usage by user/session and request.
+Track request frequency and Neuron consumption.
+Detect unusual usage patterns.
+Identify repeated failed or suspicious requests.
+Temporarily block or throttle abusive clients.
+Provide configurable security thresholds.
+Avoid logging sensitive user prompts, authentication tokens, or personal information unnecessarily.
+4. Configuration Requirements
+All relevant limits should be configurable without requiring application code changes.
+
+Example configuration:
+
+
+env
+AI_DAILY_NEURON_LIMIT=1000
+AI_RATE_LIMIT_PER_MINUTE=10
+AI_MAX_PROMPT_LENGTH=4000
+AI_MAX_REQUEST_SIZE=16384
+AI_DAILY_WARNING_THRESHOLD=75
+AI_ENABLE_RATE_LIMITING=true
+AI_ENABLE_ABUSE_DETECTION=true
+AI_QUOTA_TIMEZONE=UTC
+The values above are suggested defaults and should be adjustable according to the deployment environment.
+
+Support separate usage limits for individual users, sessions, and the overall Chatbot where appropriate.
+
+5. Usage Dashboard and Observability
+Where feasible, provide visibility into:
+
+Total daily Neurons consumed.
+Remaining daily Neurons.
+Total AI requests.
+Average Neuron consumption per request.
+Usage by user or session.
+Rate-limit violations.
+Blocked and suspicious requests.
+Daily and monthly usage trends.
+6. Technical Implementation Requirements
+Before implementing changes:
+
+Review the existing project architecture and Cloudflare Workers AI integration.
+Identify how Neuron consumption is currently calculated or exposed.
+Identify the existing authentication, API endpoints, and request flow.
+Review the existing Cloudflare configuration and available storage mechanisms.
+Identify potential security vulnerabilities in the current implementation.
+Implementation guidelines:
+
+Follow the existing project architecture and coding conventions.
+Use Cloudflare Durable Objects, D1, or another appropriate persistent coordination mechanism for reliable quota enforcement.
+Ensure atomic quota updates to prevent concurrent requests from exceeding the configured limit.
+Do not rely exclusively on in-memory counters or client-side validation.
+Fail safely if quota tracking or security enforcement becomes unavailable.
+Avoid breaking existing chatbot functionality.
+Keep the implementation modular, maintainable, and scalable.
+7. Expected Deliverables
+Implement and document:
+
+Configurable daily Neuron consumption limits.
+Reliable daily quota tracking and automatic reset.
+Per-user and global usage restrictions.
+API rate limiting and abuse prevention.
+Secure authentication and request validation.
+Monitoring, logging, and suspicious activity detection.
+User-friendly quota-exceeded responses.
+Updated Cloudflare configuration and deployment instructions.
+Tests covering quota enforcement, concurrent requests, and security scenarios.
+8. Acceptance Criteria
+The implementation should satisfy these conditions:
+
+The Chatbot cannot consume more than the configured 1,000 Neurons per UTC day under normal enforced operation.
+Changing the daily limit does not require modifying application source code.
+Multiple concurrent requests cannot bypass quota enforcement.
+Unauthorized clients cannot directly consume Workers AI resources.
+Excessive requests are throttled or rejected.
+Suspicious usage can be detected and mitigated.
+Existing chatbot functionality remains operational within the configured limits.
+Usage statistics and remaining quota are observable.
+The system fails securely when its quota enforcement mechanism is unavailable.
+Important: Prioritize security, reliable resource accounting, and cost control. Do not implement superficial client-side restrictions. All critical usage and security controls must be enforced server-side.
+
+Important technical considerations
+There are three particularly important implementation details:
+
+Neuron accounting: Verify how the selected Cloudflare AI model exposes actual Neuron consumption. Do not assume every request consumes the same amount.
+
+Atomic enforcement: Use a Durable Object or another suitable atomic coordination mechanism. A simple KV counter may not provide sufficient consistency for strict quota enforcement.
+
+Quota reservation: Consider reserving an estimated amount before inference and reconciling it against actual consumption afterward. This helps prevent simultaneous requests from collectively exceeding the budget.
+
+My recommendation: Implement a two-level quota system: a global Chatbot limit of 1,000 Neurons/day and configurable per-user limits. This protects your overall allocation while preventing a single user from consuming the entire daily budget.

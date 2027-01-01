@@ -1,0 +1,22 @@
+version: 1
+id: b2b7b314-9550-4140-8689-cd696a7af841
+name: Cloudflare Turnstile Siteverify
+slug: cloudflare-turnstile-siteverify
+protocol: http
+port: 4610
+origin:
+  - challenges.cloudflare.com
+interceptRequests: true
+scenarios:
+  - name: default
+    path: ./default.js
+    default: true
+generatedFrom:
+  type: spec
+  mode: static
+  path: ../../specs/turnstile-siteverify.yaml
+  specHash: sha256:3547d279e7dab3d1bf9d1cb4f4ebf9b1347bc23138e55ee87d70d202b8e6ec03
+  handlerHash: sha256:5b3ff7d242c02d39c27aa17c06f022887955d8b55a55d57e1d89497103b1144d
+  generator:
+    engine: cli-offline
+    version: 1.102.0

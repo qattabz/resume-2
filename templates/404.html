@@ -1,5 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found</title><link rel="stylesheet" href="/static/site.css"></head>
-<body><main class="container error-page"><p class="eyebrow">404</p><h1>Page not found</h1><p>The requested professional profile page does not exist.</p><a class="button" href="/">Return to profile</a></main></body>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><div class="container nav-wrap">
+    <a class="brand" href="/"><span class="brand-mark">TS</span><span>Tajammul Shah</span></a>
+    {% include "site-navigation.html" %}
+  </div></header>
+  <main id="main" class="container error-page"><p class="eyebrow">404</p><h1>Page not found</h1><p>The requested professional profile page does not exist.</p><a class="button" href="/">Home</a></main>
+  {% include "return-to-top.html" %}
+</body>
 </html>

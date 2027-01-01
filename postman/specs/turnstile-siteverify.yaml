@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: Cloudflare Turnstile Siteverify
+  version: 1.0.0
+  description: |
+    Server-side validation of Turnstile tokens. This contract records the
+    request shape used by the chatbot and the documented Siteverify response
+    fields. It is not a substitute for checking Cloudflare's live contract.
+servers:
+  - url: https://challenges.cloudflare.com/turnstile/v0
+paths:
+  /siteverify:
+    post:
+      operationId: validateTurnstileToken
+      summary: Validate a one-time Turnstile token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SiteverifyRequest"
+            example:
+              secret: server-side-secret
+              response: turnstile-token
+              remoteip: 192.0.2.1
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/SiteverifyRequest"
+      responses:
+        "200":
+          description: Validation result; invalid or expired tokens are reported in the JSON body.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteverifyResponse"
+              examples:
+                success:
+                  value:
+                    success: true
+                    challenge_ts: "2026-01-01T00:00:00.000Z"
+                    hostname: resume.test
+                    action: chat
+                    cdata: null
+                rejected:
+                  value:
+                    success: false
+                    "error-codes":
+                      - timeout-or-duplicate
+components:
+  schemas:
+    SiteverifyRequest:
+      type: object
+      required: [secret, response]
+      properties:
+        secret:
+          type: string
+          minLength: 1
+        response:
+          type: string
+          minLength: 1
+          maxLength: 2048
+        remoteip:
+          type: string
+        idempotency_key:
+          type: string
+          format: uuid
+    SiteverifyResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+        challenge_ts:
+          type: string
+          format: date-time
+        hostname:
+          type: string
+        action:
+          type: string
+        cdata:
+          type: [string, "null"]
+        "error-codes":
+          type: array
+          items:
+            type: string

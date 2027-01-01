@@ -2,10 +2,13 @@ $kind: http-request
 description: |
   Accepts one question plus optional recent conversation turns for resolving
   short follow-ups. History may clarify references but is not evidence for
-  candidate facts. Requests are same-origin only. The deployment applies a
-  4 KiB body limit, a 1,000-character question limit, and an isolate-local
-  fallback rate limit of five requests per IP per minute when no platform
-  rate-limit binding is configured.
+  candidate facts. Requests are same-origin only. The deployment caps bodies
+  at 16 KiB and questions at 4,000 characters, and requires a Cloudflare
+  rate-limit binding configured for five requests per IP per minute; missing
+  or failing enforcement fails closed. Requests that need Workers AI require
+  a valid one-time Turnstile token. The AI path reserves against global and
+  per-IP daily Neuron budgets in a Durable Object, resets at 00:00 UTC, and
+  reconciles provider usage metadata when available.
 url: "{{baseUrl}}/api/chat"
 method: POST
 headers:

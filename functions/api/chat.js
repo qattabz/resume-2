@@ -9,11 +9,15 @@ import {
 } from "./offline-languages.js";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const MAX_BODY_BYTES = 4096;
-const MAX_QUESTION_LENGTH = 1000;
+const DEFAULT_MAX_BODY_BYTES = 4096;
+const MAX_CONFIGURED_BODY_BYTES = 16384;
+const DEFAULT_MAX_QUESTION_LENGTH = 1000;
+const MAX_CONFIGURED_QUESTION_LENGTH = 4000;
+const TURNSTILE_SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const CACHE_TTL_MS = 5 * 60 * 1000;
+const NEURON_RESERVATION_OVERHEAD_TOKENS = 128;
+const MICRO_NEURONS_PER_NEURON = 1_000_000;
 const responseCache = new Map();
-const localRate = new Map();
 const LANGUAGE_NAMES = {
   en: "English",
   de: "German",
@@ -103,11 +107,290 @@ function parseJsonResponse(value) {
   }
 }
 
-async function prepareMultilingualQuestion(env, question) {
-  if (env.CHAT_AI_ENABLED !== "true" || !env.AI?.run) {
-    throw new Error("language_detection_unavailable");
+class ChatBudgetError extends Error {
+  constructor(code, status = 503, details = null) {
+    super(code);
+    this.code = code;
+    this.status = status;
+    this.details = details;
   }
-  const generated = await env.AI.run(MODEL, {
+}
+
+function integerSetting(env, name, fallback, maximum) {
+  const value = env[name];
+  if (value === undefined || value === null || value === "") return fallback;
+  if (typeof value !== "string" || !/^\d+$/u.test(value)) return null;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 && parsed <= maximum ? parsed : null;
+}
+
+function neuronRates(env) {
+  const input = integerSetting(env, "AI_INPUT_NEURONS_PER_MILLION", 9091, 1_000_000_000);
+  const output = integerSetting(env, "AI_OUTPUT_NEURONS_PER_MILLION", 27273, 1_000_000_000);
+  const marginPercent = integerSetting(env, "AI_NEURON_RESERVATION_MARGIN_PERCENT", 125, 500);
+  if (!input || !output || !marginPercent) throw new ChatBudgetError("ai_quota_configuration_invalid");
+  return { input, output, marginPercent };
+}
+
+function inputByteLength(input) {
+  const encoder = new TextEncoder();
+  if (typeof input.prompt === "string") return encoder.encode(input.prompt).byteLength;
+  if (!Array.isArray(input.messages)) throw new ChatBudgetError("ai_quota_configuration_invalid");
+  return input.messages.reduce((total, message) => {
+    if (typeof message?.content !== "string" || typeof message?.role !== "string") {
+      throw new ChatBudgetError("ai_quota_configuration_invalid");
+    }
+    return total + encoder.encode(message.role).byteLength + encoder.encode(message.content).byteLength;
+  }, 0);
+}
+
+function estimateMicroNeurons(env, input) {
+  const maxTokens = input.max_tokens;
+  if (!Number.isSafeInteger(maxTokens) || maxTokens < 1) {
+    throw new ChatBudgetError("ai_quota_configuration_invalid");
+  }
+  const { input: inputRate, output: outputRate, marginPercent } = neuronRates(env);
+  const inputTokenUpperBound = inputByteLength(input) + NEURON_RESERVATION_OVERHEAD_TOKENS;
+  const unadjusted = inputTokenUpperBound * inputRate + maxTokens * outputRate;
+  const estimate = Math.ceil(unadjusted * marginPercent / 100);
+  if (!Number.isSafeInteger(estimate) || estimate <= 0) {
+    throw new ChatBudgetError("ai_quota_configuration_invalid");
+  }
+  return estimate;
+}
+
+function reportedMicroNeurons(env, result) {
+  const usage = result?.usage || result?.metadata?.usage;
+  if (!usage || typeof usage !== "object") return null;
+  const neurons = usage.neurons;
+  if (typeof neurons === "number" && Number.isFinite(neurons) && neurons >= 0) {
+    const micro = Math.ceil(neurons * MICRO_NEURONS_PER_NEURON);
+    return Number.isSafeInteger(micro) ? micro : null;
+  }
+  const promptTokens = usage.prompt_tokens ?? usage.promptTokens;
+  const completionTokens = usage.completion_tokens ?? usage.completionTokens;
+  if (
+    !Number.isSafeInteger(promptTokens) || promptTokens < 0 ||
+    !Number.isSafeInteger(completionTokens) || completionTokens < 0
+  ) return null;
+  const { input, output } = neuronRates(env);
+  const micro = promptTokens * input + completionTokens * output;
+  return Number.isSafeInteger(micro) ? micro : null;
+}
+
+function logQuotaWarnings(events, usage) {
+  for (const threshold of events || []) {
+    const usedAndReserved = usage?.projectedNeurons ??
+      (usage?.usedNeurons || 0) + (usage?.reservedNeurons || 0);
+    console.warn("chat_ai_quota_threshold", JSON.stringify({
+      day: usage?.day,
+      thresholdPercent: threshold,
+      limitNeurons: usage?.limitNeurons,
+      usedAndReservedNeurons: usedAndReserved
+    }));
+  }
+}
+
+async function quotaRequest(env, body) {
+  if (!env.AI_QUOTA?.idFromName || !env.AI_QUOTA?.get) {
+    throw new ChatBudgetError("ai_quota_unavailable");
+  }
+  try {
+    const quota = env.AI_QUOTA.get(env.AI_QUOTA.idFromName("chatbot-global-daily"));
+    const response = await quota.fetch(new Request("https://ai-quota.internal/", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body)
+    }));
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      throw new ChatBudgetError("ai_quota_unavailable");
+    }
+    if (
+      response.status === 429 &&
+      ["daily_quota_exceeded", "client_quota_exceeded"].includes(result.error)
+    ) {
+      logQuotaWarnings(result.warnings, result.usage);
+      throw new ChatBudgetError("ai_daily_quota_exceeded", 429, result.usage);
+    }
+    if (!response.ok) throw new ChatBudgetError("ai_quota_unavailable");
+    logQuotaWarnings(result.warnings, result.usage);
+    return result;
+  } catch (error) {
+    if (error instanceof ChatBudgetError) throw error;
+    throw new ChatBudgetError("ai_quota_unavailable");
+  }
+}
+
+async function dailyClientKey(request) {
+  const ip = request.headers.get("CF-Connecting-IP");
+  if (typeof ip !== "string" || ip.length < 3 || ip.length > 64) {
+    throw new ChatBudgetError("ai_quota_unavailable");
+  }
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const digest = await crypto.subtle.digest(
+      "SHA-256",
+      new TextEncoder().encode(`${day}|${ip}`)
+    );
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  } catch {
+    throw new ChatBudgetError("ai_quota_unavailable");
+  }
+}
+
+function validTurnstileConfiguration(env) {
+  return typeof env.AI_TURNSTILE_SITE_KEY === "string" &&
+    /^[a-zA-Z0-9_-]{20,128}$/u.test(env.AI_TURNSTILE_SITE_KEY) &&
+    typeof env.AI_TURNSTILE_SECRET === "string" &&
+    env.AI_TURNSTILE_SECRET.length >= 20 &&
+    env.AI_TURNSTILE_SECRET.length <= 512;
+}
+
+function turnstileEndpoint(env) {
+  const configured = env.AI_TURNSTILE_VERIFY_URL;
+  if (!configured || configured === TURNSTILE_SITEVERIFY_URL) return TURNSTILE_SITEVERIFY_URL;
+  let url;
+  try {
+    url = new URL(configured);
+  } catch {
+    throw new ChatBudgetError("ai_verification_unavailable");
+  }
+  if (
+    env.NODE_ENV !== "test" ||
+    url.protocol !== "http:" ||
+    url.hostname !== "127.0.0.1" ||
+    url.username || url.password || url.search || url.hash
+  ) {
+    throw new ChatBudgetError("ai_verification_unavailable");
+  }
+  return url.href;
+}
+
+async function verifyTurnstile(request, env, securityContext) {
+  if (securityContext.turnstileVerified) return;
+  if (!validTurnstileConfiguration(env)) {
+    console.error("chat_turnstile_not_configured");
+    throw new ChatBudgetError("ai_verification_unavailable");
+  }
+  const token = securityContext.turnstileToken;
+  if (typeof token !== "string" || token.length < 1 || token.length > 2048) {
+    console.warn("chat_turnstile_rejected", JSON.stringify({
+      client: securityContext.clientKey?.slice(0, 16),
+      reason: "missing_or_invalid_token"
+    }));
+    throw new ChatBudgetError("ai_verification_required", 403);
+  }
+  const requestUrl = new URL(request.url);
+  if (request.headers.get("Origin") !== requestUrl.origin) {
+    console.warn("chat_turnstile_rejected", JSON.stringify({
+      client: securityContext.clientKey?.slice(0, 16),
+      reason: "origin_mismatch"
+    }));
+    throw new ChatBudgetError("ai_verification_failed", 403);
+  }
+
+  const payload = {
+    secret: env.AI_TURNSTILE_SECRET,
+    response: token,
+    remoteip: request.headers.get("CF-Connecting-IP") || undefined
+  };
+  let result;
+  try {
+    const response = await fetch(turnstileEndpoint(env), {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(Object.entries(payload).filter(([, value]) => value !== undefined)),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!response.ok) throw new Error("siteverify_http_error");
+    result = await response.json();
+  } catch {
+    console.warn("chat_turnstile_unavailable", JSON.stringify({
+      client: securityContext.clientKey?.slice(0, 16)
+    }));
+    throw new ChatBudgetError("ai_verification_unavailable");
+  }
+  if (
+    result?.success !== true ||
+    result.hostname !== requestUrl.hostname ||
+    result.action !== "chat"
+  ) {
+    console.warn("chat_turnstile_rejected", JSON.stringify({
+      client: securityContext.clientKey?.slice(0, 16),
+      reason: result?.success === true ? "hostname_or_action_mismatch" : "provider_rejected"
+    }));
+    throw new ChatBudgetError("ai_verification_failed", 403);
+  }
+  securityContext.turnstileVerified = true;
+}
+
+async function runBudgetedAI(request, env, input, securityContext) {
+  if (env.CHAT_AI_ENABLED !== "true" || !env.AI?.run) {
+    throw new Error("ai_unavailable");
+  }
+  if (!validTurnstileConfiguration(env)) {
+    throw new ChatBudgetError("ai_verification_unavailable");
+  }
+  const clientKey = await dailyClientKey(request);
+  securityContext.clientKey = clientKey;
+  if (
+    typeof securityContext.turnstileToken !== "string" ||
+    securityContext.turnstileToken.length < 1 ||
+    securityContext.turnstileToken.length > 2048
+  ) {
+    console.warn("chat_turnstile_rejected", JSON.stringify({
+      client: securityContext.clientKey.slice(0, 16),
+      reason: "missing_or_invalid_token"
+    }));
+    throw new ChatBudgetError("ai_verification_required", 403);
+  }
+  const limit = integerSetting(env, "AI_DAILY_NEURON_LIMIT", 1000, 1_000_000_000);
+  if (!limit) throw new ChatBudgetError("ai_quota_configuration_invalid");
+
+  const reservationAmount = estimateMicroNeurons(env, input);
+  const reservationId = crypto.randomUUID();
+  await quotaRequest(env, {
+    action: "reserve",
+    reservationId,
+    clientKey,
+    estimateMicroNeurons: reservationAmount
+  });
+  try {
+    await verifyTurnstile(request, env, securityContext);
+  } catch (error) {
+    try {
+      await quotaRequest(env, { action: "release", reservationId });
+    } catch {
+      throw new ChatBudgetError("ai_quota_unavailable");
+    }
+    throw error;
+  }
+
+  let generated;
+  try {
+    generated = await env.AI.run(MODEL, input);
+  } catch {
+    await quotaRequest(env, { action: "settle", reservationId, actualMicroNeurons: null });
+    throw new ChatBudgetError("ai_inference_unavailable");
+  }
+
+  const actualMicroNeurons = reportedMicroNeurons(env, generated);
+  const settlement = await quotaRequest(env, {
+    action: "settle",
+    reservationId,
+    actualMicroNeurons
+  });
+  if (settlement.overLimit) {
+    console.error("chat_ai_quota_estimate_exceeded");
+  }
+  return generated;
+}
+
+async function prepareMultilingualQuestion(request, env, question, securityContext) {
+  const generated = await runBudgetedAI(request, env, {
     messages: [
       {
         role: "system",
@@ -117,10 +400,10 @@ async function prepareMultilingualQuestion(env, question) {
     ],
     max_tokens: 256,
     temperature: 0
-  });
+  }, securityContext);
   const parsed = parseJsonResponse(generated?.response);
   const languageCode = typeof parsed?.languageCode === "string" ? parsed.languageCode.toLowerCase() : "";
-  const englishQuestion = cleanText(parsed?.englishQuestion, MAX_QUESTION_LENGTH);
+  const englishQuestion = cleanText(parsed?.englishQuestion, MAX_CONFIGURED_QUESTION_LENGTH);
   if (!validLanguageCode(languageCode) || !englishQuestion) throw new Error("language_detection_invalid");
   return { languageCode, englishQuestion };
 }
@@ -137,8 +420,8 @@ function validTranslatedAnswer(value, sourceAnswer) {
   return sourceNumbers.every((number) => translatedNumbers.includes(number));
 }
 
-async function translateGroundedAnswer(env, answer, language) {
-  const generated = await env.AI.run(MODEL, {
+async function translateGroundedAnswer(request, env, answer, language, securityContext) {
+  const generated = await runBudgetedAI(request, env, {
     messages: [
       {
         role: "system",
@@ -148,7 +431,7 @@ async function translateGroundedAnswer(env, answer, language) {
     ],
     max_tokens: 320,
     temperature: 0
-  });
+  }, securityContext);
   if (!validTranslatedAnswer(generated?.response, answer)) throw new Error("answer_translation_invalid");
   return generated.response.trim();
 }
@@ -168,6 +451,64 @@ function json(data, status = 200, headers = {}) {
 
 function cleanText(value, max = 900) {
   return typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, max).trim() : "";
+}
+
+async function readLimitedBody(request, maximumBytes) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maximumBytes) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return "";
+  }
+}
+
+function quotaErrorResponse(error) {
+  if (!(error instanceof ChatBudgetError)) return null;
+  const response = {
+    error: error.code,
+    message: error.code === "ai_daily_quota_exceeded"
+      ? "The chatbot's daily AI budget is used up. Please try again after 00:00 UTC. Questions supported by local search remain available."
+      : "AI assistance is temporarily unavailable. Questions supported by local search remain available."
+  };
+  const headers = {};
+  if (error.code === "ai_daily_quota_exceeded") {
+    const resetAt = Date.parse(error.details?.resetsAt || "");
+    headers["retry-after"] = String(Number.isFinite(resetAt)
+      ? Math.max(1, Math.ceil((resetAt - Date.now()) / 1000))
+      : 3600);
+  }
+  return json(response, error.status, headers);
+}
+
+function constantTimeEqual(left, right) {
+  const a = new TextEncoder().encode(left);
+  const b = new TextEncoder().encode(right);
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let index = 0; index < length; index += 1) {
+    difference |= (a[index % Math.max(a.length, 1)] || 0) ^
+      (b[index % Math.max(b.length, 1)] || 0);
+  }
+  return difference === 0;
 }
 
 
@@ -258,22 +599,12 @@ function isCacheableResult(value) {
 
 async function allowed(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (env.CHAT_RATE_LIMIT) {
-    try {
-      return (await env.CHAT_RATE_LIMIT.limit({ key: ip })).success;
-    } catch {
-      // No binding is configured here; retain the isolate-local guard.
-    }
+  if (!env.CHAT_RATE_LIMIT?.limit) return { allowed: false, unavailable: true };
+  try {
+    return { allowed: (await env.CHAT_RATE_LIMIT.limit({ key: ip })).success };
+  } catch {
+    return { allowed: false, unavailable: true };
   }
-  const now = Date.now();
-  const entry = localRate.get(ip);
-  if (!entry || now - entry.start > 60_000) {
-    if (localRate.size >= 2000) localRate.delete(localRate.keys().next().value);
-    localRate.set(ip, { start: now, count: 1 });
-    return true;
-  }
-  entry.count += 1;
-  return entry.count <= 5;
 }
 
 function safeLinks(language) {
@@ -297,13 +628,22 @@ export async function onRequestPost({ request, env }) {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     return json({ error: "json_required" }, 415);
   }
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > MAX_BODY_BYTES) return json({ error: "request_too_large" }, 413);
+  const maximumBodyBytes = integerSetting(env, "AI_MAX_REQUEST_SIZE", DEFAULT_MAX_BODY_BYTES, MAX_CONFIGURED_BODY_BYTES);
+  const maximumQuestionLength = integerSetting(env, "AI_MAX_PROMPT_LENGTH", DEFAULT_MAX_QUESTION_LENGTH, MAX_CONFIGURED_QUESTION_LENGTH);
+  if (!maximumBodyBytes || !maximumQuestionLength) {
+    return json({ error: "chat_configuration_invalid" }, 503);
+  }
+  const declaredLengthHeader = request.headers.get("content-length");
+  const declaredLength = declaredLengthHeader === null ? 0 : Number(declaredLengthHeader);
+  if (!Number.isSafeInteger(declaredLength) || declaredLength < 0) {
+    return json({ error: "invalid_content_length" }, 400);
+  }
+  if (declaredLength > maximumBodyBytes) return json({ error: "request_too_large" }, 413);
 
   let body;
   try {
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return json({ error: "request_too_large" }, 413);
+    const raw = await readLimitedBody(request, maximumBodyBytes);
+    if (raw === null) return json({ error: "request_too_large" }, 413);
     body = JSON.parse(raw);
   } catch {
     return json({ error: "invalid_json" }, 400);
@@ -318,7 +658,11 @@ export async function onRequestPost({ request, env }) {
     ? "auto"
     : baseLanguage(rawRequestedLanguage) || rawRequestedLanguage;
 
-  const question = cleanText(body?.question, MAX_QUESTION_LENGTH);
+  const question = cleanText(body?.question, maximumQuestionLength);
+  const securityContext = {
+    turnstileToken: body?.turnstileToken,
+    turnstileVerified: false
+  };
   //if (!Object.hasOwn(LANGUAGE_NAMES, language) || !question) return json({ error: "invalid_input" }, 400);
 
   const history = cleanHistory(body?.history);
@@ -331,8 +675,16 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "invalid_input" }, 400);
   }
 
-  if (body.question.length > MAX_QUESTION_LENGTH) return json({ error: "question_too_long" }, 413);
-  if (!(await allowed(request, env))) return json({ error: "rate_limited" }, 429, { "retry-after": "60" });
+  if (body.question.length > maximumQuestionLength) return json({ error: "question_too_long" }, 413);
+  const rate = await allowed(request, env);
+  if (!rate.allowed) {
+    if (rate.unavailable) {
+      console.error("chat_rate_limit_unavailable");
+      return json({ error: "rate_limit_unavailable" }, 503);
+    }
+    console.warn("chat_rate_limited");
+    return json({ error: "rate_limited" }, 429, { "retry-after": "60" });
+  }
 
   if (INJECTION.some((pattern) => pattern.test(question))) {
     const language = requestedLanguage === "auto" || !LANGUAGE_NAMES[requestedLanguage]
@@ -376,18 +728,20 @@ export async function onRequestPost({ request, env }) {
   } else if (requestedLanguage === "auto" || requiresTranslation) {
     let prepared;
     try {
-      prepared = await prepareMultilingualQuestion(env, question);
+      prepared = await prepareMultilingualQuestion(request, env, question, securityContext);
     } catch (error) {
+      const budgetResponse = quotaErrorResponse(error);
+      if (budgetResponse) return budgetResponse;
       if (requestedLanguage === "auto") {
         const fallbackLanguage = locallyDetectedLanguage;
         if (fallbackLanguage) {
           language = fallbackLanguage;
         } else {
-          console.error("chat_language_detection_failed", error);
+          console.error("chat_language_detection_failed");
           return json({ error: "language_detection_unavailable" }, 503);
         }
       } else {
-        console.error("chat_language_detection_failed", error);
+        console.error("chat_language_detection_failed");
         return json({ error: "language_detection_unavailable" }, 503);
       }
     }
@@ -451,11 +805,13 @@ export async function onRequestPost({ request, env }) {
     );
   } else if (!Object.hasOwn(LANGUAGE_NAMES, language)) {
     try {
-      result.answer = await translateGroundedAnswer(env, result.answer, language);
+      result.answer = await translateGroundedAnswer(request, env, result.answer, language, securityContext);
       result.language = language;
       result.mode = "workers-ai-translation";
     } catch (error) {
-      console.error("chat_answer_translation_failed", error);
+      const budgetResponse = quotaErrorResponse(error);
+      if (budgetResponse) return budgetResponse;
+      console.error("chat_answer_translation_failed");
       return json({ error: "answer_translation_unavailable" }, 503);
     }
   } else {
@@ -465,4 +821,29 @@ export async function onRequestPost({ request, env }) {
   delete result.context;
   putCache(key, result);
   return json(result);
+}
+
+export async function onRequestUsage({ request, env }) {
+  const expected = env.AI_USAGE_ADMIN_TOKEN;
+  if (typeof expected !== "string" || expected.length < 32) {
+    return json({ error: "not_found" }, 404);
+  }
+  const authorization = request.headers.get("authorization") || "";
+  const match = /^Bearer ([\x20-\x7e]{32,512})$/u.exec(authorization);
+  if (!match || !constantTimeEqual(match[1], expected)) {
+    return json({ error: "unauthorized" }, 401, { "www-authenticate": "Bearer" });
+  }
+  try {
+    return json(await quotaRequest(env, { action: "stats" }));
+  } catch {
+    return json({ error: "ai_quota_unavailable" }, 503);
+  }
+}
+
+export async function onRequestConfig({ env }) {
+  const turnstileEnabled = validTurnstileConfiguration(env);
+  return json({
+    turnstileEnabled,
+    turnstileSiteKey: turnstileEnabled ? env.AI_TURNSTILE_SITE_KEY : null
+  });
 }

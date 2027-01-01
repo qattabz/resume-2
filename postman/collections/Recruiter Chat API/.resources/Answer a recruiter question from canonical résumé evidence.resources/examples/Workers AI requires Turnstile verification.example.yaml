@@ -1,0 +1,29 @@
+$kind: http-example
+name: Workers AI requires Turnstile verification
+request:
+  url: "{{baseUrl}}/api/chat"
+  method: POST
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "language": "pt",
+        "question": "Qual foi a primeira empresa?"
+      }
+response:
+  statusCode: 403
+  statusText: Forbidden
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "ai_verification_required",
+        "message": "AI assistance is temporarily unavailable. Questions supported by local search remain available."
+      }
+order: 7000
