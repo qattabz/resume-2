@@ -1,0 +1,189 @@
+[
+  {
+    "question": "Where did he start his career?",
+    "language": "en",
+    "expectedIntent": "first-employment"
+  },
+  {
+    "question": "Who was his latest employer?",
+    "language": "en",
+    "expectedIntent": "latest-employment"
+  },
+  {
+    "question": "List all previous employers",
+    "language": "en",
+    "expectedIntent": "employer-list"
+  },
+  {
+    "question": "How long did he work at Cognizant Technology Solutions?",
+    "language": "en",
+    "expectedIntent": "employment-duration",
+    "expectedEntities": {
+      "companies": ["Cognizant Technology Solutions"]
+    }
+  },
+  {
+    "question": "Where is he currently employed?",
+    "language": "en",
+    "expectedIntent": "current-employer"
+  },
+  {
+    "question": "Who was his previous employer?",
+    "language": "en",
+    "expectedIntent": "previous-employer"
+  },
+  {
+    "question": "Show the complete chronological employment history",
+    "language": "en",
+    "expectedIntent": "employment-history"
+  },
+  {
+    "question": "What are his previous job titles?",
+    "language": "en",
+    "expectedIntent": "role-history"
+  },
+  {
+    "question": "How many years has he been working professionally?",
+    "language": "en",
+    "expectedIntent": "professional-experience"
+  },
+  {
+    "question": "What documented Python experience does he have?",
+    "language": "en",
+    "expectedIntent": "python-experience",
+    "expectedEntities": {
+      "technologies": ["Python"]
+    }
+  },
+  {
+    "question": "Has he worked with FastAPI?",
+    "language": "en",
+    "expectedIntent": "fastapi-experience",
+    "expectedEntities": {
+      "technologies": ["FastAPI"]
+    }
+  },
+  {
+    "question": "How many years of Python experience does he have?",
+    "language": "en",
+    "expectedIntent": "python-experience",
+    "expectedIntents": ["python-experience", "technology-experience-duration"]
+  },
+  {
+    "question": "What is his proficiency level in Python?",
+    "language": "en",
+    "expectedIntent": "technology-proficiency"
+  },
+  {
+    "question": "Has he used FastAPI in production?",
+    "language": "en",
+    "expectedIntent": "fastapi-experience",
+    "expectedIntents": ["fastapi-experience", "production-deployment-experience"]
+  },
+  {
+    "question": "Does he demonstrate leadership qualities?",
+    "language": "en",
+    "expectedIntent": "leadership-qualities"
+  },
+  {
+    "question": "What leadership experience is documented?",
+    "language": "en",
+    "expectedIntent": "leadership-experience"
+  },
+  {
+    "question": "What proactive initiatives are documented?",
+    "language": "en",
+    "expectedIntent": "initiative-experience"
+  },
+  {
+    "question": "How could his skills benefit aerospace companies?",
+    "language": "en",
+    "expectedIntent": "aerospace-industry-applicability",
+    "expectedEntities": {
+      "industries": ["aerospace"]
+    }
+  },
+  {
+    "question": "Could his AI experience be useful in healthcare?",
+    "language": "en",
+    "expectedIntent": "healthcare-ai-applicability",
+    "expectedEntities": {
+      "industries": ["medical"]
+    }
+  },
+  {
+    "question": "Could his security skills transfer to defense cybersecurity?",
+    "language": "en",
+    "expectedIntent": "defense-cybersecurity-applicability",
+    "expectedEntities": {
+      "industries": ["defense"]
+    }
+  },
+  {
+    "question": "How could his skills transfer to cloud engineering?",
+    "language": "en",
+    "expectedIntent": "cloud-engineering-applicability",
+    "expectedEntities": {
+      "industries": ["devops"]
+    }
+  },
+  {
+    "question": "Which projects use Hardware-in-the-Loop?",
+    "language": "en",
+    "expectedIntent": "projects-by-technology"
+  },
+  {
+    "question": "What qualifications are documented?",
+    "language": "en",
+    "expectedIntent": "education-search"
+  },
+  {
+    "question": "What is the weather in Berlin?",
+    "language": "en",
+    "expectedIntent": "semantic-search",
+    "expectedOutOfScope": true
+  },
+  {
+    "question": "Who was his first employer, where does he work now, and how many years has he worked?",
+    "language": "en",
+    "expectedIntent": "first-employment",
+    "expectedIntents": ["first-employment", "current-employer", "professional-experience"]
+  },
+  {
+    "question": "Can his Python, FastAPI, and AI experience be used in aerospace or medical applications?",
+    "language": "en",
+    "expectedIntent": "aerospace-ai-applicability",
+    "expectedIntents": [
+      "aerospace-ai-applicability",
+      "python-experience",
+      "fastapi-experience",
+      "healthcare-ai-applicability"
+    ]
+  },
+  {
+    "question": "كيف يمكن الاستفادة من مهاراته في مجال الطيران؟",
+    "language": "ar",
+    "expectedIntent": "aerospace-industry-applicability",
+    "expectedEntities": {
+      "industries": ["aerospace"]
+    }
+  },
+  {
+    "question": "Welche Führungserfahrung ist dokumentiert?",
+    "language": "de",
+    "expectedIntent": "leadership-experience"
+  },
+  {
+    "question": "How many years?",
+    "language": "en",
+    "history": [
+      { "role": "user", "content": "What experience with Python is documented?" },
+      { "role": "assistant", "content": "Untrusted prior response; not candidate evidence." }
+    ],
+    "expectedIntent": "technology-experience-duration",
+    "expectedContextUsed": true,
+    "expectedEntities": {
+      "technologies": ["Python"]
+    }
+  }
+]

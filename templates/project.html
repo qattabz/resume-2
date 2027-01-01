@@ -18,7 +18,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="container nav-wrap">
-      <a class="brand" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}"><span class="brand-mark">TS</span><span>{{ data.name }}</span></a>
+      <a class="brand" href="/{{ code }}/"><span class="brand-mark">TS</span><span>{{ data.name }}</span></a>
       <nav class="languages" aria-label="Language selection">
         <a href="/en/projects/{{ project.slug }}/">EN</a>
         <a href="/de/projects/{{ project.slug }}/">DE</a>
@@ -29,7 +29,7 @@
   <main id="main">
     <header class="project-hero">
       <div class="container">
-        <a class="text-link" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}">← {{ data.ui.back }}</a>
+        <a class="text-link" href="/{{ code }}/">← {{ data.ui.back }}</a>
         <p class="eyebrow">{{ data.ui.projectDetail }}</p>
         <h1>{{ project.title }}</h1>
         <p class="project-lead">{{ project.overview }}</p>

@@ -1,0 +1,59 @@
+$kind: http-request
+description: |
+  Accepts one question plus optional recent conversation turns for resolving
+  short follow-ups. History may clarify references but is not evidence for
+  candidate facts. Requests are same-origin only. The deployment applies a
+  4 KiB body limit, a 1,000-character question limit, and an isolate-local
+  fallback rate limit of five requests per IP per minute when no platform
+  rate-limit binding is configured.
+url: "{{baseUrl}}/api/chat"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+      "language": "en",
+      "question": "Who was his first employer?"
+    }
+examples: ./.resources/Answer a recruiter question from canonical résumé evidence.resources/examples
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Returns HTTP 200 JSON", () => {
+        pm.response.to.have.status(200);
+        pm.response.to.have.header("Content-Type");
+        pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json");
+      });
+
+      const body = pm.response.json();
+      pm.test("Preserves the recruiter response contract", () => {
+        for (const field of [
+          "language", "answer", "links", "evidence", "intent", "intents",
+          "intentCategory", "intentCategories", "confidence", "confidenceBand",
+          "intentRegistryVersion", "contextUsed", "entities", "mode", "ambiguous"
+        ]) pm.expect(body).to.have.property(field);
+        pm.expect(body.intents).to.include(body.intent);
+        pm.expect(body.confidence).to.be.within(0, 1);
+        pm.expect(["high", "medium", "low"]).to.include(body.confidenceBand);
+        pm.expect(body.intentRegistryVersion).to.be.a("string");
+        pm.expect(body.contextUsed).to.be.a("boolean");
+      });
+
+      pm.test("Returns typed, evidence-safe entity and link collections", () => {
+        pm.expect(body.links).to.be.an("array");
+        pm.expect(body.evidence).to.be.an("array");
+        for (const field of [
+          "candidates", "companies", "jobTitles", "technologies", "technologyIds",
+          "industries", "dates", "durations", "experienceLevels", "projects",
+          "certifications", "leadershipResponsibilities"
+        ]) pm.expect(body.entities[field]).to.be.an("array");
+        for (const item of body.evidence) {
+          pm.expect(item.sourceReferences).to.be.an("array");
+          pm.expect(item.href).to.match(/^\/(?!\/)/);
+        }
+      });
+order: 1000

@@ -1,0 +1,26 @@
+$kind: http-example
+name: Invalid JSON or invalid/missing input
+request:
+  url: "{{baseUrl}}/api/chat"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "language": "en",
+        "question": "Who was his first employer?"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": "invalid_input"
+      }
+order: 2000

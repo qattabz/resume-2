@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Welcome — {{ data.name }}’s professional portfolio</title>
+  <meta name="description" content="Explore Mr. Shah’s professional expertise in English, German or Arabic, or ask the portfolio assistant a question.">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="alternate" hreflang="en" href="{{ base_url }}/en/">
+  <link rel="alternate" hreflang="de" href="{{ base_url }}/de/">
+  <link rel="alternate" hreflang="ar" href="{{ base_url }}/ar/">
+  <link rel="alternate" hreflang="x-default" href="{{ canonical }}">
+  <meta property="og:title" content="Welcome — {{ data.name }}’s professional portfolio">
+  <meta property="og:description" content="Explore Mr. Shah’s professional expertise in English, German or Arabic, or ask the portfolio assistant a question.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="welcome-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container nav-wrap welcome-nav">
+      <a class="brand" href="/" aria-label="Welcome">
+        <span class="brand-mark">TS</span><span>{{ data.name }}</span>
+      </a>
+      <span class="welcome-nav-note">Professional portfolio</span>
+    </div>
+  </header>
+  <main id="main" class="welcome-hub">
+    <section class="welcome-hero">
+      <div class="container welcome-layout">
+        <div class="welcome-copy">
+          <div class="welcome-intro">
+            <figure class="welcome-visual">
+              <img class="welcome-photo{% if animate_main_photo %} welcome-photo-animated{% endif %}" src="{{ photo_src }}" alt="Portrait of Tajammul Shah">
+              <figcaption>Tajammul Shah · Professional portfolio</figcaption>
+            </figure>
+            <div class="welcome-intro-text">
+              <p class="eyebrow">Tajammul Shah · Professional portfolio</p>
+              <h1>Welcome. Explore<br>Mr. Shah’s<br>expertise.</h1>
+              <h2 class="welcome-tagline">{{ tagline.title }}</h2>
+              <p class="welcome-tagline-description">{{ tagline.description }}</p>
+            </div>
+          </div>
+          <div class="welcome-content">
+            <p class="welcome-lead">Choose a language to explore the professional profile, experience and projects—or ask the portfolio assistant directly.</p>
+            <div class="welcome-choice-heading">
+              <h2>Explore the profile</h2>
+              <p>Choose your preferred language:</p>
+            </div>
+            <nav class="welcome-language-cards" aria-label="Choose a language for Mr. Shah’s professional profile">
+              <a class="welcome-language-card" href="{{ routes.en }}" lang="en">
+                <span class="welcome-language-code">EN</span>
+                <span><strong>English</strong><small>Professional profile</small></span>
+                <span class="welcome-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="welcome-language-card" href="{{ routes.de }}" lang="de">
+                <span class="welcome-language-code">DE</span>
+                <span><strong>Deutsch</strong><small>Berufliches Profil</small></span>
+                <span class="welcome-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="welcome-language-card" href="{{ routes.ar }}" lang="ar">
+                <span class="welcome-language-code">AR</span>
+                <span><strong>العربية</strong><small>الملف المهني</small></span>
+                <span class="welcome-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+            <p class="welcome-direct-chat"><strong>Prefer to ask directly?</strong> The assistant is open and ready. Type a question about Mr. Shah’s documented expertise in the chat panel.</p>
+          </div>
+        </div>
+        {% if left_panel.mode == "animation" %}
+        <section class="ai-tech-flow" aria-labelledby="ai-flow-title">
+          <h2 id="ai-flow-title">Explore the Intelligence Pipeline</h2>
+          <p class="ai-flow-description">FROM RAW DATA TO ARTIFICIAL INTELLIGENCE. FROM INTELLIGENCE TO REAL-WORLD IMPACT.</p>
+          <div class="ai-flow-controls">
+            <p>Select a stage to explore its concepts, technologies and applications.</p>
+            <button id="ai-flow-toggle" type="button" aria-pressed="false">Pause animation</button>
+          </div>
+          <div class="ai-pipeline" id="ai-pipeline">
+            <div class="pipeline-input" aria-label="Raw data inputs: structured data, text, images, audio, video and sensors">
+              <strong>RAW DATA</strong>
+              <div class="pipeline-input-types" aria-hidden="true">
+                <span>CSV · SQL · JSON</span><span>TEXT · DOCS</span><span>IMAGE · VIDEO</span><span>AUDIO · IoT</span>
+              </div>
+              <div class="binary-tape" aria-hidden="true">01001101 10100110 00110101 11001010 01101001 10010110</div>
+            </div>
+            <div class="pipeline-stage-window" tabindex="0" aria-label="AI intelligence pipeline stages; scroll horizontally to explore">
+              <div class="pipeline-track" role="group" aria-label="Explore the AI intelligence pipeline">
+                <span class="pipeline-runner" aria-hidden="true"></span>
+                <button class="pipeline-stage" type="button" data-stage="raw-data" aria-pressed="false">
+                  <span class="stage-number">01</span><span class="stage-art stage-art-data" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="stage-name">Raw Data</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="data-engineering" aria-pressed="false">
+                  <span class="stage-number">02</span><span class="stage-art stage-art-engineering" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="stage-name">Data Engineering</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="machine-learning" aria-pressed="false">
+                  <span class="stage-number">03</span><span class="stage-art stage-art-learning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="stage-name">Machine Learning</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="deep-learning" aria-pressed="false">
+                  <span class="stage-number">04</span>
+                  <span class="stage-art stage-art-neural" aria-hidden="true">
+                    <svg viewBox="0 0 80 54"><g class="neural-links"><path d="M10 12 37 8M10 12 37 27M10 12 37 46M10 27 37 8M10 27 37 27M10 27 37 46M10 42 37 8M10 42 37 27M10 42 37 46M37 8 68 15M37 27 68 15M37 46 68 15M37 8 68 39M37 27 68 39M37 46 68 39"/></g><g class="neurons"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="27" r="4"/><circle cx="10" cy="42" r="4"/><circle cx="37" cy="8" r="4"/><circle cx="37" cy="27" r="4"/><circle cx="37" cy="46" r="4"/><circle cx="68" cy="15" r="4"/><circle cx="68" cy="39" r="4"/></g></svg>
+                  </span>
+                  <span class="stage-name">Deep Learning &amp; Neural Networks</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="generative-ai" aria-pressed="false">
+                  <span class="stage-number">05</span><span class="stage-art stage-art-transformer" aria-hidden="true"><i>T</i><i>A</i><i>G</i></span>
+                  <span class="stage-name">Generative AI &amp; LLMs</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="ai-agents" aria-pressed="false">
+                  <span class="stage-number">06</span><span class="stage-art stage-art-agents" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="stage-name">AI Agents &amp; Agentic AI</span>
+                </button>
+                <button class="pipeline-stage" type="button" data-stage="intelligent-applications" aria-pressed="false">
+                  <span class="stage-number">07</span><span class="stage-art stage-art-apps" aria-hidden="true"><i>+</i><i>↗</i><i>◎</i></span>
+                  <span class="stage-name">Intelligent Applications</span>
+                </button>
+              </div>
+            </div>
+            <div class="application-examples" aria-label="Application domains">
+              <span>Healthcare</span><span>Finance</span><span>Manufacturing</span><span>Transportation</span>
+              <span>Education</span><span>Cybersecurity</span><span>Agriculture</span><span>Research</span>
+            </div>
+          </div>
+          <section class="ai-stage-details" id="ai-stage-details" aria-live="polite" aria-atomic="true">
+            <h3 id="ai-stage-title">Choose a stage to explore</h3>
+            <p id="ai-stage-prompt">Select a pipeline stage to see its explanation, key concepts, technologies and real-world applications.</p>
+            <dl class="ai-stage-info">
+              <div><dt>How it works</dt><dd id="ai-stage-explanation"></dd></div>
+              <div><dt>Key concepts</dt><dd id="ai-stage-concepts"></dd></div>
+              <div><dt>Technologies</dt><dd id="ai-stage-technologies"></dd></div>
+              <div><dt>Applications</dt><dd id="ai-stage-applications"></dd></div>
+            </dl>
+          </section>
+        </section>
+        {% else %}
+        <section class="quote-rotator" aria-labelledby="quote-panel-title">
+          <h2 id="quote-panel-title">Ideas on intelligence and engineering</h2>
+          <blockquote><p id="rotating-quote" aria-live="polite">{{ left_panel.quotes[0] }}</p></blockquote>
+          <p class="quote-counter"><span id="quote-number">1</span> / {{ left_panel.quotes|length }}</p>
+          <button id="quote-rotation-toggle" type="button" data-interval-ms="{{ left_panel.quote_interval_seconds * 1000 }}" aria-pressed="false">Pause quotes</button>
+          <ol id="quote-items" hidden>
+            {% for quote in left_panel.quotes %}<li>{{ quote }}</li>{% endfor %}
+          </ol>
+        </section>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-wrap"><span>{{ data.name }} · Professional portfolio</span><a href="{{ routes.en }}">Continue in English</a></div></footer>
+  {% include "chat-widget.html" %}
+  {% if left_panel.mode == "animation" %}
+  <script src="/static/ai-flow.js" defer></script>
+  {% else %}
+  <script src="/static/quote-rotator.js" defer></script>
+  {% endif %}
+</body>
+</html>

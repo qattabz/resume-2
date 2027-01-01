@@ -52,7 +52,7 @@ test("POST /api/chat delegates to the existing résumé chat handler", async () 
   assert.equal(response.status, 200);
   assert.equal(body.intent, "count-projects");
   assert.equal(body.mode, "search");
-  assert.match(body.answer, /\d+ unique documented projects/u);
+  assert.match(body.answer, /\d+ projects/u);
 });
 
 test("unsupported API paths return JSON 404 without fetching static assets", async () => {

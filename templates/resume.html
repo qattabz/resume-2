@@ -23,7 +23,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="container nav-wrap">
-      <a class="brand" href="{% if code == 'en' %}/{% else %}/{{ code }}/{% endif %}" aria-label="{{ data.name }}">
+      <a class="brand" href="/{{ code }}/" aria-label="{{ data.name }}">
         <span class="brand-mark">TS</span><span>{{ data.name }}</span>
       </a>
       <nav aria-label="Primary">
@@ -63,7 +63,7 @@
           </div>
         </div>
         <figure class="portrait">
-          <img src="/static/avatar-placeholder.svg" alt="{{ data.name }} — profile photo placeholder">
+          <img src="{{ photo_src }}" alt="{% if code == 'de' %}Porträt von Tajammul Shah{% elif code == 'ar' %}صورة شخصية للسيد شاه{% else %}Portrait of Tajammul Shah{% endif %}">
           <figcaption>{{ data.location }}</figcaption>
         </figure>
       </div>

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { bm25, classify, expandTerms, makeDocuments, responseFor } from "../functions/search.js";
+import { bm25, classify, expandTerms, INTENT_REGISTRY, makeDocuments, responseFor } from "../functions/search.js";
 
 const root = new URL("../", import.meta.url);
 const model = JSON.parse(await readFile(new URL("resume-data/canonical.json", root), "utf8"));
@@ -197,12 +197,228 @@ test("employer and position listings come from unique employment records", () =>
   assert.ok(titles.evidence.length > 0);
 });
 
+test("recruiter question families use distinct employment and expertise intents", () => {
+  const cases = [
+    ["What was his first job?", "en", "first-employment"],
+    ["Was war seine erste Stelle?", "de", "first-employment"],
+    ["ما أول وظيفة شغلها؟", "ar", "first-employment"],
+    ["Who was his latest employer?", "en", "latest-employment"],
+    ["Wer war sein letzter Arbeitgeber?", "de", "latest-employment"],
+    ["ما آخر جهة عمل؟", "ar", "latest-employment"],
+    ["List all employers", "en", "employer-list"],
+    ["Alle Arbeitgeber auflisten", "de", "employer-list"],
+    ["قائمة جميع جهات العمل", "ar", "employer-list"],
+    ["How long did he work there?", "en", "employment-duration"],
+    ["Wie lange war er dort beschäftigt?", "de", "employment-duration"],
+    ["كم مدة عمله هناك؟", "ar", "employment-duration"],
+    ["What Python experience is documented?", "en", "python-experience"],
+    ["Welche Erfahrung mit Python ist dokumentiert?", "de", "python-experience"],
+    ["ما خبرته في Python؟", "ar", "python-experience"],
+    ["What FastAPI experience is documented?", "en", "fastapi-experience"],
+    ["Welche Erfahrung mit FastAPI ist dokumentiert?", "de", "fastapi-experience"],
+    ["ما خبرته في FastAPI؟", "ar", "fastapi-experience"],
+    ["What AI experience is documented?", "en", "ai-experience"],
+    ["Welche KI-Erfahrung ist dokumentiert?", "de", "ai-experience"],
+    ["ما خبرته في الذكاء الاصطناعي؟", "ar", "ai-experience"],
+    ["What leadership qualities are documented?", "en", "leadership-qualities"],
+    ["Welche Führungskompetenzen sind dokumentiert?", "de", "leadership-qualities"],
+    ["ما مهاراته القيادية الموثقة؟", "ar", "leadership-qualities"],
+    ["What leadership experience is documented?", "en", "leadership-experience"],
+    ["Welche Führungserfahrung ist dokumentiert?", "de", "leadership-experience"],
+    ["ما الخبرة القيادية الموثقة؟", "ar", "leadership-experience"],
+    ["Has he managed a team?", "en", "team-management-experience"],
+    ["Has he led engineering teams?", "en", "leadership-experience"],
+    ["Has he led technical projects?", "en", "project-leadership"],
+    ["What proactive initiatives are documented?", "en", "initiative-experience"],
+    ["Welche Eigeninitiative ist dokumentiert?", "de", "initiative-experience"],
+    ["ما المبادرات الاستباقية الموثقة؟", "ar", "initiative-experience"]
+  ];
+  for (const [question, language, expected] of cases) {
+    assert.equal(classify(question, model, synonyms, language).intent, expected, question);
+  }
+});
+
+test("first-company questions in supported languages select the same earliest employment", () => {
+  const questions = [
+    ["Which is the first company?", "en"],
+    ["Welches ist das erste Unternehmen?", "de"],
+    ["ما هي الشركة الأولى؟", "ar"],
+    ["Quelle est la première entreprise ?", "en"]
+  ];
+  const results = questions.map(([question, language]) => answer(question, language));
+  for (const [index, result] of results.entries()) {
+    assert.equal(result.intent, "first-employment", questions[index][0]);
+    assert.equal(result.evidence.length, 1);
+    assert.equal(result.evidence[0].id, "employment:jaguar-land-rover-seat-modules");
+    assert.match(result.answer, /KPIT Cummins Info Systems Ltd\. \/ Lear Corporation/u);
+  }
+});
+
+test("equivalent common-language questions resolve to identical intents and evidence", () => {
+  const cases = [
+    ["complete employment history", "Show the complete chronological employment history", "Zeige den vollständigen chronologischen beruflichen Werdegang", "اعرض التاريخ الوظيفي الكامل"],
+    ["career progression", "How has his career progressed?", "Wie hat sich seine Karriere entwickelt?", "كيف تطورت مسيرته المهنية؟"],
+    ["education", "What education is documented?", "Welche Ausbildung ist dokumentiert?", "ما التعليم الموثق؟"],
+    ["certifications", "What certifications are documented?", "Welche Zertifizierungen sind dokumentiert?", "ما الشهادات الموثقة؟"],
+    ["AI project count", "How many projects document AI?", "Wie viele Projekte dokumentieren KI?", "كم مشروعاً يوثق الذكاء الاصطناعي؟"],
+    ["technology proficiency", "What is his proficiency level in Python?", "Wie gut sind seine Python-Kenntnisse?", "ما مستوى إتقانه لـ Python؟"],
+    ["projects by technology", "Which projects use Python?", "Welche Projekte verwenden Python?", "ما المشاريع التي تستخدم Python؟"],
+    ["latest employer", "Who was his latest employer?", "Wer war sein letzter Arbeitgeber?", "ما آخر جهة عمل؟"],
+    ["employment start date", "When did he start at Valeo?", "Wann begann er bei Valeo?", "متى بدأ العمل في Valeo؟"],
+    ["leadership qualities", "What leadership qualities are documented?", "Welche Führungskompetenzen sind dokumentiert?", "ما مهاراته القيادية الموثقة؟"],
+    ["project details", "Tell me about the VW e-Drive inverter project.", "Erzählen Sie mir vom VW-e-Drive-Inverterprojekt.", "أخبرني عن مشروع عاكس VW e-Drive."],
+    ["project count", "How many projects are documented?", "Wie viele Projekte sind dokumentiert?", "كم عدد المشاريع الموثقة؟"],
+    ["industry applicability", "Can his skills transfer to aerospace?", "Sind seine Kompetenzen auf die Luft- und Raumfahrt übertragbar?", "هل يمكن نقل مهاراته إلى قطاع الطيران والفضاء؟"],
+    ["first employer", "Which is the first company?", "Welches ist das erste Unternehmen?", "ما هي الشركة الأولى؟"]
+  ];
+
+  for (const [label, ...questions] of cases) {
+    const results = questions.map((question, index) => answer(question, ["en", "de", "ar"][index]));
+    const signature = (result) => JSON.stringify({
+      intent: result.intent,
+      intents: result.intents,
+      evidence: result.evidence.map((item) => item.id)
+    });
+    assert.equal(signature(results[1]), signature(results[0]), `${label}: German result differs`);
+    assert.equal(signature(results[2]), signature(results[0]), `${label}: Arabic result differs`);
+  }
+});
+
+test("expertise intent answers only use documented skills and refuse unsupported initiatives", () => {
+  for (const [question, language, expectedSkill] of [
+    ["What Python experience is documented?", "en", "skill:python"],
+    ["Welche Erfahrung mit FastAPI ist dokumentiert?", "de", "skill:fastapi"]
+  ]) {
+    const result = answer(question, language);
+    assert.ok(result.evidence.some((item) => item.id === expectedSkill));
+    assert.match(result.answer, /Python|FastAPI/u);
+  }
+  const initiative = answer("What proactive initiatives are documented?");
+  assert.equal(initiative.intent, "initiative-experience");
+  assert.match(initiative.answer, /couldn't find enough supporting information/u);
+
+  const qualities = answer("What leadership qualities are documented?");
+  const leadershipExperience = answer("What leadership experience is documented?");
+  assert.equal(qualities.intent, "leadership-qualities");
+  assert.equal(leadershipExperience.intent, "leadership-experience");
+  assert.match(qualities.answer, /Team leadership/u);
+  assert.doesNotMatch(qualities.answer, /Group Test Manager/u);
+  assert.match(leadershipExperience.answer, /Group Test Manager/u);
+});
+
 test("technology aliases retrieve projects and link their canonical evidence", () => {
   const result = answer("Which projects use Hardware-in-the-Loop?");
   assert.equal(result.intent, "projects-by-technology");
   assert.ok(result.evidence.some((item) => item.id.startsWith("skill:")));
   assert.ok(result.links.some((item) => item.href.includes("/projects/")));
   assert.ok(result.evidence.every((item) => item.sourceReferences?.length));
+});
+
+test("intent registry is extensible, categorized, versioned, and has contrast examples", () => {
+  assert.ok(INTENT_REGISTRY.length >= 100);
+  assert.equal(new Set(INTENT_REGISTRY.map((item) => item.id)).size, INTENT_REGISTRY.length);
+  assert.ok(INTENT_REGISTRY.every((item) =>
+    item.id && item.name && item.category && item.description &&
+    item.positiveExamples.length && item.negativeExamples.length &&
+    item.trainingExamples.length === 2 &&
+    Array.isArray(item.relatedIntents) && Array.isArray(item.exclusionRules) && item.version
+  ));
+  for (const category of [
+    "employment", "technical-skills", "leadership-behavioral", "education",
+    "projects-achievements", "industry-applicability", "career-development",
+    "candidate-comparison", "recruitment-suitability", "compensation-availability",
+    "other-recruiter-questions"
+  ]) {
+    assert.ok(INTENT_REGISTRY.some((item) => item.category === category), category);
+  }
+});
+
+test("current, previous, complete-history, and total-experience intents remain distinct", () => {
+  const cases = [
+    ["Where is he currently employed?", "current-employer"],
+    ["Wer ist sein aktueller Arbeitgeber?", "current-employer"],
+    ["أين يعمل الآن؟", "current-employer"],
+    ["Who was his previous employer?", "previous-employer"],
+    ["Wer war sein vorheriger Arbeitgeber?", "previous-employer"],
+    ["Show the complete chronological employment history", "employment-history"],
+    ["How many years has he been working professionally?", "professional-experience"],
+    ["List all previous employers", "employer-list"],
+    ["How long did he work at Cognizant Technology Solutions?", "employment-duration"]
+  ];
+  for (const [question, expected] of cases) {
+    assert.equal(classify(question, model, synonyms, "en").intent, expected, question);
+  }
+  const current = answer("Where is he currently employed?");
+  assert.match(current.answer, /do not explicitly identify a current employer/i);
+  assert.equal(current.intent, "current-employer");
+  assert.equal(answer("Who was his previous employer?").intent, "previous-employer");
+});
+
+test("multiple independent questions return all intent labels and grounded answers", () => {
+  const result = answer("Who was his first employer, where does he work now, and how many years has he worked?");
+  assert.deepEqual(result.intents, ["first-employment", "current-employer", "professional-experience"]);
+  assert.match(result.answer, /earliest documented professional position/i);
+  assert.match(result.answer, /do not explicitly identify a current employer/i);
+  assert.match(result.answer, /non-overlapping professional employment/i);
+  assert.equal(result.confidenceBand, "high");
+});
+
+test("industry applicability separates transferable evidence from prior industry experience", () => {
+  const result = answer("Can his Python, FastAPI, and AI experience be used in aerospace or medical applications?");
+  assert.ok(result.intents.includes("python-experience"));
+  assert.ok(result.intents.includes("fastapi-experience"));
+  assert.ok(result.intents.includes("aerospace-ai-applicability"));
+  assert.ok(result.intents.includes("healthcare-ai-applicability"));
+  assert.deepEqual(result.entities.industries, ["aerospace", "medical"]);
+  assert.ok(result.entities.technologies.includes("Python"));
+  assert.match(result.answer, /does not document employment in aerospace/i);
+  assert.match(result.answer, /does not document employment in medical and healthcare/i);
+  assert.match(result.answer, /Potential roles to explore/i);
+  assert.match(result.answer, /role-specific suitability estimate/i);
+  assert.ok(result.evidence.length > 0);
+  assert.ok(result.evidence.every((item) => item.sourceReferences?.length));
+});
+
+test("technology mention, duration, proficiency, and production use are not conflated", () => {
+  const experience = answer("Has he worked with Python?");
+  assert.equal(experience.intent, "python-experience");
+  assert.match(experience.answer, /listed among.*documented skills/i);
+  assert.match(experience.answer, /does not.*professional-use level/i);
+
+  const years = answer("How many years of Python experience does he have?");
+  assert.ok(years.intents.includes("technology-experience-duration"));
+  assert.match(years.answer, /does not document a technology-specific number of years/i);
+
+  const proficiency = answer("What is his proficiency level in Python?");
+  assert.equal(proficiency.intent, "technology-proficiency");
+  assert.match(proficiency.answer, /does not document a proficiency level/i);
+
+  const production = answer("Has he used FastAPI in production?");
+  assert.ok(production.intents.includes("production-deployment-experience"));
+  assert.match(production.answer, /do not establish production deployment/i);
+});
+
+test("entity extraction returns only mentioned canonical entities and follow-ups reuse user context", () => {
+  const candidateName = model.profile.localized.en.name;
+  const candidateEntities = classify(`What is ${candidateName}'s Python experience?`, model, synonyms, "en").entities;
+  assert.ok(candidateEntities.candidates.includes(candidateName));
+
+  const entities = classify(
+    "What Python experience is documented at Cognizant Technology Solutions in 2016?",
+    model, synonyms, "en"
+  ).entities;
+  assert.ok(entities.technologies.includes("Python"));
+  assert.ok(entities.companies.includes("Cognizant Technology Solutions"));
+  assert.ok(entities.dates.includes("2016"));
+
+  const followup = responseFor(model, synonyms, "How many years?", "en", [
+    { role: "user", content: "What experience with Python is documented?" },
+    { role: "assistant", content: "A response that must not become candidate evidence." }
+  ]);
+  assert.equal(followup.intent, "technology-experience-duration");
+  assert.equal(followup.contextUsed, true);
+  assert.ok(followup.entities.technologies.includes("Python"));
+  assert.match(followup.answer, /does not document a proficiency level or technology-specific duration/i);
 });
 
 test("AND and OR keyword expressions are evaluated against canonical records", () => {
@@ -279,9 +495,9 @@ test("company and project searches do not duplicate canonical projects", () => {
 
 test("unsupported search fallback exactly matches the API copy in all locales", () => {
   const expected = {
-    en: "I'd be happy to help, but I couldn't find enough documented information about that in Tajammul's portfolio. You can explore his profile or contact him for further details.",
-    de: "Ich helfe Ihnen gerne weiter. Zu diesem Thema konnte ich jedoch keine ausreichenden Informationen im dokumentierten Profil finden. Weitere Informationen erhalten Sie über sein Profil oder direkt auf Anfrage.",
-    ar: "يسعدني مساعدتك، ولكن لم أجد معلومات موثقة كافية حول هذا الموضوع في الملف المهني لتجمّل. يمكنك استكشاف ملفه المهني أو التواصل معه للحصول على مزيد من التفاصيل."
+    en: "I'd be happy to help you explore this further. However, I couldn't find enough supporting information about this particular topic in Mr. Shah's documented professional profile. You are welcome to ask about another aspect of his experience, projects, or technical skills.",
+    de: "Sehr gerne unterstütze ich Sie dabei. Zu diesem speziellen Thema konnte ich jedoch nicht genügend Informationen im dokumentierten beruflichen Profil von Herrn Shah finden. Sie können mich gerne zu seinen weiteren Erfahrungen, Projekten oder technischen Kompetenzen fragen.",
+    ar: "يسعدني مساعدتك في استكشاف هذا الموضوع بشكل أكبر. ومع ذلك، لم أجد معلومات موثقة كافية حول هذا الجانب تحديداً في الملف المهني للسيد شاه. يمكنك سؤالي عن خبراته الأخرى أو مشاريعه أو مهاراته التقنية."
   };
   for (const [language, question] of [
     ["en", "What is his favorite dessert?"],
@@ -305,7 +521,7 @@ test("partial or unsupported dates do not create employer facts", () => {
   undated.employment[0].startDate = null;
   undated.employment[0].endDate = null;
   const result = responseFor(undated, synonyms, "Which company was he working for in 1800?", "en");
-  assert.match(result.answer, /couldn't find enough documented information|missing|imprecise/i);
+  assert.match(result.answer, /couldn't find enough supporting information|missing|imprecise/i);
   assert.equal(result.evidence.length, 0);
 });
 

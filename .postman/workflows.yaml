@@ -1,0 +1,4 @@
+workflows:
+  syncSpecToCollection:
+    - spec: ../postman/specs/chat-api.yaml
+      collection: ../postman/collections/Recruiter Chat API

@@ -1,0 +1,370 @@
+openapi: 3.1.0
+info:
+  title: Recruiter Portfolio Chat API
+  version: 1.0.0
+  description: |
+    Evidence-grounded multilingual recruiter questions for the résumé and portfolio.
+    Intent confidence is a deterministic heuristic, not a calibrated probability.
+    Multi-intent answers are supported; industry applicability is explicitly
+    separated from documented employment or project experience.
+servers:
+  - url: https://example.invalid
+    description: Replace with the deployed site origin for a live request.
+paths:
+  /api/chat:
+    post:
+      operationId: answerRecruiterQuestion
+      summary: Answer a recruiter question from canonical résumé evidence
+      description: |
+        Accepts one question plus optional recent conversation turns for resolving
+        short follow-ups. History may clarify references but is not evidence for
+        candidate facts. Requests are same-origin only. The deployment applies a
+        4 KiB body limit, a 1,000-character question limit, and an isolate-local
+        fallback rate limit of five requests per IP per minute when no platform
+        rate-limit binding is configured.                 With language "auto" (the default), English, German, Arabic, Mandarin,
+        Cantonese, French, Spanish, Russian, Urdu, and Hindi are detected
+        locally. The seven additional languages use deterministic local patterns
+        for common recruiter questions and return a localized no-match response
+        for unrecognized wording; they do not call Workers AI. Project overviews
+        for those languages remain in their documented English source text.
+        Other languages require Workers AI to detect and translate the query;
+        the answer is then translated from deterministic evidence-grounded
+        results. Workers AI does not supply candidate evidence or calculate
+        résumé facts.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+            examples:
+              singleQuestion:
+                value:
+                  language: en
+                  question: "Who was his first employer?"
+              contextualFollowUp:
+                value:
+                  language: en
+                  question: "How many years?"
+                  history:
+                    - role: user
+                      content: "What experience with Python is documented?"
+      responses:
+        "200":
+          description: Answer, confidence metadata, entities, and source evidence
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+              examples:
+                firstEmployment:
+                  value:
+                    language: en
+                    answer: "The earliest documented role was External Consultant at KPIT Cummins Info Systems Ltd. / Lear Corporation (September 2010 – October 2012)."
+                    links:
+                      - label: "External Consultant — KPIT Cummins Info Systems Ltd. / Lear Corporation"
+                        href: "/#experience"
+                    evidence:
+                      - id: "employment:jaguar-land-rover-seat-modules"
+                        title: "External Consultant — KPIT Cummins Info Systems Ltd. / Lear Corporation"
+                        href: "/#experience"
+                        sourceReferences:
+                          - language: en
+                            path: "resume-data/json/en.json"
+                    intent: "first-employment"
+                    intents:
+                      - "first-employment"
+                    intentCategory: "employment"
+                    intentCategories:
+                      - "employment"
+                    confidence: 1
+                    confidenceBand: "high"
+                    intentRegistryVersion: "1.0.0"
+                    contextUsed: false
+                    entities:
+                      candidates: []
+                      companies: []
+                      jobTitles: []
+                      technologies: []
+                      technologyIds: []
+                      industries: []
+                      dates: []
+                      durations: []
+                      experienceLevels: []
+                      projects: []
+                      certifications: []
+                      leadershipResponsibilities: []
+                    mode: "search"
+                    ambiguous: false
+        "400":
+          description: Invalid JSON or invalid/missing input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                invalidInput:
+                  value:
+                    error: "invalid_input"
+        "403":
+          description: Cross-origin request rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                crossOrigin:
+                  value:
+                    error: "cross_origin_request"
+        "413":
+          description: Request body or question exceeds the configured limit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                tooLong:
+                  value:
+                    error: "question_too_long"
+        "415":
+          description: Content-Type must be application/json
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                unsupportedMedia:
+                  value:
+                    error: "json_required"
+        "429":
+          description: Rate limit exceeded; retry after the supplied interval
+          headers:
+            Retry-After:
+              schema:
+                type: string
+              description: Seconds before retrying, when provided.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                rateLimited:
+                  value:
+                    error: "rate_limited"
+        "503":
+          description: Knowledge source or required language detection/translation service unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                unavailable:
+                  value:
+                    error: "knowledge_source_unavailable"
+                languageUnavailable:
+                  value:
+                    error: "language_detection_unavailable"
+                translationUnavailable:
+                  value:
+                    error: "answer_translation_unavailable"
+components:
+  schemas:
+    ChatRequest:
+      type: object
+      additionalProperties: true
+      required:
+        - question
+      properties:
+        language:
+          type: string
+          pattern: '^(auto|[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*)$'
+          default: auto
+          description: "auto locally detects EN, DE, AR, ZH (Mandarin), YUE (Cantonese), FR, ES, RU, UR, and HI. The added languages answer defined local question patterns without AI and return a localized no-match response for other wording. Other input languages require Workers AI. A recognized ISO language code, optionally with a BCP 47 subtag, selects the response language."
+        question:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        history:
+          type: array
+          description: "Optional history; only the most recent eight valid turns are used."
+          items:
+            type: object
+            required: [role, content]
+            properties:
+              role:
+                type: string
+                enum: [user, assistant]
+              content:
+                type: string
+                description: "Long content is truncated before use."
+    ChatResponse:
+      type: object
+      required:
+        - language
+        - answer
+        - links
+        - evidence
+        - intent
+        - intents
+        - intentCategory
+        - intentCategories
+        - confidence
+        - confidenceBand
+        - intentRegistryVersion
+        - contextUsed
+        - entities
+        - mode
+        - ambiguous
+      properties:
+        language:
+          type: string
+          pattern: '^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$'
+          description: "Detected or explicitly requested response language code. Responses in the listed deterministic languages do not use Workers AI."
+        answer:
+          type: string
+        links:
+          type: array
+          items:
+            $ref: "#/components/schemas/Link"
+        evidence:
+          type: array
+          items:
+            $ref: "#/components/schemas/Evidence"
+        intent:
+          type: string
+          description: "Primary backwards-compatible intent identifier."
+        intents:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+        intentCategory:
+          type: string
+          description: "Primary category, such as employment or industry-applicability."
+        intentCategories:
+          type: array
+          uniqueItems: true
+          items:
+            type: string
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: "Rule-based score; not a calibrated probability."
+        confidenceBand:
+          type: string
+          enum: [high, medium, low]
+          description: "High >= 0.85; medium >= 0.65 and < 0.85; low < 0.65."
+        intentRegistryVersion:
+          type: string
+        contextUsed:
+          type: boolean
+        entities:
+          $ref: "#/components/schemas/Entities"
+        mode:
+          type: string
+          enum: [search, workers-ai-translation, safe-fallback]
+        ambiguous:
+          type: boolean
+    Entities:
+      type: object
+      required:
+        - candidates
+        - companies
+        - jobTitles
+        - technologies
+        - technologyIds
+        - industries
+        - dates
+        - durations
+        - experienceLevels
+        - projects
+        - certifications
+        - leadershipResponsibilities
+      properties:
+        candidates:
+          type: array
+          items:
+            type: string
+        companies:
+          type: array
+          items:
+            type: string
+        jobTitles:
+          type: array
+          items:
+            type: string
+        technologies:
+          type: array
+          items:
+            type: string
+        technologyIds:
+          type: array
+          items:
+            type: string
+        industries:
+          type: array
+          items:
+            type: string
+        dates:
+          type: array
+          items:
+            type: string
+        durations:
+          type: array
+          items:
+            type: string
+        experienceLevels:
+          type: array
+          items:
+            type: string
+        projects:
+          type: array
+          items:
+            type: string
+        certifications:
+          type: array
+          items:
+            type: string
+        leadershipResponsibilities:
+          type: array
+          items:
+            type: string
+    Evidence:
+      type: object
+      required: [id, title, href, sourceReferences]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        href:
+          type: string
+          description: "Same-origin relative link."
+        sourceReferences:
+          type: array
+          items:
+            type: object
+            required: [language, path]
+            properties:
+              language:
+                type: string
+                enum: [en, de, ar]
+              path:
+                type: string
+    Link:
+      type: object
+      required: [label, href]
+      properties:
+        label:
+          type: string
+        href:
+          type: string
+          description: "Same-origin relative link."
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

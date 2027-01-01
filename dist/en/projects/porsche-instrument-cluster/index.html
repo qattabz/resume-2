@@ -18,7 +18,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="container nav-wrap">
-      <a class="brand" href="/"><span class="brand-mark">TS</span><span>Tajammul Shah</span></a>
+      <a class="brand" href="/en/"><span class="brand-mark">TS</span><span>Tajammul Shah</span></a>
       <nav class="languages" aria-label="Language selection">
         <a href="/en/projects/porsche-instrument-cluster/">EN</a>
         <a href="/de/projects/porsche-instrument-cluster/">DE</a>
@@ -29,7 +29,7 @@
   <main id="main">
     <header class="project-hero">
       <div class="container">
-        <a class="text-link" href="/">← Back to résumé</a>
+        <a class="text-link" href="/en/">← Back to résumé</a>
         <p class="eyebrow">Project detail</p>
         <h1>Porsche instrument-cluster HIL testing</h1>
         <p class="project-lead">Hardware-in-the-loop verification of instrument-cluster functions, combining image processing with vehicle-network and diagnostic testing.</p>
@@ -59,30 +59,65 @@
     </section>
   </main>
   <footer><div class="container footer-wrap"><span>Professional résumé · Nuremberg, Germany</span><span>Configured content source: JSON</span></div></footer>
-  <aside class="recruiter-chat" data-language="en">
-  <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="recruiter-chat-panel">
+  <aside class="recruiter-chat" data-language="en" data-open-on-load="false" >
+  <button class="chat-launcher" type="button" aria-expanded="false" aria-controls="recruiter-chat-panel" >
     <span class="chat-launcher-icon" aria-hidden="true">✦</span>
     <span class="chat-launcher-label" data-i18n="launch">Ask about my experience</span>
   </button>
   <section class="chat-panel" id="recruiter-chat-panel" aria-labelledby="chat-title" hidden>
     <header class="chat-header">
-      <div><p class="chat-kicker" data-i18n="kicker">Recruiter assistant</p><h2 id="chat-title" data-i18n="title">Explore the résumé</h2></div>
+      <div><p class="chat-kicker" data-i18n="kicker">Your friendly portfolio guide</p><h2 id="chat-title" data-i18n="title">Explore Mr. Shah’s expertise</h2></div>
       <div class="chat-header-actions">
         <label class="visually-hidden" for="chat-language" data-i18n="languageLabel"></label>
         <select id="chat-language" aria-label="Chat language">
-          <option value="en">EN</option><option value="de">DE</option><option value="ar">AR</option>
+          
+          <option value="auto">Auto</option>
+          
+          <option value="en">English</option>
+          
+          <option value="de">Deutsch</option>
+          
+          <option value="ar">العربية</option>
+          
+          <option value="zh">中文 (Mandarin)</option>
+          
+          <option value="yue">粵語 (Cantonese)</option>
+          
+          <option value="fr">Français</option>
+          
+          <option value="es">Español</option>
+          
+          <option value="ru">Русский</option>
+          
+          <option value="ur">اردو</option>
+          
+          <option value="hi">हिन्दी</option>
+          
         </select>
         <button class="chat-close" type="button" data-i18n-aria="close" aria-label="Close chat">×</button>
       </div>
     </header>
     <div class="chat-transcript" role="log" aria-live="polite" aria-relevant="additions text">
-      <p class="chat-welcome" data-i18n="welcome">Ask about documented experience, projects, skills or qualifications.</p>
+      <p class="chat-welcome" data-i18n="welcome">Welcome! I’m glad you’re here. I can help you explore Mr. Shah’s documented expertise, professional experience and projects.</p>
+      <div class="chat-language-choice" role="group" aria-labelledby="chat-language-prompt">
+        <p id="chat-language-prompt" data-i18n="languagePrompt">Choose a response language, or ask your question below.</p>
+        
+        <button type="button" data-language-choice="en" aria-label="English">EN</button>
+        
+        <button type="button" data-language-choice="de" aria-label="Deutsch">DE</button>
+        
+        <button type="button" data-language-choice="ar" aria-label="العربية">AR</button>
+        
+      </div>
     </div>
     <div class="chat-suggestions" aria-label="Suggested questions" data-i18n-aria="suggestionsLabel">
       <p data-i18n="suggestionsLabel">Suggested questions</p>
       <button type="button" data-question="experience">What experience is documented?</button>
-      <button type="button" data-question="leadership">What leadership experience is described?</button>
+      <button type="button" data-question="leadership-experience">What leadership experience is documented?</button>
       <button type="button" data-question="project">Tell me about a project.</button>
+      <button type="button" data-question="python">What Python experience is documented?</button>
+      <button type="button" data-question="fastapi">What FastAPI experience is documented?</button>
+      <button type="button" data-question="ai">What AI experience is documented?</button>
     </div>
     <form class="chat-form">
       <label class="visually-hidden" for="chat-question" data-i18n="inputLabel">Your question</label>
@@ -101,6 +136,7 @@
       <a href="/resume-data/pdf/Tajammul_Shah_Full_Resume_AR.pdf" download data-cv="ar-full">السيرة الذاتية الكاملة</a>
     </footer>
   </section>
+  
 </aside>
 <script src="/static/chat.js" defer></script>
 </body>

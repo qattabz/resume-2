@@ -7,6 +7,66 @@
   },
   "site": {
     "baseUrl": "https://www.tajammulshah.com",
-    "port": 8765
+    "port": 8765,
+    "photos": {
+      "main": "welcome-photo.png",
+      "en": "profile-photo.png",
+      "de": "profile-photo.png",
+      "ar": "profile-photo.png"
+    },
+    "mainPhotoPresentation": "welcome-photo.png",
+    "tagline": {
+      "title": "Understanding Intelligence. Engineering the Future.",
+      "description": "Exploring the intersection of Artificial Intelligence, Machine Learning, Generative AI, LLMs, AI Agents and Intelligent Automation."
+    },
+    "leftPanel": {
+      "mode": "Quotes",
+      "quoteIntervalSeconds": 5,
+      "quotes": [
+        "Intelligence begins with the questions we choose to ask.",
+        "Data becomes valuable when it helps people make better decisions.",
+        "Machine learning finds patterns; engineering makes them dependable.",
+        "Deep learning turns layered computation into powerful representations.",
+        "Generative AI expands what people can create, explore, and understand.",
+        "Language models are most useful when grounded in context and evidence.",
+        "AI agents connect reasoning with tools, workflows, and human oversight.",
+        "Responsible AI pairs innovation with transparency, safety, and trust.",
+        "Automation creates impact when it fits the needs of real people.",
+        "Engineering the future means turning intelligence into useful outcomes."
+      ]
+    },
+    "chat": {
+      "languageOptions": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "en", "label": "English" },
+        { "value": "de", "label": "Deutsch" },
+        { "value": "ar", "label": "العربية" },
+        { "value": "zh", "label": "中文 (Mandarin)" },
+        { "value": "yue", "label": "粵語 (Cantonese)" },
+        { "value": "fr", "label": "Français" },
+        { "value": "es", "label": "Español" },
+        { "value": "ru", "label": "Русский" },
+        { "value": "ur", "label": "اردو" },
+        { "value": "hi", "label": "हिन्दी" }
+      ],
+      "quickLanguageOptions": [
+        { "value": "en", "label": "EN" },
+        { "value": "de", "label": "DE" },
+        { "value": "ar", "label": "AR" }
+      ]
+    },
+    "talkPointer": {
+      "enabled": true,
+      "description": {
+        "en": "Click here to get assistance",
+        "de": "Klicken Sie hier, um Hilfe zu erhalten",
+        "ar": "اضغط هنا للحصول على المساعدة"
+      },
+      "animation": "bounce",
+      "showDismissButton": true,
+      "hideAfterClick": true,
+      "position": "auto",
+      "mobileEnabled": true
+    }
   }
 }

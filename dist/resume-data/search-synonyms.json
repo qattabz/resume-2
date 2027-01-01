@@ -6,7 +6,7 @@
       "aliases": {
         "en": ["how many", "count", "number of", "total", "total number", "how large", "size of"],
         "de": ["wie viele", "anzahl", "zahl der", "gesamtzahl", "insgesamt", "wie groß"],
-        "ar": ["كم عدد", "عدد", "إجمالي", "المجموع", "كم مشروع"]
+        "ar": ["كم عدد", "عدد", "إجمالي", "المجموع", "كم مشروع", "كم مشروعا", "كم عدد المشاريع"]
       }
     },
     {
@@ -69,8 +69,33 @@
       "id": "employment",
       "aliases": {
         "en": ["employment", "work experience", "career history", "job history", "work", "worked", "working"],
-        "de": ["beschäftigung", "berufserfahrung", "beruflicher werdegang", "arbeit", "arbeitete", "gearbeitet"],
-        "ar": ["العمل", "الخبرة المهنية", "التاريخ الوظيفي", "عمل", "يعمل"]
+        "de": ["beschäftigung", "beschäftigt", "berufserfahrung", "beruflicher werdegang", "arbeit", "arbeitete", "gearbeitet"],
+        "ar": ["العمل", "الخبرة المهنية", "التاريخ الوظيفي", "عمل", "عمله", "يعمل"]
+      }
+    },
+    {
+      "id": "experience",
+      "aliases": {
+        "en": ["experience", "professional experience", "technical experience", "background", "experience with", "experience in"],
+        "de": ["erfahrung", "berufserfahrung", "technische erfahrung", "kenntnisse in", "erfahrung mit"],
+        "ar": ["خبرة", "الخبرة المهنية", "الخبرة التقنية", "خبرة في", "خبرة مع"]
+      }
+    },
+    {
+      "id": "first-employment",
+      "aliases": {
+        "en": ["first job", "first employer", "first company", "earliest job", "earliest position", "starting position"],
+        "de": ["erste stelle", "erster arbeitgeber", "erste firma", "erste unternehmen", "erstes unternehmen", "früheste position", "beruflicher einstieg"],
+        "ar": ["أول وظيفة", "أول جهة عمل", "أول شركة", "الشركة الأولى", "ما هي الشركة الأولى", "أقدم منصب", "بداية المسيرة المهنية"],
+        "fr": ["première entreprise", "premier employeur", "première société", "premier poste", "quelle est la première entreprise"]
+      }
+    },
+    {
+      "id": "employer-list",
+      "aliases": {
+        "en": ["list employers", "list of employers", "all employers", "previous employers", "where has he worked"],
+        "de": ["arbeitgeber auflisten", "alle arbeitgeber", "frühere arbeitgeber", "bei welchen unternehmen"],
+        "ar": ["قائمة جهات العمل", "قائمة جميع جهات العمل", "جميع جهات العمل", "أصحاب العمل السابقون", "أين عمل"]
       }
     },
     {
@@ -78,7 +103,7 @@
       "aliases": {
         "en": ["how long", "duration", "length of employment", "tenure"],
         "de": ["wie lange", "dauer", "beschäftigungsdauer"],
-        "ar": ["كم المدة", "مدة العمل", "مدة التوظيف"]
+        "ar": ["كم المدة", "مدة العمل", "مدة عمله", "مدة التوظيف"]
       }
     },
     {
@@ -127,6 +152,38 @@
         "en": ["leadership", "team lead", "managed a team", "led a team", "management"],
         "de": ["führung", "führungserfahrung", "leitungserfahrung", "teamleitung", "team geführt", "management"],
         "ar": ["القيادة", "قيادة الفريق", "إدارة الفريق", "إدارة"]
+      }
+    },
+    {
+      "id": "leadership-qualities",
+      "aliases": {
+        "en": ["leadership qualities", "leadership skills", "leadership strengths"],
+        "de": ["führungskompetenzen", "führungseigenschaften", "führungsqualitäten"],
+        "ar": ["صفات القيادة", "الصفات القيادية", "مهارات القيادة", "مهاراته القيادية", "مهارات قيادية", "كفاءات قيادية"]
+      }
+    },
+    {
+      "id": "leadership-experience",
+      "aliases": {
+        "en": ["leadership experience", "team leadership experience"],
+        "de": ["führungserfahrung", "erfahrung in der teamleitung"],
+        "ar": ["خبرة قيادية", "الخبرة القيادية", "خبرة في القيادة", "خبرة في قيادة الفرق"]
+      }
+    },
+    {
+      "id": "ai-experience",
+      "aliases": {
+        "en": ["ai experience", "artificial intelligence experience", "experience in ai", "experience with ai"],
+        "de": ["ki erfahrung", "erfahrung mit künstlicher intelligenz", "erfahrung im bereich ki"],
+        "ar": ["خبرة الذكاء الاصطناعي", "خبرة في الذكاء الاصطناعي"]
+      }
+    },
+    {
+      "id": "proactive-initiative",
+      "aliases": {
+        "en": ["proactive initiative", "proactive initiatives", "proactive initiation", "proactive initiations", "initiative taking", "initiatives taken"],
+        "de": ["proaktive initiative", "eigeninitiative", "proaktive initiativen"],
+        "ar": ["مبادرة استباقية", "المبادرات الاستباقية", "المبادرة"]
       }
     },
     {
@@ -197,5 +254,15 @@
     {"canonical": "XCP / XETK", "aliases": ["XCP", "XETK"]},
     {"canonical": "SOTA", "aliases": ["Software Over-the-Air", "Software OTA", "تحديث البرمجيات عبر الهواء"]},
     {"canonical": "OCR / OCV", "aliases": ["OCR", "OCV", "Optical Character Recognition", "Optical Character Verification"]}
+  ],
+  "projectAliases": [
+    {
+      "projectId": "project:vw-e-drive-inverter",
+      "aliases": {
+        "en": ["VW inverter project", "VW e-Drive inverter project"],
+        "de": ["VW e-Drive-Inverterprojekt", "VW-Inverterprojekt"],
+        "ar": ["مشروع عاكس VW e-Drive", "عاكس المحرك الكهربائي لفولكسفاغن"]
+      }
+    }
   ]
 }

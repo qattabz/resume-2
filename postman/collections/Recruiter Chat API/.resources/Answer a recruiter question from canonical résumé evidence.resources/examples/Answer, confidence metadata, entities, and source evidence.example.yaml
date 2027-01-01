@@ -1,0 +1,73 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/chat"
+  method: POST
+  headers:
+    Accept: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "language": "en",
+        "question": "Who was his first employer?"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "language": "en",
+        "answer": "The earliest documented role was External Consultant at KPIT Cummins Info Systems Ltd. / Lear Corporation (September 2010 – October 2012).",
+        "links": [
+          {
+            "label": "External Consultant — KPIT Cummins Info Systems Ltd. / Lear Corporation",
+            "href": "/#experience"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "employment:jaguar-land-rover-seat-modules",
+            "title": "External Consultant — KPIT Cummins Info Systems Ltd. / Lear Corporation",
+            "href": "/#experience",
+            "sourceReferences": [
+              {
+                "language": "en",
+                "path": "resume-data/json/en.json"
+              }
+            ]
+          }
+        ],
+        "intent": "first-employment",
+        "intents": [
+          "first-employment"
+        ],
+        "intentCategory": "employment",
+        "intentCategories": [
+          "employment"
+        ],
+        "confidence": 1,
+        "confidenceBand": "high",
+        "intentRegistryVersion": "1.0.0",
+        "contextUsed": false,
+        "entities": {
+          "candidates": [],
+          "companies": [],
+          "jobTitles": [],
+          "technologies": [],
+          "technologyIds": [],
+          "industries": [],
+          "dates": [],
+          "durations": [],
+          "experienceLevels": [],
+          "projects": [],
+          "certifications": [],
+          "leadershipResponsibilities": []
+        },
+        "mode": "search",
+        "ambiguous": false
+      }
+order: 1000

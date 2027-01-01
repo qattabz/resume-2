@@ -1,0 +1,102 @@
+Feature Enhancement: Animated Pointer and Configurable Tooltip for "Let's Talk"
+Objective
+Introduce an attractive, animated visual pointer that draws the user's attention to the "Let's Talk" button on the website.
+
+The purpose is to guide visitors towards the contact or assistance functionality and encourage engagement.
+
+1. Animated Pointer
+Display a moving pointer, preferably an animated hand cursor or directional arrow, pointing directly towards the "Let's Talk" button.
+The pointer should have a smooth, continuous animation that naturally attracts attention.
+Use subtle movement such as bouncing, floating, pulsing, or directional pointing.
+Ensure the pointer always points accurately towards the "Let's Talk" button, including on different screen sizes.
+Keep the animation lightweight and avoid distracting or aggressive movement.
+2. Configurable Description
+Display a short descriptive message next to the animated pointer.
+
+Default description:
+
+"Click here to get assistance"
+
+The description must be configurable rather than hardcoded.
+
+Requirements:
+
+Allow administrators to customize the description text.
+Support changing the text without modifying frontend source code.
+Provide a sensible default message when no custom description is configured.
+Support different messages based on the website's purpose or audience.
+Ensure the description supports different languages and reasonable text lengths.
+Example configurable messages:
+
+"Click here to get assistance"
+"Need help? Let's talk!"
+"Have questions? Contact us."
+"Let's discuss your requirements."
+"Get in touch with our team."
+3. Positioning and Responsive Behavior
+Position the animated pointer and description close to the "Let's Talk" button.
+Ensure the pointer visually directs attention towards the button.
+Automatically adjust positioning for desktop, tablet, and mobile layouts.
+Prevent the pointer or description from overlapping important website content.
+Maintain proper spacing and alignment.
+Ensure the visual indicator remains correctly positioned if the button moves due to responsive layout changes.
+4. Animation and Interaction
+Use smooth CSS animations or an equivalent lightweight animation approach.
+Make the pointer animation subtle and visually appealing.
+Stop or reduce animation when the user interacts with the "Let's Talk" button.
+Consider automatically hiding the indicator after the user clicks the button or dismisses the message.
+Respect the user's reduced-motion accessibility preference.
+Ensure the pointer itself does not obstruct clicks on the actual button.
+5. Configuration
+Introduce a centralized configuration structure, preferably through the existing website configuration or administration settings.
+
+Suggested configuration:
+
+
+json
+{
+  "talkPointer": {
+    "enabled": true,
+    "targetButton": "Let's Talk",
+    "description": "Click here to get assistance",
+    "animation": "bounce",
+    "showDismissButton": true,
+    "hideAfterClick": true,
+    "position": "auto",
+    "mobileEnabled": true
+  }
+}
+The implementation should support:
+
+Enable/disable functionality.
+Customizable description.
+Configurable animation style.
+Configurable visibility.
+Configurable positioning.
+Mobile visibility.
+Optional dismissal.
+Automatic hiding after interaction.
+6. Visual Design
+Maintain the existing website's design language, colors, typography, and branding.
+
+The indicator should:
+
+Look modern and professional.
+Be immediately noticeable without being intrusive.
+Have sufficient contrast and readability.
+Complement the "Let's Talk" button rather than compete with it.
+Use a compact tooltip or speech-bubble-style description.
+7. Acceptance Criteria
+An animated pointer visibly points towards the "Let's Talk" button.
+The default description reads "Click here to get assistance".
+Administrators can change the description without modifying application code.
+Pointer positioning adapts to desktop and mobile layouts.
+The pointer does not block button interaction.
+Animation is smooth and lightweight.
+Users can dismiss the indicator if dismissal is enabled.
+The indicator disappears after button interaction if configured.
+Accessibility and reduced-motion preferences are respected.
+Existing "Let's Talk" button functionality remains unchanged.
+Important: Implement this as a reusable, configurable UI component rather than a one-off visual modification. Integrate it into the existing website architecture without disrupting existing functionality or styling.
+
+Additional UX recommendation: Use a small animated hand pointer with a speech bubble reading "Click here to get assistance". This is more intuitive than a continuously moving arrow and makes the call-to-action immediately understandable.

@@ -1,0 +1,8 @@
+$kind: collection
+description: |
+  Evidence-grounded multilingual recruiter questions for the résumé and portfolio.
+  Intent confidence is a deterministic heuristic, not a calibrated probability.
+  Multi-intent answers are supported; industry applicability is explicitly
+  separated from documented employment or project experience.
+variables:
+  baseUrl: https://example.invalid

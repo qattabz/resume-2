@@ -1,3 +1,5 @@
+import { INTENT_BY_ID, INTENT_REGISTRY, INTENT_REGISTRY_VERSION, intentCategory } from "./intent-registry.js";
+
 // Default message when information is not found
 // const UNKNOWN = {
 //   en: "I'd be happy to help, but I couldn't find enough documented information about that in Mr.Shah's portfolio. You can explore his profile or contact him for further details.",
@@ -10,11 +12,11 @@
 
 
   const UNKNOWN = {
-  en: "I'd be happy to help you explore this further. However, I couldn't find enough supporting information about this particular topic in Tajammul's documented professional profile. You are welcome to ask about another aspect of his experience, projects, or technical skills.",
+    en: "I'd be happy to help you explore this further. However, I couldn't find enough supporting information about this particular topic in Mr. Shah's documented professional profile. You are welcome to ask about another aspect of his experience, projects, or technical skills.",
 
-  de: "Sehr gerne unterstütze ich Sie dabei. Zu diesem speziellen Thema konnte ich jedoch nicht genügend Informationen im dokumentierten beruflichen Profil von Tajammul finden. Sie können mich gerne zu seinen weiteren Erfahrungen, Projekten oder technischen Kompetenzen fragen.",
+    de: "Sehr gerne unterstütze ich Sie dabei. Zu diesem speziellen Thema konnte ich jedoch nicht genügend Informationen im dokumentierten beruflichen Profil von Herrn Shah finden. Sie können mich gerne zu seinen weiteren Erfahrungen, Projekten oder technischen Kompetenzen fragen.",
 
-  ar: "يسعدني مساعدتك في استكشاف هذا الموضوع بشكل أكبر. ومع ذلك، لم أجد معلومات موثقة كافية حول هذا الجانب تحديداً في الملف المهني لتجمّل. يمكنك سؤالي عن خبراته الأخرى أو مشاريعه أو مهاراته التقنية."
+    ar: "يسعدني مساعدتك في استكشاف هذا الموضوع بشكل أكبر. ومع ذلك، لم أجد معلومات موثقة كافية حول هذا الجانب تحديداً في الملف المهني للسيد شاه. يمكنك سؤالي عن خبراته الأخرى أو مشاريعه أو مهاراته التقنية."
 };
 
 
@@ -35,28 +37,62 @@
 const TEXT = {
   en: {
   projects: (count) =>
-    `Tajammul's résumé includes ${count} documented project${count === 1 ? "" : "s"}. I'd be happy to walk you through some of them.`,
+    `Mr. Shah's résumé documents ${count} project${count === 1 ? "" : "s"}.`,
 
   ai: (count) =>
     `${count} documented project${count === 1 ? "" : "s"} mention AI, machine learning, or generative AI.`,
 
+  machineLearning: (count) =>
+    `${count} documented project${count === 1 ? "" : "s"} mention machine learning.`,
+
+  generativeAi: (count) =>
+    `${count} documented project${count === 1 ? "" : "s"} mention generative AI.`,
+
+  automation: (count) =>
+    `${count} documented project${count === 1 ? "" : "s"} mention automation.`,
+
+  rpa: (count) =>
+    `${count} documented project${count === 1 ? "" : "s"} mention robotic process automation (RPA).`,
+
+  employerYear: (year) => `Documented employment records covering ${year}:`,
+
+  range: (from, to) => `Documented employment records overlapping ${from}–${to}:`,
+
   latest: (row) =>
-    `According to the résumé, Tajammul's most recent documented position is ${row.role} at ${row.company} (${row.period}).`,
+    `According to the résumé, Mr. Shah's most recent documented position is ${row.role} at ${row.company} (${row.period}).`,
 
   employers: (rows) =>
-    `Of course! Here is an overview of Tajammul's documented professional experience:\n${rows.join("\n")}`,
+    `Here is an overview of Mr. Shah's documented professional experience:\n${rows.join("\n")}`,
 
   jobTitles: (rows) =>
-    `Certainly! These are the professional roles listed in Tajammul's résumé:\n${rows.join("\n")}`,
+    `The professional roles listed in Mr. Shah's résumé are:\n${rows.join("\n")}`,
 
   technology: (name, projects) => projects.length
-    ? `Absolutely! Tajammul's experience with ${name} is reflected in the following documented ${projects.length === 1 ? "project" : "projects"}:\n${projects.map(item =>
+    ? `Mr. Shah's résumé links ${name} to these ${projects.length === 1 ? "project" : "projects"}:\n${projects.map(item =>
         `• ${item.title} — ${item.company} (${item.period})`
-      ).join("\n")}\n\nI'd be happy to explain the responsibilities and technical contributions associated with these projects.`
-    : `Certainly! ${name} is listed among Tajammul's documented skills. However, the résumé does not specify a particular project demonstrating its use.`,
+      ).join("\n")}\nThis project evidence does not by itself establish a duration or professional-use level.`
+    : `${name} is listed among Mr. Shah's documented skills, but the résumé does not link it to a specific project or state its duration or professional-use level.`,
 
   found: (records) =>
-    `Of course! I found some relevant information in Tajammul's professional profile:\n${records.join("\n")}\n\nI hope this gives you a helpful starting point.`,
+    `Here is the relevant information from Mr. Shah's professional profile:\n${records.join("\n")}`,
+
+  durations: (rows) => `Approximate documented employment durations, based on the source date precision:\n${rows.join("\n")}`,
+
+  gaps: (rows) => `Intervals not covered by dated employment records:\n${rows.join("\n")}`,
+
+  noGaps: "No gaps are evident between the dated employment records; missing or partial dates may limit this comparison.",
+
+  overlap: (rows) => `Documented employment periods overlap:\n${rows.join("\n")}`,
+
+  noOverlap: "No overlapping employment periods can be established from the recorded dates.",
+
+  incompleteDates: "Some employment dates are missing or too imprecise to verify this fully.",
+
+  overlapNote: "The résumé records dates at month-level precision; the overlapping month is shown without inferring a day.",
+
+  qualifications: (rows) => `Documented qualifications:\n${rows.join("\n")}`,
+
+  certificationDateUnknown: (rows) => `The supplied records do not document a date for these certifications:\n${rows.join("\n")}`,
 
   evidenceLabel: "Supporting information"
   },
@@ -119,8 +155,8 @@ const TEXT = {
     noGaps: "Zwischen den datierten Beschäftigungen sind keine Lücken erkennbar; fehlende oder unvollständige Daten können den Vergleich einschränken.",
     overlap: (rows) => `Dokumentierte Beschäftigungszeiträume überschneiden sich:\n${rows.join("\n")}`,
     technology: (name, projects) => projects.length
-      ? `${name} ist in ${projects.length} Projekten dokumentiert:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}`
-      : `${name} ist als Kompetenz aufgeführt; eine projektspezifische Verwendung ist nicht dokumentiert.`,
+      ? `${name} ist im Lebenslauf mit ${projects.length} ${projects.length === 1 ? "Projekt" : "Projekten"} verknüpft:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}\nDies belegt für sich genommen weder eine bestimmte Dauer noch ein Niveau der beruflichen Anwendung.`
+      : `${name} ist als Kompetenz aufgeführt, aber der Lebenslauf verknüpft die Technologie mit keinem bestimmten Projekt und nennt weder Dauer noch berufliches Anwendungsniveau.`,
     found: (records) => `Relevante dokumentierte Einträge:\n${records.join("\n")}`,
     noOverlap: "Aus den erfassten Zeiträumen lässt sich keine Überschneidung belegen.",
     incompleteDates: "Einige Beschäftigungsdaten fehlen oder sind zu ungenau, um dies vollständig zu verifizieren.",
@@ -146,8 +182,8 @@ const TEXT = {
     noGaps: "لا تظهر فجوات بين فترات العمل المؤرخة؛ وقد تحد التواريخ المفقودة أو غير المكتملة من المقارنة.",
     overlap: (rows) => `توجد فترات عمل موثقة متداخلة:\n${rows.join("\n")}`,
     technology: (name, projects) => projects.length
-      ? `تقنية ${name} موثقة في ${projects.length} من المشاريع:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}`
-      : `تقنية ${name} مدرجة ضمن المهارات الموثقة، لكن لا يوجد استخدام محدد لها في مشروع.`,
+      ? `يربط السجل ${name} بـ ${projects.length} من المشاريع:\n${projects.map((item) => `• ${item.title} — ${item.company} (${item.period})`).join("\n")}\nولا يثبت ذلك وحده مدة الخبرة أو مستوى الاستخدام المهني.`
+      : `تقنية ${name} مدرجة ضمن المهارات الموثقة، لكن السيرة الذاتية لا تربطها بمشروع محدد ولا تذكر مدتها أو مستوى استخدامها المهني.`,
     found: (records) => `السجلات الموثقة ذات الصلة:\n${records.join("\n")}`,
     noOverlap: "لا يمكن إثبات تداخل فترات العمل من التواريخ المسجلة.",
     incompleteDates: "بعض تواريخ العمل مفقودة أو غير دقيقة بما يكفي للتحقق الكامل.",
@@ -372,7 +408,7 @@ function bm25(docs, queryTerms, question) {
 }
 
 function clausesFor(question) {
-  const parts = String(question).split(/\s+(AND|OR|UND|ODER|و|أو)\s+/iu);
+  const parts = String(question).split(/(?<!-\s)\s+(AND|OR|UND|ODER|أو)\s+/iu);
   if (parts.length < 3) return { operator: null, clauses: [question] };
   const operator = ["or", "oder", "أو"].includes(normalize(parts[1])) ? "OR" : "AND";
   return { operator, clauses: parts.filter((_, index) => index % 2 === 0).map((part) => part.trim()) };
@@ -407,27 +443,378 @@ function mentionedCompanyTokens(model, question) {
   return [...known].filter((token) => hasPhrase(question, token));
 }
 
-function findProjectMentions(model, question) {
+function findProjectMentions(model, question, config = {}) {
   return (model.projects || []).filter((project) => {
     const texts = Object.values(project.localized || {}).flatMap((entry) =>
       [entry.title, entry.company, entry.client, entry.role, project.slug]
     ).filter(Boolean);
-    return texts.some((text) => hasPhrase(question, text));
+    const aliases = (config.projectAliases || [])
+      .filter((item) => item.projectId === project.id)
+      .flatMap((item) => Object.values(item.aliases || {}).flat());
+    return [...texts, ...aliases].some((text) => hasPhrase(question, text));
   });
 }
 
-function classify(question, model, config, language) {
+const INDUSTRY_ALIASES = [
+  { id: "defense", aliases: ["defense", "defence", "military", "verteidigung", "wehrtechnik", "الدفاع", "عسكري"] },
+  { id: "aerospace", aliases: ["aerospace", "aeronautics", "aviation", "space industry", "luftfahrt", "raumfahrt", "الفضاء", "الطيران"] },
+  { id: "medical", aliases: ["medical", "healthcare", "health care", "medicine", "medizin", "gesundheitswesen", "الرعاية الصحية", "القطاع الطبي", "الصحة"] },
+  { id: "devops", aliases: ["devops", "cloud engineering", "cloud infrastructure", "platform engineering", "site reliability", "cloud", "cloud computing", "cloud engineering", "cloud computing", "السحابة"] },
+  { id: "cybersecurity", aliases: ["cybersecurity", "cyber security", "information security", "application security", "cybersicherheit", "informationssicherheit", "الأمن السيبراني", "الأمن المعلوماتي"] },
+  { id: "ai", aliases: ["artificial intelligence industry", "ai industry", "machine learning industry", "artificial intelligence", "machine learning", "generative ai", "künstliche intelligenz", "الذكاء الاصطناعي", "تعلم الآلة"] }
+];
+
+const INDUSTRY_GUIDANCE = {
+  defense: {
+    skills: ["embedded", "safety", "security", "test", "verification", "hil", "automation"],
+    roles: {
+      en: "embedded-software verification or safety-critical systems test roles",
+      de: "Verifikation eingebetteter Software oder Tests sicherheitskritischer Systeme",
+      ar: "أدوار التحقق من البرمجيات المضمنة أو اختبار الأنظمة الحرجة للسلامة"
+    },
+    applications: {
+      en: "verification, validation, embedded systems, and safety/security testing",
+      de: "Verifikation, Validierung, eingebettete Systeme sowie Safety- und Security-Tests",
+      ar: "التحقق والتصديق والأنظمة المضمنة واختبارات السلامة والأمن"
+    }
+  },
+  aerospace: {
+    skills: ["embedded", "safety", "test", "verification", "hil", "automation", "systems"],
+    roles: {
+      en: "embedded-systems verification, systems testing, or test-automation roles",
+      de: "Verifikation eingebetteter Systeme, Systemtests oder Testautomatisierung",
+      ar: "أدوار التحقق من الأنظمة المضمنة أو اختبار الأنظمة أو أتمتة الاختبار"
+    },
+    applications: {
+      en: "systems verification, test automation, safety-oriented validation, and predictive-maintenance data workflows",
+      de: "Systemverifikation, Testautomatisierung, sicherheitsorientierte Validierung und Datenabläufe für vorausschauende Wartung",
+      ar: "التحقق من الأنظمة وأتمتة الاختبار والتحقق الموجه للسلامة وتدفقات بيانات الصيانة التنبؤية"
+    }
+  },
+  medical: {
+    skills: ["test", "verification", "automation", "software", "python", "api"],
+    roles: {
+      en: "software quality, verification, validation, or test-automation roles—not clinical roles",
+      de: "Softwarequalität, Verifikation, Validierung oder Testautomatisierung – keine klinischen Tätigkeiten",
+      ar: "أدوار جودة البرمجيات أو التحقق أو التصديق أو أتمتة الاختبار، وليس أدواراً سريرية"
+    },
+    applications: {
+      en: "software verification, quality assurance, traceability, and test automation",
+      de: "Softwareverifikation, Qualitätssicherung, Rückverfolgbarkeit und Testautomatisierung",
+      ar: "التحقق من البرمجيات وضمان الجودة وإمكانية التتبع وأتمتة الاختبار"
+    }
+  },
+  devops: {
+    skills: ["jenkins", "git", "python", "test", "automation", "api", "cloud"],
+    roles: {
+      en: "CI/CD quality engineering, test automation, or platform-validation roles",
+      de: "CI/CD-Qualitätssicherung, Testautomatisierung oder Plattformvalidierung",
+      ar: "أدوار جودة CI/CD أو أتمتة الاختبار أو التحقق من المنصات"
+    },
+    applications: {
+      en: "pipeline validation, automated testing, release verification, and infrastructure workflows",
+      de: "Pipeline-Validierung, automatisierte Tests, Release-Verifikation und Infrastrukturabläufe",
+      ar: "التحقق من خطوط التنفيذ والاختبار الآلي والتحقق من الإصدارات وسير عمل البنية التحتية"
+    }
+  },
+  cybersecurity: {
+    skills: ["security", "cyber", "iso-sae-21434", "pki", "hsm", "secure-boot", "fuzz"],
+    roles: {
+      en: "product-security verification, security testing, or embedded cybersecurity validation",
+      de: "Produktsicherheitsverifikation, Security-Tests oder Validierung eingebetteter Cybersicherheit",
+      ar: "أدوار التحقق من أمن المنتجات أو اختبار الأمن أو التحقق من الأمن السيبراني للأنظمة المضمنة"
+    },
+    applications: {
+      en: "security verification, secure boot, cryptographic key handling, and robustness testing",
+      de: "Security-Verifikation, Secure Boot, kryptografische Schlüsselverwaltung und Robustheitstests",
+      ar: "التحقق الأمني والإقلاع الآمن وإدارة المفاتيح المشفرة واختبارات المتانة"
+    }
+  },
+  ai: {
+    skills: ["python", "api", "automation", "test", "javascript", "data"],
+    roles: {
+      en: "AI application quality engineering, integration testing, or automation roles; AI model-development experience is not established",
+      de: "Qualitätssicherung für KI-Anwendungen, Integrationstests oder Automatisierung; Erfahrung in der KI-Modellentwicklung ist nicht belegt",
+      ar: "أدوار جودة تطبيقات الذكاء الاصطناعي أو اختبار التكامل أو الأتمتة؛ ولا تثبت خبرة تطوير النماذج"
+    },
+    applications: {
+      en: "testing AI-enabled software, validating APIs and workflows, and automating repeatable checks",
+      de: "Testen KI-gestützter Software, Validierung von APIs und Abläufen sowie Automatisierung wiederholbarer Prüfungen",
+      ar: "اختبار البرمجيات المدعومة بالذكاء الاصطناعي والتحقق من واجهات البرمجة وسير العمل وأتمتة الفحوصات المتكررة"
+    }
+  }
+};
+
+function extractIndustries(question, model = {}) {
+  const matched = INDUSTRY_ALIASES.filter((industry) =>
+    industry.aliases.some((alias) => hasPhrase(question, alias))
+  );
+  const canonical = (model.industries || []).filter((industry) =>
+    Object.values(industry.labels || {}).some((label) => hasPhrase(question, label))
+  );
+  for (const item of canonical) {
+    const id = String(item.id || "").replace(/^industry:/u, "");
+    if (!matched.some((industry) => industry.id === id)) matched.push({ id, aliases: Object.values(item.labels || {}) });
+  }
+  return matched;
+}
+
+function industryIntent(industryId, concepts, question) {
+  const normalized = normalize(question);
+  const specific = {
+    defense: [
+      [/\b(ai|llm|machine learning|generative ai)\b/u, "defense-ai-applicability"],
+      [/\b(cybersecurity|cyber security|security)\b/u, "defense-cybersecurity-applicability"],
+      [/\b(software engineering|software development)\b/u, "defense-software-engineering"],
+      [/\b(autonomous|autonomy|robotics)\b/u, "defense-autonomous-systems"],
+      [/\b(data analytics|analytics|data science)\b/u, "defense-data-analytics"]
+    ],
+    aerospace: [
+      [/\b(ai|llm|machine learning|generative ai)\b/u, "aerospace-ai-applicability"],
+      [/\b(software engineering|software development)\b/u, "aerospace-software-engineering"],
+      [/\b(automation|automated)\b/u, "aerospace-automation"],
+      [/\b(predictive maintenance|maintenance analytics)\b/u, "aerospace-predictive-maintenance"],
+      [/\b(data analytics|analytics|data science)\b/u, "aerospace-data-analytics"]
+    ],
+    medical: [
+      [/\b(ai|llm|machine learning|generative ai)\b/u, "healthcare-ai-applicability"],
+      [/\b(data analytics|analytics|data science)\b/u, "medical-data-analytics"],
+      [/\b(computer vision|image analysis)\b/u, "medical-computer-vision"],
+      [/\b(automation|automated)\b/u, "healthcare-automation"],
+      [/\b(software engineering|software development)\b/u, "medical-software-engineering"],
+      [/\b(predictive analytics|predictive maintenance)\b/u, "medical-predictive-analytics"]
+    ],
+    cybersecurity: [
+      [/\b(ai|llm|machine learning)\b/u, "security-ai-applicability"],
+      [/\b(threat detection|threat analysis)\b/u, "threat-detection-applicability"],
+      [/\b(data analytics|security analytics|analytics)\b/u, "security-analytics"],
+      [/\b(application security|appsec)\b/u, "application-security"],
+      [/\bcloud security\b/u, "cloud-security"],
+      [/\b(automation|automated)\b/u, "security-automation"]
+    ],
+    ai: [
+      [/\b(generative ai|genai)\b/u, "generative-ai-applicability"],
+      [/\b(llm|large language model)\b/u, "llm-application-development"],
+      [/\b(machine learning)\b/u, "machine-learning-applicability"],
+      [/\b(computer vision)\b/u, "computer-vision-applicability"],
+      [/\b(nlp|natural language processing)\b/u, "nlp-applicability"],
+      [/\b(automation|automated)\b/u, "ai-automation-applicability"],
+      [/\b(research)\b/u, "ai-research-applicability"],
+      [/\b(product development|product)\b/u, "ai-product-development"]
+    ]
+  };
+  if (specific[industryId]) {
+    const match = specific[industryId].find(([pattern]) => pattern.test(normalized));
+    if (match) return match[1];
+  }
+  if (industryId === "devops" && /\bcloud\b/u.test(normalized)) return "cloud-engineering-applicability";
+  if (industryId === "devops" && /\b(automation|infrastructure)\b/u.test(normalized)) return "infrastructure-automation";
+  if (industryId === "devops" && /\b(security)\b/u.test(normalized)) return "cloud-security-applicability";
+  if (industryId === "devops" && /\bplatform\b/u.test(normalized)) return "platform-engineering";
+  if (industryId === "devops" && /\b(reliability|sre)\b/u.test(normalized)) return "site-reliability-engineering";
+  if (industryId === "defense" && concepts.has("artificial-intelligence")) return "defense-ai-applicability";
+  if (industryId === "aerospace" && concepts.has("artificial-intelligence")) return "aerospace-ai-applicability";
+  if (industryId === "medical" && concepts.has("artificial-intelligence")) return "healthcare-ai-applicability";
+  if (industryId === "cybersecurity") return "cybersecurity-industry-applicability";
+  if (industryId === "devops") return "devops-industry-applicability";
+  if (industryId === "ai") return "ai-industry-applicability";
+  return `${industryId}-industry-applicability`;
+}
+
+function splitQuestionClauses(question) {
+  return String(question).split(/[,;]|\b(?:and|or|oder)\b|(?<!-\s)\bund\b|\s+أو\s+/iu)
+    .map((part) => part.trim())
+    .filter((part) => part.split(/\s+/u).length >= 4);
+}
+
+function contextualizeFollowup(question, model, config, history = []) {
+  if (!Array.isArray(history) || question.trim().split(/\s+/u).length > 5) return question;
+  const current = extractEntities(model, question, config);
+  if (Object.values(current).some((value) => Array.isArray(value) && value.length)) return question;
+  const priorUserQuestions = history.filter((item) => item?.role === "user" && typeof item.content === "string").slice(-3);
+  for (let index = priorUserQuestions.length - 1; index >= 0; index -= 1) {
+    const entities = extractEntities(model, priorUserQuestions[index].content, config);
+    const carried = [
+      ...entities.technologies,
+      ...entities.companies,
+      ...entities.jobTitles,
+      ...entities.projects,
+      ...entities.certifications,
+      ...entities.industries
+    ];
+    if (carried.length) return `${question} ${[...new Set(carried)].join(" ")}`;
+  }
+  return question;
+}
+
+function extractEntities(model, question, config = {}) {
+  const skills = findSkillMentions(model, config, question);
+  const companyNames = [
+    ...(model.companies || []).flatMap((item) => Object.values(item.names || {})),
+    ...(model.employment || []).flatMap((item) => Object.values(item.localized || {}).map((entry) => entry.company))
+  ].filter(Boolean);
+  const jobTitles = (model.employment || []).flatMap((item) =>
+    Object.values(item.localized || {}).map((entry) => entry.role).filter(Boolean)
+  );
+  const projectNames = (model.projects || []).flatMap((item) =>
+    Object.values(item.localized || {}).map((entry) => entry.title).filter(Boolean)
+  );
+  const certificationNames = (model.certifications || []).flatMap((item) => Object.values(item.localized || {})).filter(Boolean);
+  const profileNames = Object.values(model.profile?.localized || {}).map((entry) => entry.name).filter(Boolean);
+  const years = yearsIn(question);
+  const normalized = normalize(question);
+  const dateMatches = normalized.match(/\b(?:19|20)\d{2}(?:[-/]\d{1,2})?\b/gu) || [];
+  const durationMatches = normalized.match(/\b\d+(?:\.\d+)?\s*(?:years?|yrs?|months?|weeks?|jahre?n?|monate?n?|سنوات|سنة|أشهر|شهر)\b/gu) || [];
+  const levels = ["beginner", "intermediate", "advanced", "expert", "junior", "senior", "einsteiger", "fortgeschritten", "experte", "مبتدئ", "متوسط", "متقدم"]
+    .filter((level) => hasPhrase(question, level));
+  const leadership = ["team management", "people management", "technical leadership", "project leadership", "mentoring", "coaching", "teamführung", "teamleitung", "قيادة الفريق", "إدارة الفريق"]
+    .filter((term) => hasPhrase(question, term));
+  const unique = (values) => [...new Set(values)];
+
+  return {
+    candidates: unique(profileNames.filter((name) => hasPhrase(question, name))),
+    companies: unique(companyNames.filter((name) => hasPhrase(question, name))),
+    jobTitles: unique(jobTitles.filter((title) => hasPhrase(question, title))),
+    technologies: unique(skills.map((skill) => skill.names?.en || skill.id)),
+    technologyIds: unique(skills.map((skill) => skill.id)),
+    industries: extractIndustries(question, model).map(({ id }) => id),
+    dates: unique(dateMatches.length ? dateMatches : years.map(String)),
+    durations: unique(durationMatches),
+    experienceLevels: levels,
+    projects: unique(projectNames.filter((name) => hasPhrase(question, name))),
+    certifications: unique(certificationNames.filter((name) => hasPhrase(question, name))),
+    leadershipResponsibilities: unique(leadership)
+  };
+}
+
+function skillExperienceIntent(skill) {
+  const slug = skill.id.replace(/^skill:/u, "");
+  const aliases = {
+    "embedded-c": "embedded-systems-experience",
+    "test-automation": "testing-automation-experience",
+    "dspace-automationdesk": "technical-skill-experience",
+    "git-gitlab": "technical-skill-experience",
+    "fastapi": "fastapi-experience",
+    "python": "python-experience"
+  };
+  const candidate = aliases[slug] || `${slug}-experience`;
+  return INTENT_BY_ID.has(candidate) ? candidate : "technical-skill-experience";
+}
+
+function classifySingle(question, model, config, language) {
   const concepts = matchedConcepts(question, config);
   const years = yearsIn(question);
   const skills = findSkillMentions(model, config, question);
-  const projects = findProjectMentions(model, question);
+  const projects = findProjectMentions(model, question, config);
   const companyTokens = mentionedCompanyTokens(model, question);
+  const industries = extractIndustries(question, model);
   const countRequested = concepts.has("count") || /\b(how many|total|anzahl|gesamtzahl)\b|كم عدد|إجمالي/iu.test(normalize(question));
   const employment = concepts.has("employment") || concepts.has("company") || companyTokens.length > 0;
+  const normalized = normalize(question);
+  const firstJobRequested = concepts.has("first-employment") ||
+    /\b(first|earliest|initial|starting)\b.{0,40}\b(job|company|employer|position|role|work|career)\b/iu.test(question) ||
+    /\b(begin|start|started)\b.{0,30}\b(career|profession|work)\b/iu.test(question) ||
+    /أول.{0,20}(وظيفة|عمل|منصب)|بدأ.{0,20}مسيرته/iu.test(question);
+  const employmentStartRequested = /\b(when|what date|what year).{0,35}\b(start|started|begin|began|join|joined)\b|\b(start date|employment start)\b/iu.test(normalized) ||
+    /wann.{0,40}(begann|beginnt|startete|trat.{0,12}ein)|beschäftigungsbeginn|eintrittsdatum/iu.test(normalized) ||
+    /متى.{0,40}(بدأ|التحق)|تاريخ بدء العمل|تاريخ بداية العمل/u.test(question);
+  const employmentEndRequested = /\b(when|what date|what year).{0,35}\b(end|ended|leave|left)\b|\b(end date|employment end)\b/iu.test(normalized) ||
+    /wann.{0,40}(endete|beendete|verließ)|beschäftigungsende|austrittsdatum/iu.test(normalized) ||
+    /متى.{0,40}(انتهى|غادر)|تاريخ انتهاء العمل|تاريخ نهاية العمل/u.test(question);
+  const currentEmployerRequested = /\b(current employer|currently employed|where does .{0,20} work now|where is .{0,20} working now|works at present|present employer)\b/iu.test(normalized) ||
+    /\b(derzeitige[rn]? arbeitgeber|aktuelle[rn]? arbeitgeber|aktuell beschäftigt|arbeitet .{0,20} aktuell|arbeitet .{0,20} jetzt)\b/iu.test(normalized) ||
+    /جهة العمل الحالية|أين يعمل.{0,10}(الآن|حالياً)|يعمل.{0,10}(الآن|حالياً)/u.test(question);
+  const previousEmployerRequested = /\b(previous employer|employer before|immediately before|previous company)\b/iu.test(normalized) ||
+    /\b(vorherige[rn]? arbeitgeber|arbeitgeber davor)\b/iu.test(normalized) || /جهة العمل السابقة|صاحب العمل السابق/u.test(question);
+  const historyRequested = /\b(complete|full|entire|chronological)\b.{0,25}\b(employment|career|work)\s+history\b/iu.test(normalized) ||
+    /\b(complete employment history|all employment records)\b/iu.test(normalized) ||
+    /\b(vollständig[\p{L}]*|gesamt[\p{L}]*)\b.{0,40}\b(beruflich[\p{L}]*\s+(laufbahn|werdegang|historie)|beschäftigungshistorie)\b/iu.test(normalized) ||
+    /السجل الوظيفي الكامل|التاريخ المهني الكامل|التاريخ الوظيفي الكامل/u.test(question);
+  const roleHistoryRequested = /\b(previous job titles|role history|previous roles|career roles)\b/iu.test(normalized) ||
+    /\b(frühere positionen|beruflicher werdegang)\b/iu.test(normalized) || /المسميات الوظيفية السابقة|المناصب السابقة/u.test(question);
+  const careerProgressionRequested = /\b(career.{0,20}(progress|progressed|growth|developed)|role progression|professional growth)\b|karriereentwicklung|berufliche entwicklung|التدرج المهني|التطور الوظيفي/iu.test(normalized) ||
+    /karriere.{0,24}(entwickelt|entwicklung)|berufliche[nr]? entwicklung|beruflichen werdegang/iu.test(normalized) ||
+    /تطور.{0,20}(المسيرة المهنية|المسار المهني)|تطورت.{0,20}مسيرته المهنية/u.test(question);
+  const teamManagementRequested = /\b(team management|people management|managed (?:a |an |the )?team|managed direct reports)\b|teamführung|teamleitung|إدارة الفريق/iu.test(normalized);
+  const teamLeadershipRequested = /\bled.{0,30}\bengineering teams?\b|engineering team leadership|قيادة الفريق/iu.test(normalized);
+  const projectLeadershipRequested = /\b(project leadership|led (?:a )?project|led.{0,20}technical projects?|managed (?:a )?project team)\b|projektleitung|قيادة المشروع/iu.test(normalized);
+  const technicalLeadershipRequested = /\b(technical leadership|led technical teams?|technical team lead)\b|technische führung|القيادة التقنية/iu.test(normalized);
+  const totalExperienceRequested = /\b(total|overall|all|entire|professional)\b.{0,30}\b(years?|duration)\b.{0,25}\b(experience|work|career|employment)\b/iu.test(normalized) ||
+    /\b(how many years).{0,50}\b(working professionally|professional experience|career|(?:he|she|they)\s+work(?:ed|ing)?)\b/iu.test(normalized) ||
+    /\bhow long\b.{0,60}\b(working professionally|professionally|career|overall)\b/iu.test(normalized) ||
+    /\b(gesamte|gesamten|berufliche)\b.{0,30}\b(berufserfahrung|beschäftigungsdauer)\b/iu.test(normalized) ||
+    /إجمالي.{0,30}(الخبرة|سنوات العمل)|سنوات الخبرة المهنية/u.test(question);
+  const asksApplicability = /\b(apply|applicable|transfer|transferable|benefit|use|used|useful|suitable|fit|potential|could|would)\b/iu.test(normalized) ||
+    ["einsetzen", "übertragbar", "anwendbar", "geeignet", "nutzen", "übertragen"].some((term) => hasPhrase(question, term)) ||
+    ["يمكن تطبيق", "يمكن استخدام", "يمكن نقل", "الاستفادة", "تفيد", "ملائم", "قابل للتطبيق"].some((term) => hasPhrase(question, term));
+
+  if (firstJobRequested) {
+    return {
+      intent: "first-employment",
+      confidence: 1,
+      concepts,
+      years,
+      skills,
+      projects
+    };
+  }
+
+  if (employmentStartRequested && employment) {
+    return { intent: "employment-start-date", confidence: 1, concepts, years, skills, projects, companyTokens };
+  }
+  if (employmentEndRequested && employment) {
+    return { intent: "employment-end-date", confidence: 1, concepts, years, skills, projects, companyTokens };
+  }
+
+  if (currentEmployerRequested) return { intent: "current-employer", confidence: 1, concepts, years, skills, projects };
+  if (previousEmployerRequested) return { intent: "previous-employer", confidence: 1, concepts, years, skills, projects };
+  if (historyRequested) return { intent: "employment-history", confidence: 1, concepts, years, skills, projects };
+  if (roleHistoryRequested) return { intent: "role-history", confidence: 1, concepts, years, skills, projects };
+  if (careerProgressionRequested) return { intent: "career-progression", confidence: 0.9, concepts, years, skills, projects };
+  if (teamManagementRequested) return { intent: "team-management-experience", confidence: 0.95, concepts, years, skills, projects };
+  if (projectLeadershipRequested) return { intent: "project-leadership", confidence: 0.95, concepts, years, skills, projects };
+  if (technicalLeadershipRequested) return { intent: "technical-leadership", confidence: 0.95, concepts, years, skills, projects };
+  if (teamLeadershipRequested) return { intent: "leadership-experience", confidence: 0.95, concepts, years, skills, projects };
+
   const projectContext = concepts.has("project") || projects.length > 0;
+  const hasExperience = concepts.has("experience") ||
+    /\b(experience|experienced|erfahrung|worked|used|deployed|deployment|hands on|hands-on)\b|خبرة|خبرته|الخبرة|استخدم/iu.test(normalize(question));
+  if (industries.length && asksApplicability) {
+    return { intent: industryIntent(industries[0].id, concepts, question), confidence: 0.92, concepts, years, skills, projects, industries };
+  }
+  if (concepts.has("ai-experience") || (concepts.has("artificial-intelligence") && hasExperience)) {
+    return { intent: "ai-experience", confidence: 1, concepts, years, skills, projects };
+  }
+  if (skills.length && hasExperience) {
+    return { intent: skillExperienceIntent(skills[0]), confidence: 1, concepts, years, skills, projects };
+  }
+  if (hasExperience && /\b(production|production-ready|live deployment|in production|deployed|deployment)\b|produktivbetrieb/iu.test(normalized)) {
+    return { intent: "production-deployment-experience", confidence: 0.9, concepts, years, skills, projects };
+  }
+  if (skills.length && (/\b(proficien\w*|skill level|how good|expertise level|kompetenzniveau|kenntnisstand)\b/iu.test(normalized) ||
+      ["wie gut", "kenntnisstand", "kompetenzniveau"].some((term) => hasPhrase(question, term)) ||
+      /مستوى.{0,16}(المهارة|الخبرة|إتقانه|إتقان|كفاءته|الكفاءة)/u.test(question))) {
+    return { intent: "technology-proficiency", confidence: 0.9, concepts, years, skills, projects };
+  }
+  if (skills.length && /\b(how many years|years of experience|duration of experience|seit wann)\b|سنوات.{0,15}خبرة/iu.test(normalized)) {
+    return { intent: "technology-experience-duration", confidence: 0.9, concepts, years, skills, projects };
+  }
+  if (totalExperienceRequested && !skills.length) {
+    return { intent: "professional-experience", confidence: 0.95, concepts, years, skills, projects };
+  }
+  if (concepts.has("proactive-initiative")) {
+    return { intent: "initiative-experience", confidence: 1, concepts, years, skills, projects };
+  }
+  if (concepts.has("leadership-qualities")) {
+    return { intent: "leadership-qualities", confidence: 1, concepts, years, skills, projects };
+  }
+  if (concepts.has("leadership-experience") || (concepts.has("leadership") && hasExperience)) {
+    return { intent: "leadership-experience", confidence: 1, concepts, years, skills, projects };
+  }
   if (countRequested && concepts.has("machine-learning")) {
     return { intent: "count-ml-projects", confidence: 1, concepts, years, skills, projects };
   }
+
   if (countRequested && concepts.has("generative-ai")) {
     return { intent: "count-genai-projects", confidence: 1, concepts, years, skills, projects };
   }
@@ -439,8 +826,10 @@ function classify(question, model, config, language) {
   if (countRequested && projectContext) return { intent: "count-projects", confidence: 1, concepts, years, skills, projects };
   if (concepts.has("overlap")) return { intent: "employment-overlap", confidence: 1, concepts, years, skills, projects };
   if (concepts.has("employment-gap")) return { intent: "employment-gaps", confidence: 1, concepts, years, skills, projects };
-  if (concepts.has("duration") && employment) return { intent: "employment-duration", confidence: 1, concepts, years, skills, projects, companyTokens };
-  if (concepts.has("latest") && employment) return { intent: "latest-employer", confidence: 1, concepts, years, skills, projects };
+  if (concepts.has("duration") && (employment || !projectContext)) {
+    return { intent: "employment-duration", confidence: 1, concepts, years, skills, projects, companyTokens };
+  }
+  if (concepts.has("latest") && (employment || concepts.has("role"))) return { intent: "latest-employment", confidence: 1, concepts, years, skills, projects };
   if (years.length >= 2 && employment) {
     return { intent: "employment-range", confidence: 1, concepts, years, skills, projects, companyTokens };
   }
@@ -467,9 +856,12 @@ function classify(question, model, config, language) {
     return { intent: "skill-search", confidence: skills.length ? 1 : 0.9, concepts, years, skills, projects };
   }
   if (concepts.has("certification")) return { intent: "certification-search", confidence: 1, concepts, years, skills, projects };
-  if (concepts.has("education")) return { intent: "education-search", confidence: 1, concepts, years, skills, projects };
+  if (concepts.has("education") || /\b(qualifications?|degrees?|university|education|academic background)\b|qualifikationen|abschluss|ausbildung|المؤهلات|التعليم|الشهادات/iu.test(normalized)) {
+    return { intent: "education-search", confidence: 1, concepts, years, skills, projects };
+  }
   if (concepts.has("role")) return { intent: "job-titles", confidence: 1, concepts, years, skills, projects };
-  if (employment && /\b(list|all|previous|former|past)\b|frühere|bisherige|جميع|السابقة/iu.test(normalize(question))) {
+  if (concepts.has("employer-list") ||
+      (employment && /\b(list|all|previous|former|past)\b|frühere|bisherige|جميع|السابقة/iu.test(normalize(question)))) {
     return { intent: "employer-list", confidence: 1, concepts, years, skills, projects };
   }
   if (concepts.has("company") || (years.length && employment)) return { intent: "employer-search", confidence: 0.95, concepts, years, skills, projects };
@@ -478,9 +870,57 @@ function classify(question, model, config, language) {
   return { intent: "semantic-search", confidence: 0.35, concepts, years, skills, projects, ambiguous: true, language };
 }
 
+function classify(question, model, config, language, history = []) {
+  const effectiveQuestion = contextualizeFollowup(question, model, config, history);
+  const contextUsed = effectiveQuestion !== question;
+  const primary = classifySingle(effectiveQuestion, model, config, language);
+  const entities = extractEntities(model, effectiveQuestion, config);
+  const detected = [primary.intent];
+  for (const clause of splitQuestionClauses(effectiveQuestion)) {
+    const match = classifySingle(clause, model, config, language);
+    if (match.confidence >= 0.65 && !["semantic-search", "keyword-search"].includes(match.intent)) detected.push(match.intent);
+  }
+  const hasExperience = /\b(experience|experienced|worked|used|berufserfahrung|erfahrung)\b|خبرة|استخدم/iu.test(normalize(effectiveQuestion));
+  if (hasExperience && primary.skills.length > 1) {
+    detected.push(...primary.skills.map(skillExperienceIntent));
+  }
+  if (/\b(production|production-ready|live deployment|in production|produktivbetrieb)\b/iu.test(normalize(effectiveQuestion)) && hasExperience) {
+    detected.push("production-deployment-experience");
+  }
+  if (/\b(how many years|years of experience|duration of experience)\b|سنوات.{0,15}خبرة/iu.test(normalize(effectiveQuestion)) && primary.skills.length) {
+    detected.push("technology-experience-duration");
+  }
+  const industryMatches = primary.industries || extractIndustries(effectiveQuestion, model);
+  if (industryMatches.length && /\b(apply|applied|application|applications|applicable|transfer|transferable|benefit|use|used|suitable|fit|potential|could|would)\b/iu.test(normalize(effectiveQuestion))) {
+    detected.push(...industryMatches.map((industry) => industryIntent(industry.id, primary.concepts, effectiveQuestion)));
+  }
+  const intents = [...new Set(detected.filter((id) => INTENT_BY_ID.has(id)))];
+  return {
+    ...primary,
+    intents: intents.length ? intents : ["semantic-search"],
+    intentCategory: intentCategory(primary.intent),
+    intentCategories: [...new Set(intents.map(intentCategory))],
+    confidenceBand: primary.confidence >= 0.85 ? "high" : primary.confidence >= 0.65 ? "medium" : "low",
+    contextUsed,
+    entities
+  };
+}
+
 function monthValue(date, edge) {
   if (!date || !Number.isInteger(date.year)) return null;
   return date.year * 12 + (date.month || (edge === "start" ? 1 : 12));
+}
+
+const MONTH_NAMES = {
+  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+  de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+};
+
+function monthYear(date, language) {
+  if (!Number.isInteger(date?.year)) return null;
+  const month = Number.isInteger(date.month) ? MONTH_NAMES[language]?.[date.month - 1] : null;
+  return month ? `${month} ${date.year}` : String(date.year);
 }
 
 function formatEmployment(item, language) {
@@ -523,70 +963,99 @@ function documentSummary(item, limit = 360) {
   return `${item.title}: ${body.slice(0, limit)}`;
 }
 
+const CURRENT_EMPLOYMENT_UNKNOWN = {
+  en: "The supplied résumé records do not explicitly identify a current employer. The latest dated position is not proof of current employment.",
+  de: "Der bereitgestellte Lebenslauf kennzeichnet keinen aktuellen Arbeitgeber ausdrücklich. Die jüngste datierte Position belegt keine aktuelle Beschäftigung.",
+  ar: "لا يحدد السجل المقدم جهة عمل حالية صراحةً. ولا يثبت أحدث منصب مؤرخ استمرار العمل حالياً."
+};
 
+function isExplicitlyCurrent(item) {
+  if (item.isCurrent === true || item.current === true || item.status === "current") return true;
+  return Object.values(item.localized || {}).some((entry) =>
+    /\b(present|current|ongoing|heute|gegenwart)\b|حتى الآن|حالياً/iu.test(entry.period || "")
+  );
+}
 
+function industryApplicabilityAnswer(model, language, requestedIndustries) {
+  const evidence = [];
+  const sections = [];
+  const industryName = (id) => ({
+    defense: { en: "defense", de: "Verteidigung", ar: "الدفاع" },
+    aerospace: { en: "aerospace", de: "Luft- und Raumfahrt", ar: "الطيران والفضاء" },
+    medical: { en: "medical and healthcare", de: "Medizin und Gesundheitswesen", ar: "الطب والرعاية الصحية" },
+    devops: { en: "DevOps and cloud", de: "DevOps und Cloud", ar: "DevOps والسحابة" },
+    cybersecurity: { en: "cybersecurity", de: "Cybersicherheit", ar: "الأمن السيبراني" },
+    ai: { en: "AI", de: "KI", ar: "الذكاء الاصطناعي" }
+  }[id]?.[language] || id);
+  const directIndustryIds = new Set((model.industries || []).map((industry) => industry.id));
 
-
-
-
-
-function makeConversational(answer, language, intent) {
-  if (!answer || answer === UNKNOWN[language]) {
-    return answer;
+  for (const industry of requestedIndustries) {
+    const id = industry.id;
+    const guidance = INDUSTRY_GUIDANCE[id];
+    if (!guidance) continue;
+    const relevantSkills = (model.skills || []).filter((skill) => {
+      const searchable = normalize(`${skill.id} ${Object.values(skill.names || {}).join(" ")}`);
+      return guidance.skills.some((term) => searchable.includes(normalize(term)));
+    });
+    const relevantSkillIds = new Set(relevantSkills.map((skill) => skill.id));
+    const relevantProjects = (model.projects || []).filter((project) =>
+      (project.skillIds || []).some((skillId) => relevantSkillIds.has(skillId)) ||
+      (project.industryIds || []).some((industryId) => normalize(industryId).includes(normalize(id)))
+    );
+    const relevantProjectIds = new Set(relevantProjects.map((project) => project.id));
+    const relevantEmployment = (model.employment || []).filter((item) =>
+      relevantProjectIds.has(item.projectId) ||
+      (item.industryIds || []).some((industryId) => normalize(industryId).includes(normalize(id)))
+    );
+    const name = industryName(id);
+    const skillLabels = relevantSkills.map((skill) => skill.names?.[language] || skill.names?.en).filter(Boolean);
+    const projectLabels = relevantProjects.map((project) => project.localized?.[language]?.title || project.slug);
+    const directlyDocumented = directIndustryIds.has(`industry:${id}`) ||
+      relevantProjects.some((project) => (project.industryIds || []).includes(`industry:${id}`)) ||
+      relevantEmployment.some((item) => (item.industryIds || []).includes(`industry:${id}`));
+    const details = language === "en"
+      ? [
+        directlyDocumented
+          ? `Documented ${name} experience: ${projectLabels.join(", ") || "see the linked employment evidence"}.`
+          : `The résumé does not document employment in ${name}; this is a transferability assessment, not a claim of prior industry experience.`,
+        `Relevant documented skills: ${skillLabels.join(", ") || "no direct skill match was identified"}.`,
+        projectLabels.length ? `Related documented projects: ${projectLabels.join(", ")}.` : "",
+        `Potential applications: ${guidance.applications.en}.`,
+        `Potential roles to explore: ${guidance.roles.en}.`,
+        "Evidence alignment is limited to the listed résumé overlap. A role-specific suitability estimate or skills gap cannot be established without the job requirements."
+      ]
+      : language === "de"
+        ? [
+          directlyDocumented
+            ? `Dokumentierte Erfahrung in ${name}: ${projectLabels.join(", ") || "siehe verknüpfte Beschäftigungsnachweise"}.`
+            : `Der Lebenslauf dokumentiert keine Beschäftigung in ${name}; dies ist eine Einschätzung der Übertragbarkeit und kein Nachweis früherer Branchenerfahrung.`,
+          `Relevante dokumentierte Kompetenzen: ${skillLabels.join(", ") || "keine direkte Kompetenzübereinstimmung festgestellt"}.`,
+          projectLabels.length ? `Verwandte dokumentierte Projekte: ${projectLabels.join(", ")}.` : "",
+          `Mögliche Anwendungsbereiche: ${guidance.applications.de}.`,
+          `Mögliche Rollen: ${guidance.roles.de}.`,
+          "Die Übereinstimmung beschränkt sich auf die genannten Lebenslaufbelege. Eine rollenspezifische Eignung oder Kompetenzlücke lässt sich ohne Stellenanforderungen nicht bestimmen."
+        ]
+        : [
+          directlyDocumented
+            ? `الخبرة الموثقة في ${name}: ${projectLabels.join("، ") || "راجع أدلة العمل المرتبطة"}.`
+            : `لا توثق السيرة الذاتية عملاً في مجال ${name}؛ هذا تقييم لقابلية نقل المهارات وليس ادعاءً بخبرة سابقة في المجال.`,
+          `المهارات الموثقة ذات الصلة: ${skillLabels.join("، ") || "لم يُحدّد تطابق مباشر للمهارات"}.`,
+          projectLabels.length ? `المشاريع الموثقة ذات الصلة: ${projectLabels.join("، ")}.` : "",
+          `تطبيقات محتملة: ${guidance.applications.ar}.`,
+          `أدوار محتملة للاستكشاف: ${guidance.roles.ar}.`,
+          "يقتصر التوافق على الأدلة المذكورة في السيرة الذاتية. ولا يمكن تقدير الملاءمة لوظيفة محددة أو فجوات المهارات دون متطلبات الوظيفة."
+        ];
+    sections.push(details.filter(Boolean).join("\n"));
+    evidence.push(
+      ...relevantSkills.map((skill) => ({ ...skill, title: skill.names?.[language] || skill.names?.en, type: "skill" })),
+      ...relevantProjects.map((project) => ({ ...displayProject(project, language), type: "project" })),
+      ...relevantEmployment.map((item) => ({ ...formatEmployment(item, language), type: "employment" }))
+    );
   }
+  return { answer: sections.join("\n\n"), evidence: sortAndUnique(evidence) };
+}
 
-  const prefixes = {
-    en: {
-      default: "Of course! ",
-      projects: "Certainly! ",
-      employment: "I'd be happy to help. ",
-      technology: "Absolutely! "
-    },
-    de: {
-      default: "Sehr gerne! ",
-      projects: "Natürlich! ",
-      employment: "Gerne gebe ich Ihnen einen Überblick. ",
-      technology: "Selbstverständlich! "
-    },
-    ar: {
-      default: "بكل سرور! ",
-      projects: "بالتأكيد! ",
-      employment: "يسعدني أن أقدم لك نظرة عامة. ",
-      technology: "بكل تأكيد! "
-    }
-  };
-
-  const category =
-    intent.startsWith("project") || intent.startsWith("count")
-      ? "projects"
-      : intent.startsWith("employment") ||
-        intent.startsWith("employer")
-        ? "employment"
-        : intent.includes("technology") ||
-          intent.includes("skill")
-          ? "technology"
-          : "default";
-
-  const prefix = prefixes[language][category];
-
-  // Avoid adding a greeting when a template already has one.
-  if (/^(of course|certainly|absolutely|sehr gerne|natürlich|بكل سرور)/iu.test(answer.trim())) {
-    return answer;
-  }
-
-  return prefix + answer.charAt(0).toLowerCase() + answer.slice(1);
-  }
-
-
-
-
-
-
-
-
-
-
-function responseFor(model, config, question, requestedLanguage = "en") {
+function responseForSingle(model, config, question, requestedLanguage = "en") {
   const language = languageOf(question, requestedLanguage);
   const text = TEXT[language];
   const intent = classify(question, model, config, language);
@@ -620,10 +1089,186 @@ function responseFor(model, config, question, requestedLanguage = "en") {
   const companyMatches = (row) => !(intent.companyTokens || []).length ||
     intent.companyTokens.some((token) => hasPhrase(row.company, token));
 
+
+
+
+
+  if (intent.intent === "first-employment") {
+
+    const first = selectEmployment(() => true)
+      .filter(item => item.start !== null)
+      .sort((a, b) => a.start - b.start)[0];
+
+    if (first) {
+      answer = language === "en"
+        ? `Mr. Shah's earliest documented professional position was ${first.role} at ${first.company} (${first.period}).`
+        : language === "de"
+          ? `Die früheste dokumentierte berufliche Position von Herrn Shah war ${first.role} bei ${first.company} (${first.period}).`
+          : `أقدم منصب مهني موثق للسيد شاه هو ${first.role} لدى ${first.company} (${first.period}).`;
+
+      evidence = [first];
+    } else {
+      answer = UNKNOWN[language];
+    }
+
+  }
+
+  if (intent.intent === "employment-start-date" || intent.intent === "employment-end-date") {
+    const isStartDate = intent.intent === "employment-start-date";
+    const selected = employment.filter((item) => companyMatches(formatEmployment(item, language)));
+    const label = isStartDate
+      ? language === "en" ? "Documented employment start dates:"
+        : language === "de" ? "Dokumentierte Beschäftigungsbeginne:" : "تواريخ بدء العمل الموثقة:"
+      : language === "en" ? "Documented employment end dates:"
+        : language === "de" ? "Dokumentierte Beschäftigungsenden:" : "تواريخ انتهاء العمل الموثقة:";
+    const notRecorded = language === "en" ? "not documented"
+      : language === "de" ? "nicht dokumentiert" : "غير موثق";
+    const rows = selected.map((item) => {
+      const row = formatEmployment(item, language);
+      const date = monthYear(isStartDate ? item.startDate : item.endDate, language) || notRecorded;
+      return `• ${row.company} — ${row.role}: ${date}`;
+    });
+    answer = rows.length ? `${label}\n${rows.join("\n")}` : UNKNOWN[language];
+    evidence = selected.map((item) => ({ ...formatEmployment(item, language), type: "employment" }));
+  } else if (intent.intent === "current-employer") {
+    const current = employment.filter(isExplicitlyCurrent).map((item) => formatEmployment(item, language));
+    if (current.length) {
+      answer = text.employers(current.map((item) => `• ${item.company} — ${item.role} (${item.period})`));
+      evidence = current;
+    } else answer = CURRENT_EMPLOYMENT_UNKNOWN[language];
+  } else if (intent.intent === "previous-employer") {
+    const current = employment.filter(isExplicitlyCurrent);
+    const currentStart = Math.min(...current.map((item) => monthValue(item.startDate, "start")).filter(Number.isFinite));
+    const previous = Number.isFinite(currentStart)
+      ? employment.filter((item) => monthValue(item.endDate, "end") !== null && monthValue(item.endDate, "end") < currentStart)
+        .sort((a, b) => monthValue(b.endDate, "end") - monthValue(a.endDate, "end"))[0]
+      : null;
+    if (previous) {
+      const row = formatEmployment(previous, language);
+      answer = `• ${row.company} — ${row.role} (${row.period})`;
+      evidence = [row];
+    } else answer = CURRENT_EMPLOYMENT_UNKNOWN[language];
+  } else if (intent.intent === "employment-history" || intent.intent === "role-history") {
+    const ordered = selectEmployment(() => true).sort((a, b) => (a.start ?? Infinity) - (b.start ?? Infinity));
+    const rows = intent.intent === "role-history"
+      ? [...new Set(ordered.map((item) => item.role))].map((role) => `• ${role}`)
+      : ordered.map((item) => `• ${item.company} — ${item.role} (${item.period})`);
+    answer = rows.length
+      ? (intent.intent === "role-history" ? text.jobTitles(rows) : text.employers(rows))
+      : UNKNOWN[language];
+    evidence = ordered;
+  } else if (intent.intent === "career-progression") {
+    const ordered = selectEmployment(() => true).sort((a, b) => (a.start ?? Infinity) - (b.start ?? Infinity));
+    answer = ordered.length
+      ? language === "en"
+        ? `Chronological sequence of documented positions (titles only; no unrecorded promotion or seniority is inferred):\n${ordered.map((item) => `• ${item.role} — ${item.company} (${item.period})`).join("\n")}`
+        : language === "de"
+          ? `Chronologische Folge der dokumentierten Positionen (nur Titel; nicht belegte Beförderungen oder Hierarchiestufen werden nicht abgeleitet):\n${ordered.map((item) => `• ${item.role} — ${item.company} (${item.period})`).join("\n")}`
+          : `التسلسل الزمني للمناصب الموثقة (المسميات فقط؛ لا نستنتج ترقية أو مستوى وظيفياً غير موثق):\n${ordered.map((item) => `• ${item.role} — ${item.company} (${item.period})`).join("\n")}`
+      : UNKNOWN[language];
+    evidence = ordered;
+  } else if (intent.intent === "professional-experience") {
+    const rows = selectEmployment(() => true).filter((item) => item.start !== null && Number.isFinite(item.end))
+      .sort((a, b) => a.start - b.start);
+    const currentMonth = new Date().getUTCFullYear() * 12 + new Date().getUTCMonth() + 1;
+    const intervals = rows.map((item) => [item.start, Math.min(item.end, currentMonth)]);
+    const merged = [];
+    for (const interval of intervals) {
+      const previous = merged.at(-1);
+      if (previous && interval[0] <= previous[1] + 1) previous[1] = Math.max(previous[1], interval[1]);
+      else merged.push([...interval]);
+    }
+    const months = merged.reduce((total, [start, end]) => total + Math.max(0, end - start + 1), 0);
+    if (months) {
+      const years = Math.floor(months / 12);
+      const remainder = months % 12;
+      const futureDatesCapped = rows.some((item) => item.end > currentMonth);
+      answer = language === "en"
+        ? `The dated résumé records cover approximately ${years} years and ${remainder} months of non-overlapping professional employment through the current month${futureDatesCapped ? "; future-dated record endpoints were capped at the current month" : ""}. This is a timeline calculation, not confirmation of current employment.`
+        : language === "de"
+          ? `Die datierten Lebenslaufeinträge umfassen ungefähr ${years} Jahre und ${remainder} Monate nicht überlappende Berufstätigkeit bis zum aktuellen Monat${futureDatesCapped ? "; zukünftige Enddaten wurden auf den aktuellen Monat begrenzt" : ""}. Diese Zeitraumberechnung bestätigt keine aktuelle Beschäftigung.`
+          : `تغطي سجلات السيرة الذاتية المؤرخة نحو ${years} سنة و${remainder} شهراً من العمل المهني غير المتداخل حتى الشهر الحالي${futureDatesCapped ? "؛ وقد حُدّدت تواريخ الانتهاء المستقبلية عند الشهر الحالي" : ""}. هذا حساب زمني ولا يؤكد استمرار العمل حالياً.`;
+      evidence = rows;
+    } else answer = UNKNOWN[language];
+  } else if (intent.intent === "technology-proficiency" || intent.intent === "technology-experience-duration") {
+    const skillNames = intent.skills.map((skill) => skill.names?.[language] || skill.names?.en).filter(Boolean);
+    const hasLevel = intent.skills.some((skill) => skill.proficiency || skill.level);
+    const hasDuration = intent.skills.some((skill) => skill.duration || skill.yearsOfExperience);
+    if (intent.intent === "technology-proficiency" && hasLevel) {
+      answer = text.found(intent.skills.map((skill) => `• ${skill.names?.[language] || skill.names?.en}: ${skill.proficiency?.[language] || skill.level}`));
+    } else if (intent.intent === "technology-experience-duration" && hasDuration) {
+      answer = text.found(intent.skills.map((skill) => `• ${skill.names?.[language] || skill.names?.en}: ${skill.duration || skill.yearsOfExperience}`));
+    } else {
+      answer = language === "en"
+        ? `${skillNames.join(", ") || "The requested technology"} ${skillNames.length === 1 ? "is" : "are"} listed, but the résumé does not document a proficiency level or technology-specific duration.`
+        : language === "de"
+          ? `${skillNames.join(", ") || "Die angefragte Technologie"} ${skillNames.length === 1 ? "ist" : "sind"} aufgeführt, aber der Lebenslauf dokumentiert weder ein Kompetenzniveau noch eine technologiespezifische Dauer.`
+          : `${skillNames.join("، ") || "التقنية المطلوبة"} مدرجة، لكن السيرة الذاتية لا توثق مستوى الإتقان أو مدة استخدام هذه التقنية تحديداً.`;
+    }
+    evidence = intent.skills;
+  } else if (intent.intentCategory === "industry-applicability") {
+    const applicable = industryApplicabilityAnswer(model, language, intent.industries || extractIndustries(question, model));
+    answer = applicable.answer || UNKNOWN[language];
+    evidence = applicable.evidence;
+  } else if (intent.intent === "production-deployment-experience") {
+    const matches = ranked.filter((item) => item.type === "project" &&
+      /\b(production|deployed|deployment|live system|released)\b/iu.test(`${item.body} ${item.searchText}`));
+    answer = matches.length
+      ? text.found(matches.map((item) => `• ${documentSummary(item)}`))
+      : language === "en"
+        ? "The supplied records do not establish production deployment for the technology or project asked about."
+        : language === "de"
+          ? "Die bereitgestellten Unterlagen belegen keinen Produktionseinsatz für die angefragte Technologie oder das Projekt."
+          : "لا تثبت السجلات المقدمة نشر التقنية أو المشروع المطلوب في بيئة إنتاج.";
+    evidence = matches;
+  }
+
   if (intent.intent === "count-projects") {
     const unique = new Set(projects.map((item) => item.id));
     answer = text.projects(unique.size);
     evidence = projects.map((item) => ({ id: item.id, title: item.localized?.[language]?.title, href: `/${language}/projects/${item.slug}/`, sourceReferences: item.sourceReferences }));
+  } else if (intent.intent === "ai-experience") {
+    const aiCategories = [
+      "project-category:artificial-intelligence",
+      "project-category:machine-learning",
+      "project-category:generative-ai"
+    ];
+    const matches = selectProjects((project) =>
+      (project.categoryIds || []).some((id) => aiCategories.includes(id))
+    );
+    answer = matches.length
+      ? `${text.ai(matches.length)}\n${matches.map((item) => `• ${item.title} — ${item.company}`).join("\n")}`
+      : UNKNOWN[language];
+    evidence = matches;
+  } else if (intent.intent === "leadership-qualities") {
+    const leadershipIds = ["skill-category:test-management-leadership", "skill:team-leadership"];
+    const list = leadershipIds.map((id) => documents.find((item) => item.id === id)).filter(Boolean);
+    answer = list.length ? text.found(list.map((item) => `• ${documentSummary(item)}`)) : UNKNOWN[language];
+    evidence = list;
+  } else if (["leadership-experience", "team-management-experience", "technical-leadership", "project-leadership"].includes(intent.intent)) {
+    const skill = (model.skills || []).find((item) => item.id === "skill:team-leadership");
+    const role = employment.find((item) =>
+      Object.values(item.localized || {}).some((entry) => /manager|leiter|مدير/iu.test(entry.role || ""))
+    );
+    if (skill && role) {
+      const skillName = skill.names?.[language] || skill.names?.en;
+      const roleRow = formatEmployment(role, language);
+      answer = language === "en"
+        ? `Mr. Shah's résumé lists ${skillName} and documents his ${roleRow.role} role at ${roleRow.company} (${roleRow.period}). Team size is not stated.`
+        : language === "de"
+          ? `Im Lebenslauf von Herrn Shah sind ${skillName} und seine Position als ${roleRow.role} bei ${roleRow.company} (${roleRow.period}) dokumentiert. Teamgröße unklar.`
+          : `يوثق ملف السيد شاه مهارة ${skillName} ومنصبه ${roleRow.role} لدى ${roleRow.company} (${roleRow.period}). ولا يذكر حجم الفريق.`;
+      evidence = [
+        { ...skill, title: skillName, href: linkFor({ ...skill, type: "skill" }, language) },
+        { ...roleRow, type: "employment" }
+      ];
+    } else {
+      answer = UNKNOWN[language];
+    }
+  } else if (intent.intent === "initiative-experience") {
+    const list = ranked.filter((item) => /initiati|eigeninitiative|مبادرة/iu.test(item.searchText)).slice(0, 4);
+    answer = list.length ? text.found(list.map((item) => `• ${documentSummary(item)}`)) : UNKNOWN[language];
+    evidence = list;
   } else if (intent.intent === "keyword-search") {
     const list = ranked.slice(0, 4);
     answer = list.length ? text.found(list.map((item) => `• ${documentSummary(item)}`)) : UNKNOWN[language];
@@ -709,7 +1354,7 @@ function responseFor(model, config, question, requestedLanguage = "en") {
       }))}\n${coarseDates ? text.incompleteDates : text.overlapNote}`
       : text.noOverlap;
     evidence = overlaps.flatMap(([a, b]) => [a, b]);
-  } else if (intent.intent === "latest-employer") {
+  } else if (intent.intent === "latest-employment") {
     const latest = selectEmployment((item) => item.startDate).sort((a, b) => b.start - a.start)[0];
     if (latest) {
       answer = text.latest(latest);
@@ -772,7 +1417,9 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     const matches = selectEmployment((item) => companyMatches(formatEmployment(item, language)));
     answer = matches.length ? text.employers(matches.map((item) => `• ${item.company} — ${item.role} (${item.period})`)) : UNKNOWN[language];
     evidence = matches;
-  } else if (intent.intent === "projects-by-technology" || intent.intent === "skill-search") {
+  } else if ([
+    "projects-by-technology", "skill-search", "python-experience", "fastapi-experience"
+  ].includes(intent.intent)) {
     const skills = intent.skills.length ? intent.skills : (model.skills || []).filter((skill) => {
       const names = Object.values(skill.names || {});
       return names.some((name) => hasPhrase(question, name));
@@ -785,6 +1432,20 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     const name = skills.map((skill) => skill.names?.[language] || skill.names?.en).filter(Boolean).join(", ");
     if (matches.length || skills.length) {
       answer = text.technology(name || (language === "en" ? "That skill" : language === "de" ? "Diese Kompetenz" : "هذه المهارة"), matches);
+      if (/\b(how many years|years of experience|duration of experience|seit wann)\b|سنوات.{0,15}خبرة/iu.test(normalize(question))) {
+        answer += language === "en"
+          ? "\nThe résumé does not document a technology-specific number of years."
+          : language === "de"
+            ? "\nDer Lebenslauf dokumentiert keine technologiespezifische Anzahl von Jahren."
+            : "\nلا توثق السيرة الذاتية عدداً محدداً من سنوات الخبرة بهذه التقنية.";
+      }
+      if (/\b(production|in production|production-ready|prod)\b|produktivbetrieb/iu.test(normalize(question))) {
+        answer += language === "en"
+          ? "\nThe retrieved résumé records do not establish production deployment."
+          : language === "de"
+            ? "\nDie abgerufenen Lebenslaufeinträge belegen keinen Produktionseinsatz."
+            : "\nلا تثبت سجلات السيرة الذاتية المسترجعة النشر في بيئة إنتاج.";
+      }
       evidence = [...skills.map((skill) => ({ id: skill.id, title: skill.names?.[language] || skill.names?.en, href: language === "en" ? "/#profile" : `/${language}/#profile`, sourceReferences: skill.sourceReferences })), ...matches];
     }
   } else if (intent.intent === "projects-by-industry") {
@@ -826,11 +1487,15 @@ function responseFor(model, config, question, requestedLanguage = "en") {
       : UNKNOWN[language];
     evidence = selected;
   } else if (intent.intent === "certification-search" || intent.intent === "education-search") {
-    const wantedType = intent.intent === "certification-search" ? "certification" : "education";
-    const matches = documents.filter((item) => item.type === wantedType && (
+    const wantedTypes = intent.intent === "certification-search"
+      ? ["certification"]
+      : /\b(qualifications?|academic background)\b|المؤهلات|qualifikationen/iu.test(normalize(question))
+        ? ["education", "certification"]
+        : ["education"];
+    const matches = documents.filter((item) => wantedTypes.includes(item.type) && (
       intent.intent === "education-search" || ranked.some((hit) => hit.id === item.id) || item.titleAliases.some((title) => hasPhrase(question, title))
     ));
-    const selected = matches.length ? matches : documents.filter((item) => item.type === wantedType);
+    const selected = matches.length ? matches : documents.filter((item) => wantedTypes.includes(item.type));
     answer = selected.length
       ? text.qualifications(selected.map((item) => `• ${documentSummary(item, 350)}`))
       : UNKNOWN[language];
@@ -847,23 +1512,6 @@ function responseFor(model, config, question, requestedLanguage = "en") {
       evidence = list;
     } else answer = UNKNOWN[language];
   }
-
-
-
-
-
-
-  // ADD HERE: Make the response more conversational
-  answer = makeConversational(
-    answer,
-    language,
-    intent.intent
-  );
-
-  // Existing code continues unchanged
-
-
-
 
 
 
@@ -892,8 +1540,15 @@ function responseFor(model, config, question, requestedLanguage = "en") {
     evidence: normalizedEvidence.slice(0, 8),
     intent: intent.intent,
     confidence: intent.confidence,
+    intents: intent.intents,
+    intentCategory: intent.intentCategory,
+    intentCategories: intent.intentCategories,
+    confidenceBand: intent.confidenceBand,
+    intentRegistryVersion: INTENT_REGISTRY_VERSION,
+    contextUsed: intent.contextUsed,
+    entities: intent.entities,
     mode: "search",
-    ambiguous: Boolean(intent.ambiguous && ranked.length > 0 && ranked[0].score < 3.5),
+    ambiguous: Boolean(intent.ambiguous && ranked.length > 0),
     context: ranked.slice(0, 3).map((item) => ({
       id: item.id, title: item.title, type: item.type,
       text: normalize(item.body) === normalize(item.title) ? "" : item.body.slice(0, 1800),
@@ -902,4 +1557,66 @@ function responseFor(model, config, question, requestedLanguage = "en") {
   };
 }
 
-export { languageOf, normalize, responseFor, classify, makeDocuments, bm25, expandTerms };
+function responseFor(model, config, question, requestedLanguage = "en", history = []) {
+  const effectiveQuestion = contextualizeFollowup(question, model, config, history);
+  const classification = classify(question, model, config, requestedLanguage, history);
+  const language = languageOf(question, requestedLanguage);
+  const base = responseForSingle(model, config, effectiveQuestion, language);
+  const industries = classification.entities.industries;
+  const clauses = splitQuestionClauses(effectiveQuestion);
+
+  if (classification.intents.length < 2 || industries.length || clauses.length < 2) {
+    return {
+      ...base,
+      intents: classification.intents,
+      intentCategory: classification.intentCategory,
+      intentCategories: classification.intentCategories,
+      confidenceBand: classification.confidenceBand,
+      intentRegistryVersion: INTENT_REGISTRY_VERSION,
+      contextUsed: classification.contextUsed,
+      entities: classification.entities
+    };
+  }
+
+  const responses = [];
+  const seenIntents = new Set();
+  for (const clause of clauses) {
+    const match = classifySingle(clause, model, config, language);
+    if (!INTENT_BY_ID.has(match.intent) || seenIntents.has(match.intent)) continue;
+    seenIntents.add(match.intent);
+    responses.push(responseForSingle(model, config, clause, language));
+  }
+  if (responses.length < 2) {
+    return {
+      ...base,
+      intents: classification.intents,
+      intentCategory: classification.intentCategory,
+      intentCategories: classification.intentCategories,
+      confidenceBand: classification.confidenceBand,
+      intentRegistryVersion: INTENT_REGISTRY_VERSION,
+      contextUsed: classification.contextUsed,
+      entities: classification.entities
+    };
+  }
+
+  const evidence = [...new Map(responses.flatMap((result) => result.evidence).map((item) => [item.id, item])).values()];
+  const links = [...new Map(responses.flatMap((result) => result.links).map((item) => [item.href, item])).values()].slice(0, 8);
+  return {
+    ...base,
+    answer: responses.map((result) => result.answer).filter(Boolean).join("\n\n"),
+    links,
+    evidence: evidence.slice(0, 8),
+    intent: classification.intent,
+    confidence: Math.min(...responses.map((result) => result.confidence)),
+    intents: classification.intents,
+    intentCategory: classification.intentCategory,
+    intentCategories: classification.intentCategories,
+    confidenceBand: classification.confidenceBand,
+    intentRegistryVersion: INTENT_REGISTRY_VERSION,
+    contextUsed: classification.contextUsed,
+    entities: classification.entities,
+    ambiguous: false
+  };
+}
+
+export { languageOf, normalize, responseFor, classify, makeDocuments, bm25, expandTerms, INTENT_REGISTRY, INTENT_REGISTRY_VERSION };
